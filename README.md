@@ -13,7 +13,7 @@ Web app per il vogatore ad acqua Domyos: legge i dati via Bluetooth (FTMS, Rower
 - Copia di sicurezza JSON da salvare o incollare, e ripristino.
 - Schermo tenuto acceso col vogatore collegato o il coach pronto (se il browser lo consente: vedi Diagnostica).
 - Accesso rapido in cima alla pagina: pulsante Cardio (stato e battiti, collegamento, istruzioni per il Fenix) e pulsante Video.
-- Cardio: all'apertura l'app cerca da sola per 10 minuti l'ultimo cardio usato, se è tra i dispositivi già autorizzati, e lo aggancia appena trasmette (si spegne nel riquadro del cardio).
+- Cardio: all'apertura l'app cerca da sola per 10 minuti l'ultimo cardio usato, se è tra i dispositivi già autorizzati, e lo aggancia appena trasmette (si spegne nel riquadro del cardio). Bluefy non lo permette (risponde con il codice 2): lì la ricerca si ferma al primo tentativo e il cardio si sceglie dall'elenco. Prima di aprire l'elenco del cardio si fermano i tentativi di collegamento in corso, che in Bluefy lo fanno fallire.
 - Video YouTube dentro l'app, con vista a schermata unica in orizzontale: «Incolla il link e apri» legge gli appunti, un link incollato nel campo si apre subito, gli ultimi video restano in elenco con il titolo e ripartono da dove eri rimasto.
 
 ## Sviluppo

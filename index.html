@@ -979,7 +979,7 @@ const store = {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const hex = (dv) => { let s = ''; for(let i = 0; i < dv.byteLength; i++) s += dv.getUint8(i).toString(16).padStart(2, '0') + ' '; return s.trim(); };
 
-const APP_VERSION = 15;
+const APP_VERSION = 16;
 // UUID sempre per esteso: alcuni browser (Bluefy) non accettano gli alias numerici a 16 bit.
 const u16 = (n) => '0000' + n.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb';
 const FTMS = u16(0x1826), ROWER = u16(0x2ad1), HRS = u16(0x180d), HRM = u16(0x2a37);
@@ -1440,7 +1440,8 @@ async function hrOpen(dev, token, onStage){
   const stage = (s) => { if(onStage) onStage(s); };
   stage('collegamento');
   const srv = await withTimeout(dev.gatt.connect(), 15000, dev);
-  if(token !== H.token) throw new Error('superato');
+  // Superato mentre si collegava: se nel frattempo è stato scelto un altro cardio, questo collegamento si chiude invece di restare aperto.
+  if(token !== H.token){ if(S.hrDev !== dev){ try{ dev.gatt.disconnect(); }catch(e){} } throw new Error('superato'); }
   stage('servizio frequenza cardiaca');
   let svc;
   try{ svc = await srv.getPrimaryService(HRS); }
@@ -1483,6 +1484,13 @@ async function hrReconnect(dev, token, why){
       }
       catch(e){
         if(token !== H.token) return;
+        // Bluefy non collega un dispositivo autorizzato che non è stato scelto dall'elenco in questa apertura: risponde subito
+        // con un codice numerico (2), anche con l'orologio che trasmette. Riprovare non serve, e i tentativi continui verso
+        // l'orologio fanno fallire l'elenco del Bluetooth quando lo si apre a mano: la ricerca dell'apertura si ferma qui.
+        if(H.auto && typeof e === 'number'){
+          log('Cardio: questo browser non lo riprende da solo (codice ' + e + '), va scelto dall\'elenco');
+          hrCleanup(dev); hrUi(null, 'tocca per collegare'); return;
+        }
         if(n === 1 || n % 10 === 0) log('Cardio, tentativo ' + n + ' fallito: ' + (e && e.hrNoService ? 'servizio cardio assente' : btError(e)));
         // Ricerca dell'apertura scaduta: si smette in silenzio, l'orologio oggi forse non serve.
         if(H.auto && performance.now() > H.autoUntil){ log('Cardio: non trovato in ' + Math.round(HR_AUTO_MS / 60000) + ' minuti, smetto di cercarlo'); hrCleanup(dev); hrUi(null, 'non trovato, tocca per collegare'); return; }
@@ -1546,6 +1554,14 @@ async function hrAuto(){
 async function connectHr(all){
   if(!btUsable){ toast('Qui il Bluetooth non è disponibile.'); return; }
   let dev = null, stage = 'scelta del dispositivo';
+  // Mentre l'elenco è aperto nessun tentativo verso il cardio: con Bluefy l'elenco fallisce (errore 2) se intanto si prova
+  // a collegare l'orologio. Un cardio che sta già mandando battiti resta com'è finché non se ne sceglie un altro.
+  const idle = S.hrDev && !H.ok ? S.hrDev : null;
+  if(idle){
+    log('Cardio: fermo i tentativi su ' + (idle.name || 'il cardio') + ' per aprire l\'elenco');
+    hrCleanup(idle); try{ idle.gatt.disconnect(); }catch(e){} // annulla anche un collegamento ancora in attesa
+    await sleep(300);
+  }
   try{
     // Elenco filtrato: chi annuncia il servizio cardio, più gli orologi Garmin per nome (alcuni non lo annunciano finché non ci si collega).
     const flt = { filters: [{ services: [HRS] }, { namePrefix: 'fēnix' }, { namePrefix: 'fenix' }, { namePrefix: 'Fenix' }, { namePrefix: 'Forerunner' }, { namePrefix: 'Garmin' }], optionalServices: [HRS] };
