@@ -979,7 +979,7 @@ const store = {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const hex = (dv) => { let s = ''; for(let i = 0; i < dv.byteLength; i++) s += dv.getUint8(i).toString(16).padStart(2, '0') + ' '; return s.trim(); };
 
-const APP_VERSION = 16;
+const APP_VERSION = 17;
 // UUID sempre per esteso: alcuni browser (Bluefy) non accettano gli alias numerici a 16 bit.
 const u16 = (n) => '0000' + n.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb';
 const FTMS = u16(0x1826), ROWER = u16(0x2ad1), HRS = u16(0x180d), HRM = u16(0x2a37);
@@ -1351,6 +1351,7 @@ function adopt(dev){
 async function connectFlow(all){
   if(!btUsable){ showNotice(); toast('Qui il Bluetooth non è disponibile.'); return; }
   stopDemo();
+  await quietBt();
   let stage = 'scelta del dispositivo';
   const optsAll = { acceptAllDevices: true, optionalServices: OPTIONAL };
   const optsFlt = { filters: [{ services: [FTMS] }, { namePrefix: 'Domyos' }, { namePrefix: 'DOMYOS' }, { namePrefix: 'domyos' }], optionalServices: OPTIONAL };
@@ -1381,8 +1382,34 @@ function disconnect(){
   try{ if(S.device && S.device.gatt.connected) S.device.gatt.disconnect(); }catch(e){}
   S.lastPacket = 0; setConn('idle'); log('Scollegato');
 }
+// Bluefy non collega un dispositivo autorizzato che non è stato scelto dall'elenco in questa apertura (risponde con il codice 2),
+// e i tentativi in sottofondo fanno fallire l'elenco quando lo si apre. Visto una volta il codice, i collegamenti automatici
+// all'apertura restano spenti anche nelle aperture successive: il vogatore e il cardio si scelgono dall'elenco.
+function autoBtOff(){ return !!store.get('vg.btnoauto', false) || /bluefy/i.test(navigator.userAgent || ''); }
+function noteAutoBtFail(e){
+  if(typeof e !== 'number' || store.get('vg.btnoauto', false)) return;
+  store.set('vg.btnoauto', true);
+  log('Questo browser non riprende da solo i dispositivi (codice ' + e + '): da ora niente collegamenti automatici all\'apertura');
+}
+// Prima di aprire un elenco del Bluetooth: si fermano i tentativi in sottofondo (vogatore e cardio non ancora attivi), che in Bluefy lo fanno fallire.
+async function quietBt(){
+  let waited = false;
+  if(S.device && S.conn !== 'connected' && S.conn !== 'raw' && (S.opening || S.conn === 'connecting' || S.conn === 'reconnecting')){
+    log('Fermo i tentativi su ' + (S.device.name || 'il vogatore') + ' per aprire l\'elenco');
+    S.rcToken++; try{ S.device.gatt.disconnect(); }catch(e){}
+    setConn('idle'); waited = true;
+  }
+  const idle = S.hrDev && !H.ok ? S.hrDev : null;
+  if(idle){
+    log('Cardio: fermo i tentativi su ' + (idle.name || 'il cardio') + ' per aprire l\'elenco');
+    hrCleanup(idle); try{ idle.gatt.disconnect(); }catch(e){}
+    waited = true;
+  }
+  if(waited) await sleep(300);
+}
 async function autoConnect(){
   if(!btUsable || !navigator.bluetooth.getDevices) return;
+  if(autoBtOff()){ log('Collegamento automatico spento in questo browser: tocca Collega vogatore'); return; }
   try{
     const devs = await navigator.bluetooth.getDevices(); if(!devs.length) return;
     const saved = store.get('vg.dev', null), hrSaved = store.get('vg.hrdev', null);
@@ -1395,7 +1422,7 @@ async function autoConnect(){
     adopt(dev); const token = S.rcToken;
     setConn('connecting', 'Cerco ' + (dev.name || 'il vogatore') + '…');
     try{ await openGatt(dev, 'auto'); }
-    catch(e){ log('Collegamento automatico non riuscito: ' + btError(e)); if(token === S.rcToken) setConn('idle', 'Tocca Collega vogatore'); }
+    catch(e){ log('Collegamento automatico non riuscito: ' + btError(e)); noteAutoBtFail(e); if(token === S.rcToken) setConn('idle', 'Tocca Collega vogatore'); }
   }catch(e){ log('Collegamento automatico non disponibile: ' + btError(e)); }
 }
 // Cardio: fascia Bluetooth o orologio Garmin con "Trasmetti frequenza cardiaca" attivo (l'iPhone non ha ANT+, serve il Bluetooth).
@@ -1488,6 +1515,7 @@ async function hrReconnect(dev, token, why){
         // con un codice numerico (2), anche con l'orologio che trasmette. Riprovare non serve, e i tentativi continui verso
         // l'orologio fanno fallire l'elenco del Bluetooth quando lo si apre a mano: la ricerca dell'apertura si ferma qui.
         if(H.auto && typeof e === 'number'){
+          noteAutoBtFail(e);
           log('Cardio: questo browser non lo riprende da solo (codice ' + e + '), va scelto dall\'elenco');
           hrCleanup(dev); hrUi(null, 'tocca per collegare'); return;
         }
@@ -1540,6 +1568,7 @@ function hrAdopt(dev){
 // appena l'orologio trasmette, senza toccare niente. Mai il vogatore: si esclude il dispositivo salvato come vogatore.
 async function hrAuto(){
   if(!btUsable || !cfg.hrAuto || S.hrDev || !navigator.bluetooth.getDevices) return;
+  if(autoBtOff()){ log('Cardio: ricerca automatica spenta in questo browser, si sceglie dall\'elenco'); return; }
   const saved = store.get('vg.hrdev', null), row = store.get('vg.dev', null);
   if(!saved || !saved.id) return;
   let devs = [];
@@ -1556,12 +1585,7 @@ async function connectHr(all){
   let dev = null, stage = 'scelta del dispositivo';
   // Mentre l'elenco è aperto nessun tentativo verso il cardio: con Bluefy l'elenco fallisce (errore 2) se intanto si prova
   // a collegare l'orologio. Un cardio che sta già mandando battiti resta com'è finché non se ne sceglie un altro.
-  const idle = S.hrDev && !H.ok ? S.hrDev : null;
-  if(idle){
-    log('Cardio: fermo i tentativi su ' + (idle.name || 'il cardio') + ' per aprire l\'elenco');
-    hrCleanup(idle); try{ idle.gatt.disconnect(); }catch(e){} // annulla anche un collegamento ancora in attesa
-    await sleep(300);
-  }
+  await quietBt();
   try{
     // Elenco filtrato: chi annuncia il servizio cardio, più gli orologi Garmin per nome (alcuni non lo annunciano finché non ci si collega).
     const flt = { filters: [{ services: [HRS] }, { namePrefix: 'fēnix' }, { namePrefix: 'fenix' }, { namePrefix: 'Fenix' }, { namePrefix: 'Forerunner' }, { namePrefix: 'Garmin' }], optionalServices: [HRS] };
