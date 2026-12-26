@@ -772,7 +772,7 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
       <div class="set">
         <div class="row"><label for="inHrMax">Frequenza cardiaca massima (bpm)</label><input id="inHrMax" type="number" inputmode="numeric" min="120" max="230" step="1"></div>
         <div class="row"><label for="inHrRest">Frequenza cardiaca a riposo (bpm)</label><input id="inHrRest" type="number" inputmode="numeric" min="30" max="110" step="1"></div>
-        <p class="hint">Le zone sono calcolate sulla riserva cardiaca (Karvonen). La massima preimpostata è una stima per età (208 − 0,7 × età): sostituiscila con il tuo valore reale se lo conosci. I watt li decide il coach in base alla FC: nel fondo sposta l'obiettivo finché la FC resta in zona e lo ricorda per le sedute successive; nei blocchi di soglia e nelle ripetute guarda la FC a fine blocco e alza o abbassa i successivi; il riscaldamento lo chiude tra 4 e 5 minuti, appena la FC arriva alle porte della zona 2.</p>
+        <p class="hint">Le zone sono calcolate sulla riserva cardiaca (Karvonen). La massima preimpostata è una stima per età (208 − 0,7 × età): sostituiscila con il tuo valore reale se lo conosci. L'obiettivo principale è la zona cardiaca, i watt la seguono. Nel fondo, nel ritmo medio e nei blocchi di soglia da 5 minuti in su, dopo 2 minuti (2½ in soglia) il coach sposta i watt finché la FC resta in zona e lo ricorda per le sedute successive. Nelle ripetute da 3–5 minuti la FC arriva in ritardo: si parte sui watt, nell'ultima parte i richiami seguono la FC e la FC di fine ripetuta alza o abbassa le successive. Nelle ripetute brevi e negli sprint guidano i watt. A fine seduta la FC dei blocchi duri ritara la soglia, così la volta dopo watt e zone partono allineati. Il riscaldamento lo chiude tra 4 e 5 minuti, appena la FC arriva alle porte della zona 2.</p>
       </div>
       <div class="set">
         <div class="row"><label for="inRef">Potenza di soglia (W)</label><input id="inRef" type="number" inputmode="numeric" min="0" max="600" step="1" placeholder="auto"></div>
@@ -2424,6 +2424,31 @@ function recommend(hist, ref, refAt, now){
 function hrAt(fr){ if(!(cfg.hrMax > 0)) return null; return Math.round(cfg.hrRest > 0 ? cfg.hrRest + fr * (cfg.hrMax - cfg.hrRest) : (fr + 0.10) * cfg.hrMax); }
 function zoneIdx(hr){ if(!hr || !(cfg.hrMax > 0)) return 0; let z = 0; for(const fr of [0.5, 0.6, 0.7, 0.8, 0.9]) if(hr >= hrAt(fr)) z++; return z; }
 function zoneOf(hr){ if(!hr || !(cfg.hrMax > 0)) return ''; const z = zoneIdx(hr); return z ? 'Z' + z : 'sotto Z1'; }
+// Quanto comanda il cuore in una fase di lavoro (la FC risponde alla potenza con 1–3 minuti di ritardo):
+// 'steer' = fasi costanti (zona 2–3 da 3 minuti, zona 4 da 5): assestata la FC, sposta i watt e decide i richiami;
+// 'cue' = ripetute in zona 4–5 da 3 minuti in su: nell'ultima parte i richiami seguono la FC, i watt dei blocchi dopo si correggono a fine blocco;
+// null = ripetute brevi, sprint, test: la FC arriva troppo tardi, guidano i watt.
+function hrMode(ph){
+  if(!ph || ph.kind !== 'work' || ph.free || !(ph.hrz >= 2)) return null;
+  if(ph.hrz <= 3) return ph.dur >= 180 ? 'steer' : null;
+  if(ph.hrz === 4 && ph.dur >= 300) return 'steer';
+  return ph.dur >= 180 ? 'cue' : null;
+}
+// Secondi di fase dopo cui la FC è abbastanza assestata da guidare: nelle ripetute, gli ultimi 1½–2½ minuti.
+function hrSettle(ph){ return hrMode(ph) === 'steer' ? (ph.hrz >= 4 ? 150 : 120) : Math.min(150, Math.max(90, ph.dur - 120)); }
+// Fattore sui watt che porta la FC al centro tra zl e zh: la FC sopra il riposo cresce circa in proporzione alla potenza. Limitato a ±maxStep.
+function hrNeed(hr, zl, zh, rest, maxStep){ const r = rest > 0 ? rest : 60; return Math.max(1 - maxStep, Math.min(1 + maxStep, ((zl + zh) / 2 - r) / Math.max(1, hr - r))); }
+// Fattore dei watt dei blocchi successivi dalla FC di fine blocco. In zona 5 passi piccoli, perché la FC sale da una ripetuta all'altra
+// anche a watt uguali; in zona 4 proporzionali alla distanza dalla zona. pushed = blocco tenuto almeno ai watt chiesti, senza FC vicina alla massima.
+function blockAdj(adj, hrEnd, zl, zh, rest, z, pushed){
+  if(!(hrEnd > 0) || !(zl > 0)) return adj;
+  if(hrEnd < zl - 2 && pushed){
+    const step = z >= 5 ? (zl - hrEnd > 8 ? 0.04 : 0.02) : Math.max(0.02, Math.min(0.08, hrNeed(hrEnd, zl, zl + 4, rest, 0.08) - 1));
+    return Math.min(1.2, Math.max(adj, Math.round((adj + step) * 100) / 100));
+  }
+  if(hrEnd > zh + 2) return Math.max(0.8, Math.min(adj, Math.round((adj - 0.04) * 100) / 100));
+  return adj;
+}
 /*COACH-END*/
 /*ADAPT-START*/
 // ---------- Piano adattivo: senza fine, costruito sull'obiettivo e corretto dai risultati ----------
@@ -2524,7 +2549,7 @@ const hWarm = (prog3) => [PST(240, 1, '18–20', 'Riscaldamento'), PST(120, 2, '
 const ACUE = {
   vo2l: ['Tempo vicino al massimo consumo di ossigeno: lo stimolo più diretto per il VO2max.', 'Parti forte ma non a tutta: la FC arriva in zona 5 nella seconda metà della ripetuta. L’ultima deve essere la più dura, non la prima. Il recupero è sempre attivo.'],
   vo2s: ['Tante ripetute brevi: molti minuti sopra il 90% della FC massima con meno fatica di una ripetuta lunga.', 'Le prime sembrano facili: non accelerare. Nei recuperi continua a vogare piano. I watt delle ultime devono essere quelli delle prime.'],
-  soglia: ['Alzare la potenza che riesci a tenere a lungo.', 'Un ritmo che potresti tenere 30–40 minuti: duro ma controllato, watt uguali in tutti i blocchi.'],
+  soglia: ['Alzare la potenza che riesci a tenere a lungo.', 'Un ritmo che potresti tenere 30–40 minuti: duro ma controllato. Dopo i primi 2 minuti e mezzo comanda il cuore, zona 4: i watt la seguono.'],
   tempo: ['Ritmo medio sostenuto: molte calorie e resistenza, recupero rapido.', 'Respiro profondo ma regolare, frasi brevi ancora possibili. Qui comanda il cuore: zona 3.'],
   sprint: ['Potenza: recluta le fibre veloci di gambe e schiena, utile anche alla forza.', 'Massima potenza dal primo colpo, gambe esplosive e busto fermo. Nel recupero voga pianissimo: ogni sprint deve valere il primo.'],
   fondo: ['Base aerobica: mitocondri, capillari e recupero tra le sedute intense.', 'Devi poter parlare. Se la FC esce dalla zona 2 il coach abbassa i watt: seguilo.'],
@@ -2857,13 +2882,13 @@ function curRef(){
   if(C.refCache === undefined) C.refCache = estimateRef(history, Date.now());
   return C.refCache;
 }
-// Fattore personale che allinea i watt delle zone 1–3 alla tua FC: imparato nelle sedute, o stimato dallo storico finché non c'è.
+// Fattore personale che allinea i watt delle zone 1–3 alla tua FC (per le zone 4–5 lo fa la soglia, ritarata sulla FC dei blocchi duri): imparato nelle sedute, o stimato dallo storico finché non c'è.
 function curHrK(){
   if(cfg.hrK > 0) return cfg.hrK;
   if(C.hrkCache === undefined) C.hrkCache = estimateHrK(history, curRef(), Date.now());
   return C.hrkCache || 1;
 }
-// Fasi a ritmo costante in zona 2–3: qui comanda il cuore, la potenza si adatta.
+// Fasi di fondo a ritmo costante (deriva cardiaca e fattore di zona 2).
 function steady(ph){ return !!ph && ph.kind === 'work' && (ph.hrz === 2 || ph.hrz === 3) && ph.dur >= 180; }
 function band(ph){
   if(!ph || !ph.f || !C.ref) return null;
@@ -2926,7 +2951,7 @@ function coachArm(id, size, sid){
   if((id === 'piano' || id === 'adapt') && !sess){ toast('Seduta del piano non trovata.'); return; }
   if(id !== 'test' && id !== 'piano' && id !== 'adapt' && !ref){ toast('Per questo allenamento mi serve la tua potenza di soglia: fai prima il test di taratura, o inseriscila in Impostazioni.', 7000); return; }
   try{ C.audio = C.audio || new (window.AudioContext || window.webkitAudioContext)(); if(C.audio.resume) C.audio.resume(); }catch(e){ C.audio = null; }
-  Object.assign(C, { plan: id === 'adapt' ? sess.phases.map(p => Object.assign({}, p)) : buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, sess, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0,
+  Object.assign(C, { plan: id === 'adapt' ? sess.phases.map(p => Object.assign({}, p)) : buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, sess, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0, phHr: 0, z5n: 0, z5low: 0,
     lastVoice: 0, over: 0, under: 0, hot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0, testSum: 0, testN: 0, testDone: false, half: false, lastBeep: -1,
     hrTail: [], seg: null, segCur: null, hrr: null });
   C.hrk0 = C.hrk;
@@ -2955,19 +2980,24 @@ const CUE = {
   pausa: ['In pausa', 'ok', ''], fine: ['Programma completato: tocca Termina per salvare', 'ok', '']
 };
 function endPhase(ph){
-  if(ph.kind === 'work' && C.repN > 20 && (C.id === 'soglia' || C.id === 'intervalli' || ((C.id === 'piano' || C.id === 'adapt') && C.hard && ph.dur >= 120)) && C.idx < C.plan.length - 2){
-    const b = band(ph), avg = C.repSum / C.repN;
-    // Con il cardio decide la FC di fine blocco: se non arriva nella zona prevista i prossimi blocchi salgono, se la supera scendono.
+  if(ph.kind === 'work' && C.repN > 20 && (C.id === 'soglia' || C.id === 'intervalli' || ((C.id === 'piano' || C.id === 'adapt') && C.hard && ph.dur >= 120))){
+    const b = band(ph), avg = C.repSum / C.repN, more = C.idx < C.plan.length - 2;
     // FC di fine blocco: mediana degli ultimi 20 secondi (almeno 8 letture), non il massimo, così un artefatto non decide.
     C.hrEnd = tailMedian(20000, 8) || 0;
     const zl = ph.hrz >= 4 && cfg.hrMax > 0 && C.hrEnd ? hrAt(ZF[ph.hrz][0]) : 0, zh = zl ? hrAt(ZF[ph.hrz][1]) : 0;
-    if(zl) C.hrBlocks++;
-    if(zl && C.hrEnd < zl - 2 && b && avg >= b[0] * 0.97 && C.hot === 0 && C.adj < 1.12){
-      C.adj = Math.min(1.12, C.adj + (zl - C.hrEnd > 8 ? 0.04 : 0.02)); say('A fine blocco il cuore era a ' + Math.round(C.hrEnd) + ', sotto la zona ' + ph.hrz + '. Alzo i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' < ' + zl + ', fattore ' + C.adj.toFixed(2));
-    } else if(zl && C.hrEnd > zh + 2 && C.adj > 0.84){
-      C.adj -= 0.04; say('A fine blocco il cuore era sopra la zona ' + ph.hrz + '. Alleggerisco i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' > ' + zh + ', fattore ' + C.adj.toFixed(2));
-    } else if(b && avg < b[0] * 0.97 && C.adj > 0.84){ C.adj -= 0.04; say('Blocco sotto obiettivo. Alleggerisco i prossimi.'); log('Coach: media ' + Math.round(avg) + ' W sotto obiettivo, riduco del 4%'); }
-    else if(!zl && b && avg > b[1] * 1.03 && C.hot === 0 && C.adj < 1.12){ C.adj += 0.03; say('Sei andato sopra obiettivo. Alzo i prossimi.'); log('Coach: media ' + Math.round(avg) + ' W sopra obiettivo, aumento del 3%'); }
+    if(hrMode(ph) === 'steer'){
+      // Blocco costante di soglia: la FC ha già spostato i watt durante il blocco, che conta per la taratura se è stato guidato almeno un minuto.
+      if(C.phHr >= 60) C.hrBlocks++;
+    } else {
+      if(zl) C.hrBlocks++;
+      if(zl && ph.hrz >= 5 && b && avg >= b[0] * 0.97){ C.z5n++; if(C.hrEnd < zl - 2) C.z5low++; }
+      // Con il cardio decide la FC di fine blocco: se non arriva nella zona prevista i prossimi blocchi salgono, se la supera scendono.
+      const na = more && zl ? blockAdj(C.adj, C.hrEnd, zl, zh, cfg.hrRest, ph.hrz, !!(b && avg >= b[0] * 0.97 && C.hot === 0)) : C.adj;
+      if(na > C.adj){ C.adj = na; say('A fine blocco il cuore era a ' + Math.round(C.hrEnd) + ', sotto la zona ' + ph.hrz + '. Alzo i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' < ' + zl + ', fattore ' + C.adj.toFixed(2)); }
+      else if(na < C.adj){ C.adj = na; say('A fine blocco il cuore era sopra la zona ' + ph.hrz + '. Alleggerisco i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' > ' + zh + ', fattore ' + C.adj.toFixed(2)); }
+      else if(more && b && avg < b[0] * 0.97 && !(zl && C.hrEnd < zl - 2) && C.adj > 0.84){ C.adj = Math.round((C.adj - 0.04) * 100) / 100; say('Blocco sotto obiettivo. Alleggerisco i prossimi.'); log('Coach: media ' + Math.round(avg) + ' W sotto obiettivo, riduco del 4%'); }
+      else if(more && !zl && b && avg > b[1] * 1.03 && C.hot === 0 && C.adj < 1.12){ C.adj = Math.round((C.adj + 0.03) * 100) / 100; say('Sei andato sopra obiettivo. Alzo i prossimi.'); log('Coach: media ' + Math.round(avg) + ' W sopra obiettivo, aumento del 3%'); }
+    }
   }
   if(ph.kind === 'test'){
     C.testDone = true;
@@ -2975,7 +3005,7 @@ function endPhase(ph){
     const h0 = tailMedian(5000, 2); if(h0) C.hrr = { t0: Date.now(), hr0: Math.round(h0), hr60: 0 };
   }
   if(C.segCur){ if(!C.seg || C.segCur[1] - C.segCur[0] > C.seg[1] - C.seg[0]) C.seg = C.segCur.slice(); C.segCur = null; }
-  C.repSum = 0; C.repN = 0; C.half = false; C.lastBeep = -1; C.over = 0; C.under = 0; C.zSum = 0; C.zN = 0; C.hrEnd = 0; C.hrTail = [];
+  C.repSum = 0; C.repN = 0; C.half = false; C.lastBeep = -1; C.over = 0; C.under = 0; C.zSum = 0; C.zN = 0; C.hrEnd = 0; C.hrTail = []; C.phHr = 0;
 }
 function tailMedian(ms, minN){ const t = Date.now() - ms, v = C.hrTail.filter(x => x[0] >= t).map(x => x[1]); return v.length >= minN ? median(v) : null; }
 function coachTick(d){
@@ -2996,14 +3026,17 @@ function coachTick(d){
   if(d.hr){ C.hrTail.push([now, d.hr]); while(C.hrTail.length && C.hrTail[0][0] < now - 30000) C.hrTail.shift(); }
   // Tratto a sforzo costante per la deriva cardiaca: la fase di fondo, tolti i primi 2 minuti.
   if(steady(ph) && ph.hrz === 2 && d.active && C.tIn >= 120){ if(!C.segCur) C.segCur = [s.moving, s.moving]; else C.segCur[1] = s.moving; }
-  // Nelle fasi costanti in zona 2–3 comanda il cuore: dopo 2 minuti (col riscaldamento di 4–5 minuti la FC è già avviata e si assesta in fretta)
-  // l'obiettivo di potenza si sposta verso i watt che tengono davvero la FC in zona, nei due sensi.
-  const hz = steady(ph) && cfg.hrMax > 0 && hrAt(0.5) ? ph.hrz : 0, zl = hz ? hrAt(ZF[hz][0]) : 0, zh = hz ? hrAt(ZF[hz][1]) : 0;
-  const settled = !!(hz && d.hr && d.active && C.tIn >= 120), inZone = settled && d.hr >= zl && d.hr <= zh;
-  if(ph.kind === 'work' && b){ C.workSecs += dt; if(inZone || (!settled && p >= b[0] * 0.97 && p <= b[1] * 1.03)) C.inBand += dt; C.repSum += p * dt; C.repN += dt; }
+  // Comanda il cuore (vedi hrMode): nelle fasi costanti di zona 2–4, assestata la FC (2 minuti, 2½ in soglia), l'obiettivo di potenza
+  // si sposta verso i watt che tengono davvero la FC in zona, nei due sensi; nelle ripetute lunghe di zona 4–5 i richiami dell'ultima parte seguono la FC.
+  const mode = cfg.hrMax > 0 && hrAt(0.5) ? hrMode(ph) : null, hz = mode ? ph.hrz : 0, zl = hz ? hrAt(ZF[hz][0]) : 0, zh = hz ? hrAt(ZF[hz][1]) : 0;
+  const settled = !!(hz && d.hr && d.active && C.tIn >= hrSettle(ph)), inZone = settled && d.hr >= zl && d.hr <= zh;
+  C.hrOn = settled;
+  // In obiettivo: FC in zona, oppure FC ancora sotto ma watt chiesti tenuti (la colpa è dei watt, non tua); prima che la FC si assesti, i watt.
+  if(ph.kind === 'work' && b){ C.workSecs += dt; if(inZone || (settled && d.hr < zl && p >= b[0] * 0.97) || (!settled && p >= b[0] * 0.97 && p <= b[1] * 1.03)) C.inBand += dt; C.repSum += p * dt; C.repN += dt; }
   if(ph.kind === 'test' && pNow != null){ C.testSum += pNow * dt; C.testN += dt; }
-  if(settled && b){
-    C.hrSecs += dt;
+  if(settled && b && mode === 'steer'){
+    const hiZ = hz >= 4;
+    if(hiZ) C.phHr += dt; else C.hrSecs += dt;
     if(d.hr > zh){ C.over += dt; C.under = 0; C.zSum = 0; C.zN = 0; }
     else if(d.hr < zl){ C.under += dt; C.over = 0; C.zSum = 0; C.zN = 0; }
     else { C.over = Math.max(0, C.over - dt); C.under = Math.max(0, C.under - dt); C.zSum += p * dt; C.zN += dt; }
@@ -3013,16 +3046,18 @@ function coachTick(d){
       // fuori zona: correzione proporzionale alla distanza dal centro della zona (FC sopra il riposo ~ potenza), al massimo 8% per volta
       const rest = cfg.hrRest > 0 ? cfg.hrRest : 60, need = Math.max(0.92, Math.min(1.08, ((zl + zh) / 2 - rest) / Math.max(1, d.hr - rest)));
       if(C.over >= 45 && p <= b[1] * 1.03){ k = Math.min(0.97, need); why = 'Frequenza sopra la zona ' + hz; }
-      else if(C.under >= 60 && p >= b[0] * 0.97){ k = Math.max(1.03, need); why = 'Il cuore è sotto la zona ' + hz; }
+      else if(C.under >= 60 && p >= b[0] * 0.97 && !(hiZ && C.hot > 0)){ k = Math.max(1.03, need); why = 'Il cuore è sotto la zona ' + hz; }
       else if(C.zN >= 60){
         const avg = C.zSum / C.zN, mid = (b[0] + b[1]) / 2;
         if(avg > b[1] * 1.03 || avg < b[0] * 0.97){ k = Math.max(0.92, Math.min(1.08, avg / mid)); why = 'Sei in zona ' + hz + ' a ' + Math.round(avg) + ' watt'; }
         C.zSum = 0; C.zN = 0;
       }
-      const nk = Math.round(Math.max(0.6, Math.min(1.6, C.hrk * k)) * 100) / 100;
-      if(k && nk !== C.hrk){
-        C.hrk = nk; C.hrkAt = now; C.over = 0; C.under = 0;
-        const nb = band(ph); say(why + '. Obiettivo da ' + nb[0] + ' a ' + nb[1] + ' watt.'); log('Coach: ' + why + ', obiettivo ' + nb[0] + '-' + nb[1] + ' W (fattore FC ' + nk + ')');
+      // Zona 1–3: fattore FC personale (C.hrk, si salva); zona 4–5: fattore dei blocchi duri (C.adj, ritara la soglia a fine seduta).
+      const cur = hiZ ? C.adj : C.hrk, nk = Math.round((hiZ ? Math.max(0.8, Math.min(1.25, cur * k)) : Math.max(0.6, Math.min(1.6, cur * k))) * 100) / 100;
+      if(k && nk !== cur){
+        if(hiZ) C.adj = nk; else C.hrk = nk;
+        C.hrkAt = now; C.over = 0; C.under = 0;
+        const nb = band(ph); say(why + '. Obiettivo da ' + nb[0] + ' a ' + nb[1] + ' watt.'); log('Coach: ' + why + ', obiettivo ' + nb[0] + '-' + nb[1] + ' W (' + (hiZ ? 'fattore soglia ' : 'fattore FC ') + nk + ')');
       }
     }
   }
@@ -3033,7 +3068,7 @@ function coachTick(d){
     key = !d.active ? 'fermo' : C.testN < 90 ? 'regolare' : p < avg * 0.92 ? 'cala' : p > avg * 1.10 ? 'forte' : 'regolare';
   } else if(!d.active){ key = ph.kind === 'work' ? 'fermo' : 'libero'; }
   else if(ph.free && ph.kind === 'work'){ key = 'tutta'; }
-  else if(settled){ key = d.hr > zh + 2 ? 'fcalta' : d.hr < zl - 2 ? 'fcbassa' : 'ok'; }
+  else if(settled){ key = d.hr > zh + 2 ? 'fcalta' : d.hr < zl - (mode === 'cue' ? 4 : 2) ? 'fcbassa' : 'ok'; }
   else if(b){
     key = p < b[0] ? 'sotto' : p > b[1] ? 'sopra' : 'ok';
     if(key === 'sotto' && ph.kind !== 'work') key = 'ok';
@@ -3068,7 +3103,8 @@ function coachFinish(s){
     else note = 'Test interrotto prima dei 10 minuti: soglia non aggiornata.';
   } else if(!C.ref){ note = completed ? 'Seduta completata.' : 'Seduta interrotta.';
   } else if(logic === 'soglia' || logic === 'intervalli'){
-    if(completed && C.hrBlocks >= 2 && Math.abs(C.adj - 1) >= 0.02){ newRef = Math.round(C.ref * (1 + 0.6 * (C.adj - 1))); note = 'Soglia tarata sulla FC a fine blocco: ' + (newRef > C.ref ? 'alzo' : 'abbasso') + ' a ' + newRef + ' W.'; }
+    // La FC dei blocchi duri ritara la soglia per tre quarti della correzione di oggi, anche se la seduta è stata interrotta dopo almeno 2 blocchi.
+    if(C.hrBlocks >= 2 && Math.abs(C.adj - 1) >= 0.02){ newRef = Math.round(C.ref * (1 + 0.75 * (C.adj - 1))); note = 'Soglia tarata sulla tua FC: ' + (newRef > C.ref ? 'alzo' : 'abbasso') + ' a ' + newRef + ' W, così la prossima volta watt e zona cardiaca partono già allineati.'; }
     else if(completed && comp != null && comp >= 0.8 && C.adj >= 1){ newRef = Math.round(C.ref * 1.02); note = 'Lavoro completato in obiettivo: alzo la soglia del 2%, a ' + newRef + ' W.'; }
     else if(C.adj <= 0.93 || (completed && comp != null && comp < 0.5)){ newRef = Math.round(C.ref * 0.98); note = 'Obiettivi troppo alti oggi: abbasso la soglia del 2%, a ' + newRef + ' W.'; }
     else note = completed ? 'Lavoro completato. Soglia confermata a ' + C.ref + ' W.' : 'Allenamento interrotto: soglia invariata.';
@@ -3077,6 +3113,8 @@ function coachFinish(s){
     if(C.hrk <= C.hrk0 * 0.9) note += ' Il cuore oggi saliva presto: può essere stanchezza, caldo o poco recupero.';
   } else note = completed ? (sess ? 'Seduta completata.' : 'Scala completata.') : (sess ? 'Seduta interrotta.' : 'Scala interrotta.');
   if(comp != null && logic !== 'test') note += ' In obiettivo per il ' + Math.round(comp * 100) + '% del lavoro.';
+  // Zona 5 mai raggiunta pur tenendo i watt, già alzati: più probabile una FC massima impostata troppo alta che watt troppo bassi.
+  if(C.z5n >= 3 && C.z5low === C.z5n && C.adj >= 1.1) note += ' Il cuore non è mai arrivato in zona 5 nemmeno con watt più alti: se la FC massima in Impostazioni è la stima per età, inserisci quella reale.';
   // Dopo almeno 5 minuti guidati dal cuore il fattore FC si aggiorna per le prossime sedute, per tre quarti, per non inseguire del tutto una giornata storta.
   let hrK = null;
   if(C.ref && C.hrSecs >= 300){
@@ -3138,7 +3176,11 @@ function renderCoach(d){
     : ph.free && ph.kind === 'work' ? 'A tutta: massima potenza'
     : (ph.kind === 'work' && ph.hrz) ? 'Intensità ' + ZNAME[ph.hrz] : 'A sensazione, facile';
   const zt = (ph.hrz && ph.dur >= 120 && ph.kind !== 'test' && cfg.hrMax > 0 && hrAt(ZF[ph.hrz][0])) ? ' · Z' + ph.hrz + ' ' + hrAt(ZF[ph.hrz][0]) + '–' + hrAt(ZF[ph.hrz][1]) + ' bpm' : '';
-  $('cTarget').textContent = tgt + (ph.spm ? ' · ' + ph.spm[0] + '–' + ph.spm[1] + ' colpi/min' : '') + zt;
+  // Dove comanda il cuore la zona cardiaca viene prima: i watt servono per partire, poi seguono la FC.
+  const hm = b && d && d.hr && cfg.hrMax > 0 && hrAt(0.5) ? hrMode(ph) : null, hzr = hm ? hrAt(ZF[ph.hrz][0]) + '–' + hrAt(ZF[ph.hrz][1]) + ' bpm (Z' + ph.hrz + ')' : '';
+  const tgt2 = !hm ? tgt + zt : C.hrOn ? 'Comanda il cuore: ' + hzr + ' · ora ' + b[0] + '–' + b[1] + ' W'
+    : 'Parti a ' + b[0] + '–' + b[1] + ' W · ' + (hm === 'cue' ? 'nell’ultima parte ' : 'da ' + fmtTime(hrSettle(ph)) + ' ') + 'comanda il cuore: ' + hzr;
+  $('cTarget').textContent = tgt2 + (ph.spm ? ' · ' + ph.spm[0] + '–' + ph.spm[1] + ' colpi/min' : '');
   const tip = $('cTip'), ptip = C.id === 'piano' || C.id === 'adapt'; tip.hidden = !(ptip && ph.tip); tip.textContent = ptip ? (ph.tip || '') : '';
   const adv = $('cAdvice'); adv.hidden = !C.advice; adv.textContent = C.advice ? 'Consiglio: ' + C.advice : '';
   // Scala della barra centrata sull'obiettivo, così la fascia resta larga e leggibile.

@@ -5,7 +5,7 @@ Web app per il vogatore ad acqua Domyos: legge i dati via Bluetooth (FTMS, Rower
 ## Cosa fa
 
 - Potenza, passo, colpi al minuto, distanza, calorie, FC con zona (Karvonen), grafico degli ultimi 5 minuti.
-- Coach: test di taratura, fondo, soglia, intervalli, scala di frequenza; nei fondi sposta i watt per tenere la FC in zona 2, nei blocchi intensi corregge i successivi sulla FC di fine blocco (mediana degli ultimi 20 s).
+- Coach: test di taratura, fondo, soglia, intervalli, scala di frequenza. L'obiettivo principale è la zona cardiaca: nelle fasi costanti (zona 2–3 da 3 minuti, soglia da 5) dopo 2 minuti (2½ in soglia) sposta i watt per tenere la FC in zona; nelle ripetute da 3–5 minuti i richiami dell'ultima parte seguono la FC e la FC di fine ripetuta (mediana degli ultimi 20 s) corregge le successive; nelle ripetute brevi e negli sprint guidano i watt. A fine seduta la FC dei blocchi duri ritara la soglia per tre quarti della correzione.
 - Piano adattivo, senza fine (predefinito): obiettivo a scelta tra VO2max, massa muscolare, dimagrimento, resistenza e forma generale; sedute al vogatore (2–6) e di forza (0–3) a settimana, tempo per seduta, attrezzatura (corpo libero, manubri, palestra). Blocchi di 4 settimane, 3 di carico e 1 di scarico con il test dei 10 minuti. Ogni tipo di seduta (fondo, soglia, ripetute lunghe, 30/15, sprint, ritmo medio) ha una scala di livelli: sale di un gradino quando la seduta è completata con almeno il 75% del lavoro in obiettivo e la fatica attesa, al massimo uno a settimana; resta o scende altrimenti. Check-in prima della seduta (sonno, gambe, energia) che alleggerisce, sposta o propone riposo. Bilancio del lunedì: costanza, carico (fatica × minuti) sulle 3 settimane prima, fatica sopra l'attesa, watt per battito nei fondi, check-in bassi, sedute non riuscite; due segnali anticipano lo scarico. Ogni blocco le ripetute cambiano volto. Seduta di forza guidata (serie, recupero, carico, Facile/Giusto/Duro) con doppia progressione su ripetute e carico o variante. Livelli di partenza presi dallo storico; dopo più di due settimane di stop si riparte uno o due gradini sotto. Andamento verso l'obiettivo: test, recupero della FC, watt per battito, peso (media di 7 giorni), forza da inizio a oggi.
 - Piano di 8 settimane (24 sedute) con cicli successivi: fondi più lunghi del 15% a ciclo. Si sceglie in Impostazioni, come «Piano proposto dal coach».
 - A fine seduta: resoconto con esito, confronto con una seduta simile, deriva cardiaca, tempo nelle zone, recupero della FC a 1 minuto dopo il test, fatica percepita (1–10) e prossimo passo.
@@ -19,7 +19,7 @@ Web app per il vogatore ad acqua Domyos: legge i dati via Bluetooth (FTMS, Rower
 
 ## Sviluppo
 
-- `node tests/run.mjs` esegue i test delle parti pure (parser, filtro FC, analisi, TCX, commento, coach, piano, piano adattivo). Le parti sono delimitate in `index.html` da commenti `/*NOME-START*/` e `/*NOME-END*/`.
+- `node tests/run.mjs` esegue i test delle parti pure (parser, filtro FC, analisi, TCX, commento, coach, guida sulla FC, piano, piano adattivo). Le parti sono delimitate in `index.html` da commenti `/*NOME-START*/` e `/*NOME-END*/`.
 - `index.html#veloce` fa scorrere il coach 60 volte più veloce: con la demo (parte da sola dove il Bluetooth non c'è) si prova un allenamento guidato in pochi secondi.
 - La GitHub Action `Test` esegue controllo di sintassi e test a ogni push.
 

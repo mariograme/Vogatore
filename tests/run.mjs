@@ -15,7 +15,7 @@ const exportsList = ['parseRower', 'demoPacket', 'fmtTime', 'median', 'hrFilter'
   'buildTcx', 'recKind', 'testWatts', 'isTestRec', 'sessionComment', 'bestAvg', 'estimateRef', 'estimateHrK', 'recommend', 'planForCycle', 'PLAN8_BASE',
   'planPhases', 'buildPlan', 'planTitle', 'hrAt', 'zoneIdx', 'ytEmbed', 'ytParse', 'ytFind', 'histGroups', 'KEEP_SAMPLES',
   'rowMix', 'makeWeek', 'matRow', 'matStr', 'strDose', 'strProgress', 'rowVerdict', 'applyRowResult', 'seedLevels', 'newAdapt', 'replanWeek', 'pickToday',
-  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec'];
+  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec', 'hrMode', 'hrSettle', 'hrNeed', 'blockAdj'];
 const ctx = vm.createContext({ console, URL, location: { origin: 'https://example.github.io', hash: '' } });
 vm.runInContext('var cfg = { hrMax: 182, hrRest: 60, weight: 80 };\n' + block('PARSER') + block('ANALYSIS') + block('COACH') + block('ADAPT') + block('YT') +
   '\nglobalThis.T = {' + exportsList.join(',') + '};', ctx);
@@ -333,6 +333,43 @@ test('cambio di profilo a settimana in corso: le sedute fatte restano', () => {
   ad.prof = Object.assign({}, ad.prof, { goal: 'endurance' }); T.replanWeek(ad, NOW, true);
   assert.equal(ad.week.slots[0].t, 'vo2l'); assert.equal(ad.week.slots[0].st, 'done');
   assert.deepEqual(Array.from(ad.week.slots.slice(1).map(s => s.t)), ['lungo', 'soglia', 'fondo']);
+});
+console.log('Il cuore comanda');
+// Con FC massima 182 e a riposo 60: zona 4 158–170, zona 5 170–182.
+const W = (hrz, dur, o) => Object.assign({ kind: 'work', hrz, dur, f: [0.6, 0.7] }, o || {});
+test('chi comanda: fasi costanti il cuore, ripetute lunghe i richiami finali, brevi e sprint i watt', () => {
+  assert.equal(T.hrMode(W(2, 1200)), 'steer'); assert.equal(T.hrMode(W(3, 480)), 'steer'); assert.equal(T.hrMode(W(4, 300)), 'steer'); assert.equal(T.hrMode(W(4, 1200)), 'steer');
+  assert.equal(T.hrMode(W(4, 240)), 'cue'); assert.equal(T.hrMode(W(5, 240)), 'cue'); assert.equal(T.hrMode(W(5, 300)), 'cue');
+  assert.equal(T.hrMode(W(5, 30)), null); assert.equal(T.hrMode(W(5, 120)), null); assert.equal(T.hrMode(W(3, 120)), null);
+  assert.equal(T.hrMode(W(5, 240, { free: true })), null); assert.equal(T.hrMode(W(1, 600, { kind: 'warm' })), null); assert.equal(T.hrMode(null), null);
+});
+test('quando la FC è assestata: 2 minuti nel fondo, 2½ in soglia, ultimi 1½–2½ minuti nelle ripetute', () => {
+  assert.equal(T.hrSettle(W(2, 1200)), 120); assert.equal(T.hrSettle(W(4, 600)), 150);
+  assert.equal(T.hrSettle(W(5, 180)), 90); assert.equal(T.hrSettle(W(5, 240)), 120); assert.equal(T.hrSettle(W(5, 300)), 150);
+});
+test('correzione dei watt proporzionale alla distanza dalla zona, limitata', () => {
+  assert.equal(T.hrNeed(164, 158, 170, 60, 0.08), 1);
+  assert.equal(T.hrNeed(140, 158, 170, 60, 0.08), 1.08);
+  assert.equal(T.hrNeed(190, 158, 170, 60, 0.08), 0.92);
+  assert.ok(Math.abs(T.hrNeed(158, 158, 170, 60, 0.08) - 104 / 98) < 1e-9);
+});
+test('fine ripetuta: in zona 4 passo proporzionale, in zona 5 passi piccoli, tetto e pavimento', () => {
+  assert.equal(T.blockAdj(1, 150, 158, 170, 60, 4, true), 1.08);
+  assert.equal(T.blockAdj(1, 154, 158, 170, 60, 4, true), 1.06);
+  assert.equal(T.blockAdj(1, 160, 170, 182, 60, 5, true), 1.04);
+  assert.equal(T.blockAdj(1, 166, 170, 182, 60, 5, true), 1.02);
+  assert.equal(T.blockAdj(1.19, 150, 170, 182, 60, 5, true), 1.2);
+  assert.equal(T.blockAdj(1, 150, 158, 170, 60, 4, false), 1, 'watt chiesti non tenuti: non si alza');
+  assert.equal(T.blockAdj(1, 175, 158, 170, 60, 4, true), 0.96);
+  assert.equal(T.blockAdj(0.81, 175, 158, 170, 60, 4, true), 0.8);
+  assert.equal(T.blockAdj(1.04, 165, 158, 170, 60, 4, true), 1.04, 'in zona: invariato');
+  assert.equal(T.blockAdj(1, 0, 158, 170, 60, 4, true), 1, 'senza FC: invariato');
+});
+test('sedute del piano: soglia guidata dal cuore, 4 \u00d7 4\u2032 con richiami finali, 30/15 sui watt', () => {
+  const modes = (t, lv) => { const ad = mkAd(prof({ min: 60 }), { [t]: lv }); return Array.from(new Set(T.matRow(ad, { k: 'x', t }, {}).phases.filter(p => p.kind === 'work' && p.hrz >= 4).map(p => T.hrMode(p)))); };
+  assert.deepEqual(modes('soglia', 0), ['steer']);
+  assert.deepEqual(modes('vo2l', 3), ['cue']);
+  assert.deepEqual(modes('vo2s', 2), [null]);
 });
 console.log('\n' + pass + ' superati, ' + fail + ' falliti');
 process.exit(fail ? 1 : 0);
