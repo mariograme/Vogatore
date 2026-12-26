@@ -345,6 +345,65 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
 .tscroll{overflow-x:auto}
 .pdone{display:flex;flex-direction:column;gap:10px}
 .pdone h2{margin:0;font-family:var(--num);font-size:26px;font-weight:600}
+/* Piano adattivo */
+.adweek{display:flex;gap:4px}
+.adweek button{position:relative;flex:1 1 0;min-width:0;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border:1.5px solid var(--line);border-radius:8px;background:transparent;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adweek button i{display:block;width:100%;height:5px;border-radius:2px;background:var(--z2)}
+.adweek button.hard i{background:var(--z4)}
+.adweek button.str i{background:var(--wood)}
+.adweek button.test i{background:var(--ink)}
+.adweek button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.adweek button[data-st="ok"]{color:var(--ink)}
+.adweek button[data-st="ok"]::after{content:"✓";position:absolute;right:4px;bottom:3px;font-size:12px;color:var(--water)}
+.adweek button[data-st="sk"]{opacity:.5;text-decoration:line-through}
+.adweek button.sel{border-color:var(--ink);background:var(--surface-2);color:var(--ink)}
+.adrev{background:var(--water-soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.adrev ul,.adrevs ul{margin:0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:3px}
+.adchk{display:flex;flex-direction:column;gap:5px}
+.adchk .q{display:grid;grid-template-columns:4.4rem repeat(3,minmax(0,1fr));gap:4px;align-items:center;font-size:14px}
+.adchk .q button{min-height:34px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-size:13.5px;padding:0 2px}
+.adchk .q button.on{background:var(--water);border-color:var(--water);color:var(--surface)}
+.adgoals{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:520px){.adgoals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adgoals button{text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.adgoals button b{font-size:16px}
+.adgoals button small{color:var(--muted);font-size:13px;line-height:1.3}
+.adgoals button.on{border-color:var(--wood);background:var(--wood-soft)}
+.adform{display:flex;flex-direction:column;gap:8px}
+.adform select{width:auto}
+.adtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (min-width:520px){.adtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.adtiles div{background:var(--surface-2);border-radius:10px;padding:8px 10px;min-width:0}
+.adtiles span{display:block;font-size:12px;color:var(--muted)}
+.adtiles b{display:block;font-family:var(--num);font-weight:600;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+.adtiles small{display:block;font-size:12px;color:var(--muted)}
+.adh{margin:4px 0 0;font-family:var(--num);font-size:20px;font-weight:600}
+.adrevs{display:flex;flex-direction:column;gap:10px}
+.adrevs .lab{color:var(--ink)}
+.sxsum{margin:0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:2px}
+.sxsum small{color:var(--muted)}
+.strbox{background:var(--surface);border:2px solid var(--wood);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.strbox .chead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.strbox .lab{color:var(--wood)}
+.srest{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--water);color:var(--surface);border-radius:10px;padding:6px 8px 6px 12px;font-family:var(--num);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.srest .btn{color:var(--ink)}
+.sxlist{display:flex;flex-direction:column;gap:8px}
+.sx{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
+.sx[data-done="1"]{border-color:var(--water)}
+.sxh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sx h3{margin:0;font-size:17px;font-weight:600}
+.sx .tg{font-family:var(--num);font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+.sx .tg small{font-family:var(--txt);font-size:13px;font-weight:500;color:var(--muted)}
+.sx .sets{display:flex;gap:6px;flex-wrap:wrap}
+.sx .sets button{width:46px;min-height:42px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-family:var(--num);font-weight:700;font-size:18px}
+.sx .sets button.on{background:var(--water);border-color:var(--water);color:var(--surface)}
+.sx .fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sx .fb button{min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;font-size:14.5px}
+.sx .fb button.on{background:var(--wood);border-color:var(--wood);color:var(--on-wood)}
+.sx .ld{display:flex;align-items:center;gap:6px;font-size:14px}
+.sx .ld{flex-wrap:wrap}
+.sx .ld input{width:84px}
+.sx .ld .hint{flex-basis:100%}
 
 @media (prefers-reduced-motion:reduce){.dot,.gauge .mark,summary::after{animation:none!important;transition:none!important}}
 
@@ -499,7 +558,7 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
     <div class="chead"><div class="lab" id="eLab">Fine seduta</div><button class="btn small" id="btnEndClose" type="button">Chiudi</button></div>
     <h2 id="eTitle"></h2>
     <ul class="ecom" id="eCom"></ul>
-    <div><div class="lab">Quanto è stata dura? 1 facilissima, 10 il massimo</div><div class="rpe" id="eRpe"></div></div>
+    <div id="eRpeRow"><div class="lab">Quanto è stata dura? 1 facilissima, 10 il massimo</div><div class="rpe" id="eRpe"></div></div>
     <div class="acts" id="eActs"></div>
   </section>
 
@@ -519,6 +578,15 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
     <div class="cfoot"><span class="hint" id="cNext"></span><span class="acts"><button class="btn small" id="btnSkip" type="button">Salta fase</button><button class="btn small" id="btnCoachOff" type="button">Chiudi coach</button></span></div>
   </section>
 
+  <section class="strbox" id="strBox" aria-label="Seduta di forza" hidden>
+    <div class="chead"><div class="lab" id="sLab">Forza</div><div class="cclock" id="sClock">0:00</div></div>
+    <div class="srest" id="sRest" role="timer" hidden><span id="sRestTxt"></span><button class="btn small" id="btnRestSkip" type="button">Salta</button></div>
+    <p class="hint" id="sCue"></p>
+    <div class="sxlist" id="sList"></div>
+    <div><div class="lab">Quanto è stata dura la seduta? 1 facilissima, 10 il massimo</div><div class="rpe" id="sRpe"></div></div>
+    <div class="acts"><button class="btn primary" id="btnStrSave" type="button">Salva la seduta</button><button class="btn small danger" id="btnStrCancel" type="button">Annulla la seduta</button></div>
+  </section>
+
   <section class="coachcard" id="coachCard" aria-label="Coach">
     <div class="pdone" id="planDoneBox" hidden>
       <div class="lab" id="pdLab">Piano 8 settimane completato</div>
@@ -526,6 +594,7 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
       <p class="hint" id="pdTxt"></p>
       <button class="btn primary" id="btnNewCycle" type="button">Inizia il ciclo successivo</button>
       <p class="hint">Stesso schema, fondi più lunghi del 15% e watt calcolati sulla soglia del test finale.</p>
+      <button class="btn" id="btnToAdapt" type="button">Passa al piano adattivo: obiettivo a scelta, senza fine</button>
     </div>
     <div class="pbox" id="planBox" hidden>
       <div class="lab" id="pLab">Piano 8 settimane</div>
@@ -545,6 +614,31 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
         <button class="btn small" id="btnPlanSee" type="button">Vedi tutto il piano</button>
       </div>
       <button class="linkbtn" id="btnAlt" type="button">Oggi preferisco un altro allenamento</button>
+    </div>
+    <div class="pbox" id="adBox" hidden>
+      <div class="pbox" id="adSetupV" hidden>
+        <div class="lab">Piano adattivo</div>
+        <h2>Costruiamo il piano su di te</h2>
+        <p class="hint">Scegli l'obiettivo e quanto tempo hai. Il piano non finisce: ogni settimana guarda come sono andate le sedute, la fatica che segni, i dati del cuore e come ti senti, e decide la successiva. I livelli di partenza li prendo dal tuo storico.</p>
+        <div id="adSetupForm"></div>
+        <button class="btn primary" id="btnAdCreate" type="button">Crea il piano</button>
+      </div>
+      <div class="pbox" id="adPlanV" hidden>
+        <div class="lab" id="adLab">Piano adattivo</div>
+        <div class="adweek" id="adWeek"></div>
+        <div class="adrev" id="adRev" hidden></div>
+        <h2 id="adTitle"></h2>
+        <div class="pmeta" id="adMeta"></div>
+        <p class="hint" id="adGoal"></p>
+        <div id="adProf"></div>
+        <p class="padvice"><b>Perché questa seduta</b><span id="adWhy"></span></p>
+        <div class="adchk" id="adChk"></div>
+        <div class="pwarn" id="adWarn" hidden></div>
+        <details class="pdet" id="adDet"><summary>Struttura della seduta</summary><div id="adSteps"></div></details>
+        <button class="btn primary" id="btnAdGo" type="button">Fai questa seduta con il coach</button>
+        <div class="acts" id="adActs"></div>
+        <button class="linkbtn" id="btnAdAlt" type="button">Oggi preferisco un altro allenamento</button>
+      </div>
     </div>
     <div class="abox" id="altBox">
     <div class="lab">Coach</div>
@@ -612,6 +706,11 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
     <canvas id="chart" role="img" aria-label="Grafico della potenza negli ultimi 5 minuti"></canvas>
   </section>
 
+  <details id="dAdapt">
+    <summary>Piano adattivo</summary>
+    <div class="sec" id="adSec"></div>
+  </details>
+
   <details id="dPlan">
     <summary>Piano 8 settimane</summary>
     <div class="sec">
@@ -656,8 +755,9 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
     <summary>Impostazioni</summary>
     <div class="sec">
       <div class="set">
-        <div class="row"><label for="inPlan">Proponi le sedute del piano 8 settimane</label><input id="inPlan" type="checkbox"></div>
-        <div class="row"><span class="hint">Riparte dalla settimana 1, lo storico resta.</span><button class="btn small danger" id="btnPlanReset" type="button">Ricomincia il piano</button></div>
+        <div class="row"><label for="selPlanMode">Piano proposto dal coach</label><select id="selPlanMode" style="width:auto"><option value="adapt">Adattivo</option><option value="p8">8 settimane</option><option value="off">Nessuno</option></select></div>
+        <p class="hint">Adattivo: obiettivo a scelta, senza fine, si corregge sui risultati. 8 settimane: il piano fisso di partenza.</p>
+        <div class="row" id="rowPlanReset"><span class="hint">Piano 8 settimane: riparte dalla settimana 1, lo storico resta.</span><button class="btn small danger" id="btnPlanReset" type="button">Ricomincia il piano</button></div>
       </div>
       <div class="set">
         <div class="row"><label for="inWeight">Peso corporeo (kg)</label><input id="inWeight" type="number" inputmode="decimal" min="35" max="200" step="0.5"></div>
@@ -899,7 +999,7 @@ function buildTcx(rec){
 // Tipo di seduta, per confrontare solo allenamenti simili.
 function recKind(r){
   const c = r && r.coach; if(!c) return 'libero';
-  if(c.id === 'piano'){ const t = c.ptype; return t === 'test' ? 'test' : (t === 'fondo' || t === 'tecnica') ? 'fondo' : t === 'vo2' ? 'intervalli' : t === 'medio' ? 'altro' : t === 'soglia' ? 'soglia' : 'altro'; }
+  if(c.id === 'piano' || c.id === 'adapt'){ const t = c.ptype; return t === 'test' ? 'test' : (t === 'fondo' || t === 'tecnica') ? 'fondo' : t === 'vo2' ? 'intervalli' : t === 'medio' ? 'altro' : t === 'soglia' ? 'soglia' : 'altro'; }
   return c.id || 'libero';
 }
 function testWatts(r){ const c = r && r.coach; if(!c) return null; return c.testAvg || (c.newRef && recKind(r) === 'test' ? Math.round(c.newRef / 0.9) : null); }
@@ -979,7 +1079,7 @@ const store = {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const hex = (dv) => { let s = ''; for(let i = 0; i < dv.byteLength; i++) s += dv.getUint8(i).toString(16).padStart(2, '0') + ' '; return s.trim(); };
 
-const APP_VERSION = 17;
+const APP_VERSION = 18;
 // UUID sempre per esteso: alcuni browser (Bluefy) non accettano gli alias numerici a 16 bit.
 const u16 = (n) => '0000' + n.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb';
 const FTMS = u16(0x1826), ROWER = u16(0x2ad1), HRS = u16(0x180d), HRM = u16(0x2a37);
@@ -1156,7 +1256,8 @@ function stopSession(){
     showEnd(rec, false); toast('Allenamento demo terminato: non viene salvato.'); queueRender(); return;
   }
   history.unshift(rec);
-  if(cres && cres.sid && cres.done) planMark(cres.sid, 'coach');
+  if(cres && cres.id === 'piano' && cres.sid && cres.done) planMark(cres.sid, 'coach');
+  const adLine = cres && cres.id === 'adapt' ? adRowDone(cres, rec) : '';
   if(cres && cres.hrK){ cfg.hrK = cres.hrK; store.set('vg.cfg', cfg); }
   if(cres && cres.newRef) applyRef(cres.newRef, cres.kind === 'test' ? 'test' : 'coach');
   C.refCache = undefined; C.hrkCache = undefined;
@@ -1165,11 +1266,12 @@ function stopSession(){
   rec.comment = makeComment(rec, history);
   if(rec.refUp) rec.comment.splice(1, 0, 'Dallo storico risulti più forte: soglia portata a ' + rec.refUp + ' W.');
   if(cres && cres.sid && !cres.done) rec.comment.splice(1, 0, 'Seduta del piano non completata: resta da fare, oppure segnala fatta dal piano.');
+  if(adLine) rec.comment.splice(rec.comment.length - 1, 0, adLine);
   const saved = saveHistory();
   if(!saved) toast('Allenamento concluso, ma il telefono non ha permesso di salvarlo nello storico. Fai una copia di sicurezza dalle Impostazioni.', 8000);
   showEnd(rec, saved);
   log('Allenamento concluso: ' + fmtTime(rec.dur) + ', ' + rec.dist + ' m, ' + rec.kcal + ' kcal');
-  renderHistory(); renderPlanAll(); renderProgress(); queueRender();
+  renderHistory(); renderPlanAll(); renderProgress(); renderAdapt(); queueRender();
 }
 // Record dell'allenamento con le misure calcolate sui campioni completi, prima di sfoltirli per il salvataggio.
 function buildRec(s, cres){
@@ -1189,9 +1291,10 @@ function buildRec(s, cres){
 }
 // Testo del prossimo passo: la seduta del piano se attivo, altrimenti la proposta del coach.
 function nextText(rec, hist){
-  const nx = cfg.planOn ? planNext() : null;
+  if(cfg.planMode === 'adapt') return adNextText();
+  const nx = cfg.planMode === 'p8' ? planNext() : null;
   if(nx) return 'Prossima seduta del piano: settimana ' + nx.w + ', ' + nx.title + (planIsHard(nx) && rec.coach && rec.coach.hard ? ', non prima di dopodomani' : '') + '.';
-  if(cfg.planOn && !nx) return 'Piano completato: dalla scheda del coach puoi iniziare il ciclo successivo.';
+  if(cfg.planMode === 'p8' && !nx) return 'Piano completato: dalla scheda del coach puoi iniziare il ciclo successivo.';
   const r = recommend(hist, curRef(), cfg.refAt || 0, Date.now() + 864e5);
   return 'Prossima volta: ' + planTitle(r.id, r.size) + '. ' + r.why;
 }
@@ -1204,6 +1307,7 @@ function renderEnd(){
   $('eTitle').textContent = (rec.coach && rec.coach.name ? rec.coach.name : 'Voga libera') + ' · ' + fmtTime(rec.dur) + ' · ' + rec.dist.toLocaleString('it-IT') + ' m';
   const ul = $('eCom'); ul.textContent = '';
   (rec.comment || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  $('eRpeRow').hidden = false;
   const rp = $('eRpe'); rp.textContent = '';
   for(let i = 1; i <= 10; i++){ const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i); b.dataset.rpe = String(i); b.className = rec.rpe === i ? 'on' : ''; b.setAttribute('aria-label', 'Fatica ' + i + ' su 10'); b.setAttribute('aria-pressed', rec.rpe === i ? 'true' : 'false'); rp.append(b); }
   const acts = $('eActs'); acts.textContent = '';
@@ -1216,9 +1320,11 @@ $('eRpe').addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-rpe]'); if(!b || !END.rec) return;
   const rec = END.rec; rec.rpe = +b.dataset.rpe; rec.load = Math.round(rec.rpe * rec.dur / 60);
   const keep = (rec.comment || []).filter(t => /^(Seduta del piano non completata|Dallo storico risulti)/.test(t));
+  const adLine = END.saved && rec.coach && rec.coach.id === 'adapt' ? adRowDone(rec.coach, rec) : '';
   rec.comment = makeComment(rec, END.saved ? history : [rec].concat(history));
   keep.reverse().forEach(t => rec.comment.splice(1, 0, t));
-  if(END.saved){ saveHistory(); renderHistory(); }
+  if(adLine) rec.comment.splice(rec.comment.length - 1, 0, adLine);
+  if(END.saved){ saveHistory(); renderHistory(); renderAdapt(); }
   renderEnd();
 });
 $('btnEndClose').addEventListener('click', () => { $('endCard').hidden = true; });
@@ -1231,7 +1337,7 @@ function setHrMax(v){
 // la pagina si ferma e la partenza al primo colpo non scatta. Senza dati dal vogatore da 10 minuti si lascia spegnere.
 const WK = { pending: false, state: 'non richiesto', retryAt: 0 };
 function wakeWanted(){
-  if(S.session || C.plan) return true;
+  if(S.session || C.plan || (ad && ad.live)) return true;
   if(S.conn === 'demo' || S.conn === 'connecting' || S.conn === 'reconnecting') return true;
   return S.conn === 'connected' && (S.lastPacket === 0 || performance.now() - S.lastPacket < 600000);
 }
@@ -2195,8 +2301,9 @@ function planPhases(sess){
     else if(kind === 'cool') label = 'Defaticamento';
     else if(kind === 'test') label = 'Test 10 minuti';
     else if(kind === 'rec') label = /^Esercizio/.test(x.txt) ? 'Esercizio tecnico' : 'Recupero';
-    else label = x.rn ? (blocks ? 'Blocco ' : 'Ripetuta ') + x.rk + ' di ' + x.rn : ({ 2: 'Fondo', 3: 'Ritmo medio', 4: 'Soglia', 5: 'Forte' })[x.z];
-    return { kind, label, dur: x.t, f: kind === 'test' ? null : ZPOW[x.z], spm: parseSpm(x.spm), hrz: x.z, tip: x.txt, say: /:/.test(x.txt) && kind !== 'warm' && kind !== 'cool' };
+    else label = x.rn ? (x.free ? 'Sprint ' : blocks ? 'Blocco ' : 'Ripetuta ') + x.rk + ' di ' + x.rn : ({ 2: 'Fondo', 3: 'Ritmo medio', 4: 'Soglia', 5: 'Forte' })[x.z];
+    // free: sprint a tutta, senza fascia di watt.
+    return { kind, label, dur: x.t, f: kind === 'test' || x.free ? null : ZPOW[x.z], spm: parseSpm(x.spm), hrz: x.z, tip: x.txt, say: /:/.test(x.txt) && kind !== 'warm' && kind !== 'cool', free: !!x.free };
   });
 }
 // Ciclo 2 e successivi: stesso schema, fondi lunghi (zona 2, almeno 10 minuti) più lunghi del 15% a ciclo, fino a +30%.
@@ -2318,6 +2425,429 @@ function hrAt(fr){ if(!(cfg.hrMax > 0)) return null; return Math.round(cfg.hrRes
 function zoneIdx(hr){ if(!hr || !(cfg.hrMax > 0)) return 0; let z = 0; for(const fr of [0.5, 0.6, 0.7, 0.8, 0.9]) if(hr >= hrAt(fr)) z++; return z; }
 function zoneOf(hr){ if(!hr || !(cfg.hrMax > 0)) return ''; const z = zoneIdx(hr); return z ? 'Z' + z : 'sotto Z1'; }
 /*COACH-END*/
+/*ADAPT-START*/
+// ---------- Piano adattivo: senza fine, costruito sull'obiettivo e corretto dai risultati ----------
+// Settimane raggruppate in blocchi di 4: tre di carico e una di scarico che chiude con il test. Ogni tipo di seduta ha una scala di livelli:
+// sale di un gradino quando l'ultima seduta di quel tipo è riuscita (completata, in obiettivo, fatica nella norma), resta o scende altrimenti,
+// al massimo un gradino a settimana per tipo. A fine settimana un bilancio guarda costanza, carico e segnali di fatica e decide la successiva.
+const DAYMS = 864e5;
+const AGOALS = {
+  vo2: { name: 'VO2max', row: 3, str: 1, txt: 'Due sedute intense a settimana: ripetute lunghe di 3–5 minuti (protocollo 4 × 4, Helgerud 2007) e ripetute brevi 30/15 (Rønnestad 2020), con il fondo per la base. Si misura con il test dei 10 minuti.' },
+  muscle: { name: 'Massa muscolare', row: 2, str: 3, txt: 'La massa la costruisce la forza: 2–3 sedute a settimana vicine al cedimento (1–3 ripetute in riserva) con carichi in progressione. Il vogatore resta corto: fondo per il recupero e sprint per la potenza.' },
+  fat: { name: 'Dimagrimento', row: 3, str: 2, txt: 'Più minuti a settimana: un fondo lungo, un lavoro di ritmo o di ripetute brevi, e 2 sedute di forza per conservare il muscolo mentre il peso scende. Il deficit lo fa la tavola: il piano aiuta e misura.' },
+  endurance: { name: 'Resistenza', row: 3, str: 1, txt: 'Volume quasi tutto in zona 2 (schema 80/20) con una seduta di soglia a settimana: allunga il tempo che riesci a tenere un ritmo sostenuto.' },
+  balanced: { name: 'Forma generale', row: 3, str: 2, txt: 'Un po’ di tutto: fondo, una seduta intensa che alterna VO2max e soglia di blocco in blocco, un fondo lungo e 2 sedute di forza.' }
+};
+// ptype = tipo per il coach e lo storico; rpe = fatica attesa (1–10); lad = scala di livelli da cui legge.
+const ATYPES = {
+  fondo: { name: 'Fondo', short: 'Fondo', ptype: 'fondo', rpe: 3, hard: false, lad: 'fondo' },
+  lungo: { name: 'Fondo lungo', short: 'Lungo', ptype: 'fondo', rpe: 4, hard: false, lad: 'fondo' },
+  tecnica: { name: 'Tecnica', short: 'Tecnica', ptype: 'tecnica', rpe: 3, hard: false, lad: null },
+  tempo: { name: 'Ritmo medio', short: 'Ritmo', ptype: 'medio', rpe: 5, hard: false, lad: 'tempo' },
+  soglia: { name: 'Soglia', short: 'Soglia', ptype: 'soglia', rpe: 7, hard: true, lad: 'soglia' },
+  vo2l: { name: 'VO2max, ripetute lunghe', short: 'VO2 lunghe', ptype: 'vo2', rpe: 8, hard: true, lad: 'vo2l' },
+  vo2s: { name: 'VO2max, ripetute brevi', short: 'VO2 brevi', ptype: 'vo2', rpe: 8, hard: true, lad: 'vo2s' },
+  sprint: { name: 'Sprint', short: 'Sprint', ptype: 'vo2', rpe: 7, hard: true, lad: 'sprint' },
+  test: { name: 'Test 10 minuti', short: 'Test', ptype: 'test', rpe: 9, hard: true, lad: null },
+  forza: { name: 'Forza', short: 'Forza', ptype: 'forza', rpe: 7, hard: false, lad: null }
+};
+// Scale: vo2l/soglia/tempo [ripetute, secondi di lavoro, secondi di recupero]; vo2s/sprint [serie, ripetute, lavoro, recupero]. Fondo: 14 + 3 × livello minuti.
+const LAD = {
+  vo2l: [[3, 180, 120], [4, 180, 120], [3, 240, 150], [4, 240, 180], [5, 240, 180], [4, 300, 180], [5, 300, 180]],
+  vo2s: [[1, 10, 30, 30], [1, 12, 30, 30], [2, 8, 30, 15], [2, 10, 30, 15], [3, 9, 30, 15], [3, 11, 30, 15], [3, 13, 30, 15]],
+  soglia: [[3, 300, 120], [3, 360, 120], [4, 300, 120], [3, 480, 180], [2, 720, 180], [3, 600, 180], [2, 900, 180], [2, 1200, 240]],
+  tempo: [[2, 480, 120], [2, 600, 120], [3, 480, 120], [2, 720, 120], [3, 600, 120], [2, 900, 150], [2, 1200, 180], [1, 1800, 0]],
+  sprint: [[1, 6, 10, 50], [1, 8, 10, 50], [1, 10, 10, 50], [1, 6, 15, 45], [1, 8, 15, 45], [2, 6, 15, 45], [2, 8, 15, 45]]
+};
+const LAD_NAME = { fondo: 'Fondo', vo2l: 'VO2max, ripetute lunghe', vo2s: 'VO2max, ripetute brevi', soglia: 'Soglia', tempo: 'Ritmo medio', sprint: 'Sprint' };
+const LAD_KEYS = ['fondo', 'vo2l', 'vo2s', 'soglia', 'tempo', 'sprint'];
+function ladMax(k){ return k === 'fondo' ? 12 : LAD[k] ? LAD[k].length - 1 : 0; }
+const clampI = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
+const mm = (s) => (s % 60 ? Math.floor(s / 60) + '′' + String(s % 60).padStart(2, '0') + '″' : s / 60 + '′');
+// Nome breve di un livello: "4 × 4′", "3 × 13 × 30/15", "23′" (fondo).
+function lvTitle(k, lv){
+  if(k === 'fondo') return (14 + 3 * lv) + '′';
+  const L = LAD[k] && LAD[k][clampI(lv, 0, ladMax(k))]; if(!L) return '';
+  if(k === 'vo2l' || k === 'soglia') return L[0] + ' × ' + mm(L[1]);
+  if(k === 'tempo') return L[0] > 1 ? L[0] + ' × ' + mm(L[1]) : mm(L[1]) + ' continui';
+  if(k === 'vo2s') return (L[0] > 1 ? L[0] + ' × ' : '') + L[1] + ' × ' + L[2] + '/' + L[3];
+  if(k === 'sprint') return (L[0] > 1 ? L[0] + ' × ' : '') + L[1] + ' sprint da ' + L[2] + '″';
+  return '';
+}
+// Composizione della settimana per obiettivo e sedute al vogatore. Segnaposto risolti sul blocco (dispari/pari), così l'intensità cambia volto ogni 4 settimane:
+// VO = ripetute del blocco, VX = l'altra variante, QF/QE/QB = seduta di qualità che alterna tra due tipi.
+const AMIX = {
+  vo2: { 2: ['VO', 'fondo'], 3: ['VO', 'fondo', 'VX'], 4: ['VO', 'fondo', 'VX', 'lungo'], 5: ['VO', 'fondo', 'VX', 'lungo', 'fondo'], 6: ['VO', 'fondo', 'soglia', 'VX', 'lungo', 'fondo'] },
+  muscle: { 2: ['sprint', 'fondo'], 3: ['sprint', 'fondo', 'fondo'], 4: ['sprint', 'fondo', 'vo2s', 'fondo'], 5: ['sprint', 'fondo', 'vo2s', 'fondo', 'fondo'], 6: ['sprint', 'fondo', 'vo2s', 'fondo', 'tecnica', 'fondo'] },
+  fat: { 2: ['lungo', 'QF'], 3: ['lungo', 'QF', 'fondo'], 4: ['lungo', 'vo2s', 'fondo', 'tempo'], 5: ['lungo', 'vo2s', 'fondo', 'tempo', 'fondo'], 6: ['lungo', 'vo2s', 'fondo', 'tempo', 'fondo', 'fondo'] },
+  endurance: { 2: ['lungo', 'soglia'], 3: ['lungo', 'soglia', 'fondo'], 4: ['lungo', 'soglia', 'fondo', 'QE'], 5: ['lungo', 'soglia', 'fondo', 'VO', 'fondo'], 6: ['lungo', 'soglia', 'fondo', 'VO', 'fondo', 'tecnica'] },
+  balanced: { 2: ['QB', 'fondo'], 3: ['QB', 'fondo', 'lungo'], 4: ['VO', 'fondo', 'lungo', 'soglia'], 5: ['VO', 'fondo', 'lungo', 'soglia', 'fondo'], 6: ['VO', 'fondo', 'lungo', 'soglia', 'fondo', 'tecnica'] }
+};
+function rowMix(prof, block){
+  const odd = block % 2 === 1, n = clampI(prof.row, 2, 6), base = (AMIX[prof.goal] || AMIX.balanced)[n];
+  const R = { VO: odd ? 'vo2l' : 'vo2s', VX: odd ? 'vo2s' : 'vo2l', QF: odd ? 'vo2s' : 'tempo', QE: odd ? 'tempo' : 'vo2l', QB: odd ? 'vo2l' : 'soglia' };
+  return base.map(t => R[t] || t);
+}
+function adDefaults(goal){
+  const g = AGOALS[goal] || AGOALS.balanced;
+  return { goal: AGOALS[goal] ? goal : 'balanced', row: g.row, str: g.str, min: 30, long: true, eq: 'corpo' };
+}
+function adWeek0(ms){ const d = new Date(ms); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+// Settimana: coda ordinata di sedute (nessun giorno fisso: con i turni decide il giorno, il piano decide l'ordine e le distanze).
+// Scarico: stesse sedute, volume ridotto, una seduta di tecnica al posto di un fondo, il test in fondo alla settimana al posto dell'ultima intensa.
+function makeWeek(prof, block, wib, start, rot, opt){
+  opt = opt || {};
+  const deload = wib >= 4;
+  let R = rowMix(prof, block);
+  if(deload){
+    let hi = -1; R.forEach((t, i) => { if(ATYPES[t].hard) hi = i; });
+    if(hi < 0) R.forEach((t, i) => { if(t === 'fondo') hi = i; });
+    if(hi >= 0) R.splice(hi, 1);
+    const fi = R.indexOf('fondo'); if(fi >= 0 && R.length >= 2) R[fi] = 'tecnica';
+  } else if(opt.needTest){
+    const hi = R.findIndex(t => ATYPES[t].hard); if(hi >= 0) R.splice(hi, 1);
+    R.unshift('test');
+  }
+  const F = clampI(prof.str, 0, 3), N = R.length + F, out = [];
+  let ri = 0, fi = 0;
+  for(let pos = 0; pos < N; pos++){
+    const wantF = fi < F && (ri >= R.length || (fi + 0.5) * N / F <= pos + 1);
+    if(wantF){ out.push({ t: 'forza', sv: 'ABC'[(rot + fi) % 3] }); fi++; }
+    else out.push({ t: R[ri++] });
+  }
+  if(deload) out.push({ t: 'test' });
+  const key = start.toString(36);
+  return { start, block, wib, deload, early: !!opt.early, partial: !!opt.partial, ups: {}, slots: out.map((s, i) => Object.assign({ k: key + '-' + i, st: null }, s)) };
+}
+// ---------- sedute del vogatore costruite dal livello ----------
+const hWarm = (prog3) => [PST(240, 1, '18–20', 'Riscaldamento'), PST(120, 2, '22', 'Progressione')].concat(prog3 ? [PST(60, 3, '24–26', 'Progressione')] : []);
+const ACUE = {
+  vo2l: ['Tempo vicino al massimo consumo di ossigeno: lo stimolo più diretto per il VO2max.', 'Parti forte ma non a tutta: la FC arriva in zona 5 nella seconda metà della ripetuta. L’ultima deve essere la più dura, non la prima. Il recupero è sempre attivo.'],
+  vo2s: ['Tante ripetute brevi: molti minuti sopra il 90% della FC massima con meno fatica di una ripetuta lunga.', 'Le prime sembrano facili: non accelerare. Nei recuperi continua a vogare piano. I watt delle ultime devono essere quelli delle prime.'],
+  soglia: ['Alzare la potenza che riesci a tenere a lungo.', 'Un ritmo che potresti tenere 30–40 minuti: duro ma controllato, watt uguali in tutti i blocchi.'],
+  tempo: ['Ritmo medio sostenuto: molte calorie e resistenza, recupero rapido.', 'Respiro profondo ma regolare, frasi brevi ancora possibili. Qui comanda il cuore: zona 3.'],
+  sprint: ['Potenza: recluta le fibre veloci di gambe e schiena, utile anche alla forza.', 'Massima potenza dal primo colpo, gambe esplosive e busto fermo. Nel recupero voga pianissimo: ogni sprint deve valere il primo.'],
+  fondo: ['Base aerobica: mitocondri, capillari e recupero tra le sedute intense.', 'Devi poter parlare. Se la FC esce dalla zona 2 il coach abbassa i watt: seguilo.'],
+  lungo: ['La seduta più lunga della settimana: resistenza e consumo di grassi.', 'Parti più piano di quanto vorresti, acqua a portata di mano. La FC deve restare in zona 2 anche alla fine.'],
+  test: ['Misurare dove sei arrivato e ritarare tutti i watt.', 'Stesso livello d’acqua, stessa ora e stesso riscaldamento dei test precedenti. Parti al ritmo che pensi di tenere per 10 minuti, ultimi 2 a tutta.']
+};
+function rowSteps(t, lv, o){
+  const L = LAD[t] && LAD[t][lv];
+  if(t === 'vo2l') return hWarm(true).concat([PREP(L[0], [PST(L[1], 5, '28–30', 'Ripetuta: FC verso la zona 5 nella seconda metà'), PST(L[2], 1, '18–20', 'Recupero attivo, non fermarti')], true), pDef(240)]);
+  if(t === 'soglia') return hWarm(false).concat([PREP(L[0], [PST(L[1], 4, '24–26', 'Soglia: duro ma controllato'), PST(L[2], 1, '18', 'Recupero attivo')], true), pDef()]);
+  if(t === 'tempo') return [pRisc(), L[0] > 1 ? PREP(L[0], [PST(L[1], 3, '22–24', 'Ritmo medio: respiro profondo ma regolare'), PST(L[2], 1, '18–20', 'Recupero')], true) : PST(L[1], 3, '22–24', 'Ritmo medio continuo'), pDef()];
+  if(t === 'vo2s' || t === 'sprint'){
+    const out = t === 'vo2s' ? hWarm(true) : [pRisc(), PST(120, 2, '22', 'Progressione')];
+    for(let i = 0; i < L[0]; i++){
+      const pre = L[0] > 1 ? 'Serie ' + (i + 1) + ': ' : '';
+      const work = t === 'vo2s' ? PST(L[2], 5, '30–32', pre + L[2] + '″ forte, watt che puoi ripetere fino in fondo') : Object.assign(PST(L[2], 5, '30–36', pre + 'sprint, massima potenza'), { free: true });
+      out.push(PREP(L[1], [work, PST(L[3], 1, '18', t === 'vo2s' ? 'Recupero leggero, continua a vogare' : 'Recupero lento')], true));
+      if(i < L[0] - 1) out.push(PST(180, 1, '18–20', 'Recupero tra le serie'));
+    }
+    if(t === 'sprint') out.push(PST(300, 2, '20–22', 'Fondo sciolto'));
+    return out.concat([pDef(t === 'vo2s' ? 300 : 180)]);
+  }
+  if(t === 'fondo' || t === 'lungo'){
+    const st = [pRisc(), PST(o.main, 2, '20–22', t === 'lungo' ? 'Fondo lungo: FC in zona 2 fino alla fine' : 'Fondo costante, stessa potenza dall’inizio alla fine')];
+    if(o.allunghi) st.push(PREP(4, [PST(20, 4, '26–28', 'Allungo: spinta di gambe decisa'), PST(40, 1, '18', 'Recupero lento')]));
+    return st.concat([pDef()]);
+  }
+  return [];
+}
+const stepsSec = (steps) => steps.reduce((a, st) => a + (st.rep ? st.rep * st.steps.reduce((b, x) => b + x.t, 0) - (st.skip ? st.steps[st.steps.length - 1].t : 0) : st.t), 0);
+// Livello effettivo di una seduta: livello del tipo, meno 2 nello scarico, più lvOff (−1 nelle giornate di recupero incompleto),
+// ridotto finché la seduta sta nel tempo che hai (+20%).
+function slotLevel(ad, slot, o){
+  const A = ATYPES[slot.t], k = A.lad; if(!k) return null;
+  return clampI((ad.lv[k] || 0) + (o.deload ? -2 : 0) + (o.lvOff || 0), 0, ladMax(k));
+}
+function matRow(ad, slot, o){
+  const t = slot.t, A = ATYPES[t], prof = ad.prof, budget = prof.min * 60;
+  let lv = slot.lv != null && o.frozen ? slot.lv : slotLevel(ad, slot, o), steps, title, capped = false;
+  if(t === 'fondo' || t === 'lungo'){
+    const cap = Math.max(10, (t === 'lungo' && prof.long ? Math.round(prof.min * 1.5) : prof.min) - 8);
+    let m = 14 + 3 * lv; if(t === 'lungo') m = Math.max(m + 6, Math.round(m * 1.35));
+    if(o.deload) m = Math.round(m * 0.7);
+    if(m > cap){ m = cap; capped = true; }
+    m = Math.max(10, m);
+    const nth = ad.week ? ad.week.slots.filter(s => s.t === 'fondo').indexOf(slot) : 0;
+    const allunghi = t === 'fondo' && !o.deload && nth === 1;
+    steps = rowSteps(t, lv, { main: m * 60, allunghi });
+    title = (t === 'lungo' ? 'Fondo lungo ' : 'Fondo ') + m + '′' + (allunghi ? ' con allunghi' : '');
+  } else if(t === 'tecnica'){
+    const src = PLAN8_BASE.find(s => s.id === ((ad.week ? ad.week.block : 1) % 2 ? 'w1s1' : 'w4s3'));
+    steps = JSON.parse(JSON.stringify(src.steps)); title = src.title;
+    return finishRow({ id: slot.k, atype: t, type: A.ptype, lv: null, title, goal: src.goal, cue: src.cue, steps });
+  } else if(t === 'test'){
+    steps = pTest(); title = 'Test 10 minuti';
+  } else {
+    while(lv > 0 && stepsSec(rowSteps(t, lv)) > budget * 1.2){ lv--; capped = true; }
+    steps = rowSteps(t, lv); title = (t === 'soglia' ? 'Soglia ' : t === 'tempo' ? 'Ritmo medio ' : t === 'sprint' ? '' : 'VO2max ') + lvTitle(t, lv);
+    title = title.charAt(0).toUpperCase() + title.slice(1);
+  }
+  const c = ACUE[t] || ['', ''];
+  return finishRow({ id: slot.k, atype: t, type: A.ptype, lv: A.lad ? lv : null, capped, title, goal: c[0], cue: c[1] + (capped ? ' Sei al massimo per i ' + prof.min + ' minuti che hai: da qui si progredisce con i watt, che il coach alza da solo.' : ''), steps, noRef: t === 'sprint' });
+}
+function finishRow(s){ s.phases = planPhases(s); s.sec = s.phases.reduce((a, p) => a + p.dur, 0); s.min = Math.round(s.sec / 60); return s; }
+// ---------- forza ----------
+// pat = schema di movimento, eq = attrezzatura minima, r = ripetute [min, max], inc = kg in più quando si sale, v = varianti a corpo libero dalla più facile, u = 's' se in secondi.
+const EXS = {
+  squat_cl: { n: 'Squat', pat: 'squat', eq: 'corpo', r: [10, 20], v: ['Squat a corpo libero', 'Squat con pausa di 2″ in basso', 'Squat bulgaro, piede dietro su una sedia', 'Squat bulgaro con discesa in 3″'], c: 'Peso sui talloni, ginocchia nella direzione delle punte, schiena neutra. Il bulgaro si conta per gamba.' },
+  ponte: { n: 'Ponte glutei', pat: 'hinge', eq: 'corpo', r: [10, 20], v: ['Ponte glutei', 'Ponte glutei su una gamba', 'Hip thrust su una gamba, spalle sul divano', 'Stacco rumeno su una gamba'], c: 'Spingi con i talloni e stringi i glutei in alto per un secondo, senza inarcare la schiena.' },
+  pushup: { n: 'Piegamenti', pat: 'pushH', eq: 'corpo', r: [6, 15], v: ['Piegamenti con le mani su un tavolo', 'Piegamenti', 'Piegamenti con i piedi rialzati', 'Piegamenti con i piedi rialzati e discesa in 3″'], c: 'Corpo in linea dalla testa ai talloni, gomiti a 45° dal busto, petto fino a un pugno da terra.' },
+  pike: { n: 'Pike push-up', pat: 'pushV', eq: 'corpo', r: [6, 12], v: ['Pike push-up', 'Pike push-up con i piedi rialzati', 'Pike push-up con i piedi rialzati e discesa in 3″'], c: 'Bacino alto, la testa scende davanti alle mani: lavorano le spalle.' },
+  ytw: { n: 'Y-T-W a terra', pat: 'pull', eq: 'corpo', r: [8, 15], v: ['Superman', 'Y-T-W a terra', 'Y-T-W a terra con 2″ di pausa in alto'], c: 'A pancia in giù, solleva le braccia stringendo le scapole: rinforza la parte alta della schiena, che bilancia la vogata.' },
+  affondi: { n: 'Affondi indietro', pat: 'lunge', eq: 'corpo', r: [8, 15], v: ['Affondi indietro', 'Affondi indietro con discesa in 3″', 'Affondi camminati', 'Affondi saltati alternati'], c: 'Passo lungo, il ginocchio dietro sfiora terra, busto dritto. Ripetute per gamba.' },
+  plank: { n: 'Plank', pat: 'core', eq: 'corpo', r: [30, 60], u: 's', v: ['Plank sugli avambracci', 'Plank con un braccio teso, alternato', 'Plank con braccio e gamba opposti sollevati'], c: 'Glutei e addome contratti, bacino in linea con le spalle.' },
+  goblet: { n: 'Goblet squat', pat: 'squat', eq: 'manubri', r: [8, 12], inc: 2, c: 'Manubrio al petto, scendi tra le ginocchia tenendo il busto alto.' },
+  rdl_db: { n: 'Stacco rumeno con manubri', pat: 'hinge', eq: 'manubri', r: [8, 12], inc: 2, c: 'Ginocchia appena flesse, bacino indietro, manubri vicini alle gambe, schiena neutra.' },
+  floor_db: { n: 'Distensioni a terra con manubri', pat: 'pushH', eq: 'manubri', r: [8, 12], inc: 2, c: 'I gomiti toccano terra a 45° dal busto; spingi senza bloccare di scatto.' },
+  ohp_db: { n: 'Lento avanti con manubri', pat: 'pushV', eq: 'manubri', r: [8, 12], inc: 2, c: 'Addome stretto, spingi sopra la testa senza inarcare la schiena.' },
+  row_db: { n: 'Rematore con manubrio', pat: 'pull', eq: 'manubri', r: [8, 12], inc: 2, c: 'Una mano e un ginocchio su una sedia, tira il gomito verso il fianco. Ripetute per braccio.' },
+  split_db: { n: 'Squat bulgaro con manubri', pat: 'lunge', eq: 'manubri', r: [8, 12], inc: 2, c: 'Piede dietro su una sedia, scendi in verticale. Ripetute per gamba.' },
+  curl_db: { n: 'Curl con manubri', pat: 'arms', eq: 'manubri', r: [10, 15], inc: 1, c: 'Gomiti fermi ai fianchi, salita e discesa controllate.' },
+  ext_db: { n: 'Estensioni dei tricipiti con manubrio', pat: 'arms2', eq: 'manubri', r: [10, 15], inc: 1, c: 'Manubrio dietro la testa con due mani, gomiti alti e fermi.' },
+  squat_bb: { n: 'Squat con bilanciere', pat: 'squat', eq: 'palestra', r: [6, 10], inc: 2.5, c: 'Scendi almeno con le cosce parallele a terra, ginocchia in fuori, schiena neutra.' },
+  legpress: { n: 'Pressa', pat: 'squat', eq: 'palestra', r: [8, 12], inc: 5, c: 'Schiena appoggiata, ginocchia che non si chiudono verso l’interno.' },
+  rdl_bb: { n: 'Stacco rumeno con bilanciere', pat: 'hinge', eq: 'palestra', r: [6, 10], inc: 2.5, c: 'Il bilanciere scorre sulle cosce, bacino indietro, schiena neutra.' },
+  legcurl: { n: 'Leg curl', pat: 'hinge', eq: 'palestra', r: [10, 15], inc: 2.5, c: 'Movimento lento, il bacino resta appoggiato.' },
+  bench: { n: 'Panca piana', pat: 'pushH', eq: 'palestra', r: [6, 10], inc: 2.5, c: 'Scapole strette, piedi a terra, bilanciere a metà petto.' },
+  ohp_bb: { n: 'Lento avanti con bilanciere', pat: 'pushV', eq: 'palestra', r: [6, 10], inc: 2.5, c: 'Glutei e addome contratti, il bilanciere sale vicino al viso.' },
+  lat: { n: 'Lat machine', pat: 'pull', eq: 'palestra', r: [8, 12], inc: 2.5, c: 'Tira verso il petto portando i gomiti in basso, senza dondolare.' },
+  pushdown: { n: 'Push-down ai cavi', pat: 'arms2', eq: 'palestra', r: [10, 15], inc: 2.5, c: 'Gomiti fermi ai fianchi, distendi del tutto.' }
+};
+const EQ_RANK = { corpo: 0, manubri: 1, palestra: 2 };
+const EQ_NAME = { corpo: 'corpo libero', manubri: 'manubri', palestra: 'palestra' };
+const PAT_PREF = { squat: ['squat_bb', 'goblet', 'squat_cl', 'legpress'], hinge: ['rdl_bb', 'rdl_db', 'ponte', 'legcurl'], pushH: ['bench', 'floor_db', 'pushup'], pushV: ['ohp_bb', 'ohp_db', 'pike'],
+  pull: ['lat', 'row_db', 'ytw'], lunge: ['split_db', 'affondi'], core: ['plank'], arms: ['curl_db'], arms2: ['pushdown', 'ext_db'] };
+// Tre sedute a corpo intero che si alternano. Il vogatore allena già tirata e catena posteriore: qui più spinte e gambe su una gamba sola.
+const STR_DAYS = { A: ['squat', 'pushH', 'hinge', 'pull', 'core', 'arms'], B: ['hinge', 'pushV', 'lunge', 'pull', 'core', 'arms2'], C: ['lunge', 'pushH', 'squat', 'pushV', 'core', 'arms'] };
+function exOptions(pat, eq){ return (PAT_PREF[pat] || []).filter(k => EXS[k] && EQ_RANK[EXS[k].eq] <= EQ_RANK[eq || 'corpo']); }
+function exFor(pat, eq, pick){ const o = exOptions(pat, eq); return pick && o.indexOf(pick) >= 0 ? pick : o[0] || null; }
+// Serie e ripetute in riserva per obiettivo e settimana del blocco; giornata no: una serie in meno e una ripetuta in più in riserva.
+function strDose(goal, wib, deload, light){
+  const tab = goal === 'muscle' ? { s: [3, 3, 4], d: 2, r: [3, 2, 1] } : goal === 'vo2' || goal === 'endurance' ? { s: [2, 2, 3], d: 1, r: [3, 2, 2] } : { s: [2, 3, 3], d: 2, r: [3, 2, 2] };
+  let sets = deload ? tab.d : tab.s[clampI(wib, 1, 3) - 1], rir = deload ? 3 : tab.r[clampI(wib, 1, 3) - 1];
+  if(light){ sets = Math.max(1, sets - 1); rir++; }
+  return { sets, rir };
+}
+function exRange(k, goal){ const e = EXS[k]; if(e.u === 's' || e.v || goal === 'muscle') return e.r.slice(); return [Math.max(e.r[0], 10), Math.max(e.r[1], 15)]; }
+function exState(ad, k, goal){ const r = exRange(k, goal), s = ad.ex && ad.ex[k]; return Object.assign({ load: null, reps: r[0], v: 0, duro: 0 }, s || {}); }
+function matStr(ad, slot, o){
+  const prof = ad.prof, sv = slot.sv || 'A', d = strDose(prof.goal, o.wib, o.deload, o.lvOff < 0);
+  const nEx = prof.goal === 'muscle' ? 6 : 4, used = new Set(), ex = [];
+  for(const pat of STR_DAYS[sv]){
+    if(ex.length >= nEx) break;
+    const k = exFor(pat, prof.eq, ad.pick && ad.pick[pat]);
+    if(!k || used.has(k)) continue;
+    used.add(k);
+    const e = EXS[k], r = exRange(k, prof.goal), st = exState(ad, k, prof.goal), top = e.v && st.v >= e.v.length - 1;
+    const reps = clampI(st.reps, r[0], top ? r[1] + (e.u === 's' ? 30 : 5) : r[1]);
+    ex.push({ k, pat, name: e.v ? e.v[Math.min(st.v, e.v.length - 1)] : e.n, cue: e.c, sets: d.sets, reps, range: r, unit: e.u || '', load: e.v ? null : st.load, inc: e.inc || 0, bw: !!e.v, rest: prof.goal === 'muscle' && pat !== 'core' && pat.indexOf('arms') < 0 ? 120 : 75, alt: exOptions(pat, prof.eq).length > 1 });
+  }
+  const sec = 300 + ex.reduce((a, x) => a + x.sets * ((x.unit === 's' ? x.reps : x.reps * 3.5) + x.rest), 0);
+  return { id: slot.k, atype: 'forza', type: 'forza', sv, title: 'Forza ' + sv + ', ' + EQ_NAME[prof.eq], rir: d.rir, ex, min: Math.round(sec / 60), sec,
+    goal: prof.goal === 'muscle' ? 'Stimolo per la massa: serie vicine al cedimento, carichi che salgono.' : 'Forza e muscolo da conservare: protegge articolazioni e metabolismo.',
+    cue: 'Lascia ' + d.rir + ' ripetut' + (d.rir === 1 ? 'a' : 'e') + ' in riserva a ogni serie: ti fermi quando ne faresti ancora ' + d.rir + '. Dopo ogni esercizio dimmi com’è andata: Facile, Giusto o Duro. Da questo decido carichi e ripetute della prossima volta.' };
+}
+// Doppia progressione: si aggiungono ripetute fino al massimo dell'intervallo, poi si sale di carico (o di variante) e si riparte dal minimo.
+// fb: 'facile' (3 o più in riserva) +2, 'giusto' +1, 'duro' fermo; due 'duro' di fila riportano indietro di un passo.
+function strProgress(k, st, fb, goal){
+  const e = EXS[k], r = exRange(k, goal), step = e.u === 's' ? 5 : 1, n = Object.assign({ load: null, reps: r[0], v: 0, duro: 0 }, st);
+  let msg = '';
+  if(fb === 'duro'){
+    n.duro++;
+    if(n.duro >= 2){
+      n.duro = 0;
+      if(e.v && n.v > 0){ n.v--; n.reps = r[1] - 2 * step; msg = 'torno a ' + e.v[n.v]; }
+      else if(!e.v && n.load > 0){ n.load = Math.max(0, Math.round((n.load - e.inc) * 10) / 10); n.reps = r[0]; msg = 'scendo a ' + fmtKg(n.load) + ' kg'; }
+      else { n.reps = Math.max(r[0], n.reps - 2 * step); msg = 'riduco le ripetute'; }
+    } else msg = 'stesso obiettivo';
+  } else if(fb === 'facile' || fb === 'giusto'){
+    n.duro = 0; n.reps += (fb === 'facile' ? 2 : 1) * step;
+    if(n.reps > r[1]){
+      if(e.v && n.v < e.v.length - 1){ n.v++; n.reps = r[0]; msg = 'passi a ' + e.v[n.v]; }
+      else if(!e.v && n.load != null){ n.load = Math.round((n.load + e.inc) * 10) / 10; n.reps = r[0]; msg = 'sali a ' + fmtKg(n.load) + ' kg'; }
+      else if(!e.v){ n.reps = r[1]; msg = 'segna il carico usato, così so quando aumentarlo'; }
+      else n.reps = Math.min(n.reps, r[1] + (e.u === 's' ? 30 : 5));
+    }
+  }
+  if(!msg && fb) msg = n.reps + (e.u === 's' ? ' secondi' : ' ripetute');
+  return { st: n, msg };
+}
+const fmtKg = (v) => String(v).replace('.', ',');
+// ---------- esito delle sedute e livelli ----------
+// up = sale di un livello, hold = resta, down = scende. comp = % del lavoro in obiettivo (null senza soglia o senza fasce), rpe = fatica 1–10.
+function rowVerdict(t, done, comp, rpe){
+  const A = ATYPES[t]; if(!A || !A.lad) return 'hold';
+  if(!done) return rpe && rpe >= A.rpe + 2 ? 'down' : 'hold';
+  if(comp != null && comp < 50) return 'down';
+  if(rpe && (rpe >= 9 || rpe >= A.rpe + 3)) return 'down';
+  // (per 'down' il motivo mostrato è la fatica o la quota in obiettivo)
+  if(rpe && rpe >= A.rpe + 2) return 'hold';
+  if(comp != null && comp < 75) return 'hold';
+  return 'up';
+}
+// Applica (o riapplica, se arriva la fatica dopo) l'esito di una seduta del vogatore. Nello scarico i livelli non cambiano.
+function applyRowResult(ad, slot, res, now){
+  const A = ATYPES[slot.t], k = A.lad, w = ad.week;
+  slot.res = { done: !!res.done, comp: res.comp == null ? null : res.comp, rpe: res.rpe || null, v: rowVerdict(slot.t, res.done, res.comp, res.rpe) };
+  if(res.recId) slot.rec = res.recId;
+  if(res.done){ slot.st = 'done'; slot.at = slot.at || now; }
+  if(slot.lv == null && res.lv != null) slot.lv = res.lv;
+  if(!k || slot.lv == null || !w || w.deload) return slot.res.v;
+  let d = slot.res.v === 'up' ? 1 : slot.res.v === 'down' ? -1 : 0;
+  if(!res.done && d > 0) d = 0;
+  if(d > 0 && w.ups[k] && w.ups[k] !== slot.k) d = 0;
+  if(w.ups[k] === slot.k && d <= 0) delete w.ups[k];
+  if(d > 0) w.ups[k] = slot.k;
+  const later = w.slots.some(s => s !== slot && ATYPES[s.t].lad === k && s.st === 'done' && s.res && (s.at || 0) > (slot.at || 0));
+  if(!later){
+    const from = ad.lv[k] || 0; ad.lv[k] = clampI(slot.lv + d, 0, ladMax(k));
+    ad.last = ad.last || {}; ad.last[k] = { t: slot.at || now, lv: slot.lv, to: ad.lv[k], rpe: slot.res.rpe, v: slot.res.v, from };
+  }
+  slot.applied = d;
+  return slot.res.v;
+}
+// Livelli di partenza dallo storico: il meglio completato negli ultimi 90 giorni (piano 8 settimane, coach, piano adattivo), un gradino sotto per le ripetute,
+// e un gradino in meno ogni due settimane di stop (fino a 2).
+const P8_LV = { w5s1: ['vo2l', 2], w6s1: ['vo2l', 1], w7s1: ['vo2l', 3], w8s1: ['vo2l', 0], w5s3: ['vo2s', 0], w3s3: ['vo2s', 0], w3s2: ['soglia', 0], w4s2: ['soglia', 0], w6s2: ['soglia', 1], w7s3: ['vo2l', 1] };
+function seedLevels(hist, now){
+  const best = { fondo: -1, vo2l: -1, vo2s: -1, soglia: -1, tempo: -1, sprint: -1 }, up = (k, v) => { if(v > best[k]) best[k] = v; };
+  let last = 0;
+  for(const r of hist || []){
+    if(r.id > last) last = r.id;
+    if(now - r.id > 90 * DAYMS) continue;
+    const c = r.coach; if(!c || c.done === false) continue;
+    if(c.id === 'adapt' && c.atype && ATYPES[c.atype] && ATYPES[c.atype].lad && c.lv != null) up(ATYPES[c.atype].lad, c.lv);
+    else if(c.id === 'piano' && P8_LV[c.sid]) up(P8_LV[c.sid][0], P8_LV[c.sid][1]);
+    else if(c.id === 'soglia') up('soglia', [1, 3, 4][c.size] || 1);
+    else if(c.id === 'intervalli') up('vo2l', c.size >= 2 ? 1 : 0);
+    if(recKind(r) === 'fondo' && r.dur >= 900) up('fondo', clampI(Math.floor((r.dur / 60 - 8 - 14) / 3), 0, 12));
+  }
+  const idle = last ? (now - last) / DAYMS : 0, off = idle > 28 ? 2 : idle > 14 ? 1 : 0, lv = {};
+  for(const k of LAD_KEYS){ const b = best[k]; lv[k] = b < 0 ? 0 : clampI(b - (k === 'fondo' ? 0 : 1) - off, 0, ladMax(k)); }
+  return lv;
+}
+function newAdapt(prof, hist, now, hasRef){
+  const ws = adWeek0(now), ad = { v: 1, prof, since: now, lv: seedLevels(hist, now), ex: {}, pick: {}, rot: 0, last: {}, reviews: [], checks: [], weights: [], strLog: [], weeks: [], revNew: false, live: null };
+  const partial = now - ws > 2.5 * DAYMS;
+  ad.week = makeWeek(prof, 1, 1, ws, 0, { needTest: !hasRef, partial });
+  // Piano creato a settimana inoltrata: settimana di prova con le sedute che stanno nei giorni rimasti; il blocco parte lunedì.
+  if(partial){ const left = 7 - Math.floor((now - ws) / DAYMS); ad.week.slots = ad.week.slots.slice(0, Math.max(1, Math.ceil(ad.week.slots.length * left / 7))); }
+  ad.week.lv0 = Object.assign({}, ad.lv);
+  return ad;
+}
+// Cambio di profilo a settimana in corso: le sedute già fatte o saltate restano, le altre si rifanno con la nuova composizione.
+function replanWeek(ad, now, hasRef){
+  const w = ad.week, kept = w.slots.filter(s => s.st), nw = makeWeek(ad.prof, w.block, w.wib, w.start, ad.rot, { needTest: !hasRef && !kept.some(s => s.t === 'test'), early: w.early, partial: w.partial });
+  const todo = nw.slots.slice();
+  for(const s of kept){ const i = todo.findIndex(x => x.t === s.t); if(i >= 0) todo.splice(i, 1); }
+  const key = w.start.toString(36) + 'r' + (now % 1e6).toString(36);
+  w.slots = kept.concat(todo.map((s, i) => Object.assign(s, { k: key + '-' + i })));
+  return w;
+}
+// ---------- oggi: quale seduta, e come stai ----------
+// Sonno, gambe, energia: 0 basso, 1 normale, 2 buono; una risposta mancante conta come normale.
+function readiness(c){ return c ? [c.s, c.g, c.e].reduce((a, v) => a + (v >= 0 && v <= 2 ? v : 1), 0) : null; }
+// ctx = { lastHardH, lastStrH, check }: ore dall'ultima seduta intensa e dall'ultima di forza, check-in di oggi.
+function pickToday(ad, ctx){
+  const w = ad.week; if(!w) return { slot: null, mode: 'none', why: '' };
+  const todo = w.slots.filter(s => !s.st);
+  if(!todo.length) return { slot: null, mode: 'done', why: 'Settimana completata: le sedute della prossima arrivano lunedì, insieme al bilancio di questa. Se vuoi muoverti, una voga libera facile non disturba.' };
+  const hh = ctx.lastHardH == null ? 99 : ctx.lastHardH, sh = ctx.lastStrH == null ? 99 : ctx.lastStrH;
+  const block = (s) => ATYPES[s.t].hard ? (hh < 36 ? 'hai fatto un lavoro intenso ' + (hh < 20 ? 'ieri o oggi' : 'meno di 36 ore fa') : sh < 20 && s.t !== 'test' ? 'hai fatto forza nelle ultime 20 ore e le gambe non sono pronte' : '')
+    : s.t === 'forza' ? (sh < 44 ? 'l’ultima seduta di forza è di meno di 48 ore fa' : '') : '';
+  const first = todo[0], cand = !block(first) ? first : (todo.find(s => !block(s)) || first);
+  let why = cand !== first ? 'In ordine toccherebbe a ' + ATYPES[first.t].name.toLowerCase() + ', ma ' + block(first) + ': oggi prima questa.' : '';
+  if(cand === first && block(first)) why = 'Ideale sarebbe aspettare: ' + block(first) + '. Se oggi è l’unico giorno libero, falla con calma.';
+  const sc = readiness(ctx.check);
+  let mode = 'ok', alt = null;
+  if(sc != null){
+    if(sc <= 1){ mode = 'rest'; why = 'Sonno, gambe ed energia bassi: oggi riposo, oppure 20 minuti facilissimi. La seduta resta nella settimana.'; }
+    else if(sc <= 3 && ATYPES[cand.t].hard && cand.t !== 'test'){
+      mode = 'swap'; alt = todo.find(s => !ATYPES[s.t].hard && s.t !== 'forza') || null;
+      why = 'Recupero incompleto: oggi meglio ' + (alt ? ATYPES[alt.t].name.toLowerCase() : 'un fondo breve') + ' e la seduta intensa slitta. Se la fai comunque, la alleggerisco di un livello.';
+    } else if(sc <= 3){ mode = 'light'; why = (cand.t === 'forza' ? 'Giornata così così: una serie in meno e una ripetuta in più in riserva.' : 'Giornata così così: seduta un gradino più leggera.'); }
+    else if(sc >= 5 && !why) why = 'Ben recuperato: è il giorno giusto per spingere.';
+  }
+  const left = Math.max(1, Math.ceil((w.start + 7 * DAYMS - (ctx.now || Date.now())) / DAYMS));
+  return { slot: cand, mode, alt, why, left, todo: todo.length };
+}
+// ---------- bilancio della settimana e passaggio alla successiva ----------
+function expRpeRec(r){ const c = r.coach; if(c && c.atype && ATYPES[c.atype]) return ATYPES[c.atype].rpe; return c && c.hard ? 7 : 4; }
+function weekLoad(hist, strLog, a, b){
+  let L = 0;
+  for(const r of hist || []) if(r.id >= a && r.id < b) L += (r.rpe || expRpeRec(r)) * (r.dur || 0) / 60;
+  for(const s of strLog || []) if(s.t >= a && s.t < b) L += (s.rpe || 7) * (s.dur || 0) / 60;
+  return Math.round(L);
+}
+const pct = (a, b) => Math.round((a - b) / b * 100);
+const sgn = (v) => (v > 0 ? '+' : '') + v;
+function reviewWeek(ad, hist, now){
+  const w = ad.week, a = w.start, b = a + 7 * DAYMS, lines = [], sig = [];
+  const planned = w.slots.length, done = w.slots.filter(s => s.st === 'done' || s.st === 'mano').length, skip = w.slots.filter(s => s.st === 'skip').length;
+  const load = weekLoad(hist, ad.strLog, a, b);
+  const prev = [1, 2, 3].map(i => weekLoad(hist, ad.strLog, a - i * 7 * DAYMS, a - (i - 1) * 7 * DAYMS)), nPrev = prev.filter(x => x > 0).length;
+  const chronic = nPrev >= 2 ? prev.reduce((x, y) => x + y, 0) / 3 : 0;
+  lines.push((w.partial ? 'Settimana di prova' : 'Settimana ' + w.wib + ' del blocco ' + w.block + (w.deload ? ', scarico' : '')) + ': ' + done + ' sedute su ' + planned + (skip ? ', ' + skip + ' saltat' + (skip === 1 ? 'a' : 'e') : '') + '.');
+  lines.push('Carico ' + load + ' (fatica × minuti)' + (chronic > 0 ? ', ' + sgn(pct(load, chronic)) + '% sulla media delle tre settimane prima.' : '.'));
+  // Segnali di fatica
+  const dev = [];
+  w.slots.forEach(s => { if(s.res && s.res.rpe) dev.push(s.res.rpe - ATYPES[s.t].rpe); });
+  (ad.strLog || []).forEach(s => { if(s.t >= a && s.t < b && s.rpe) dev.push(s.rpe - ATYPES.forza.rpe); });
+  if(dev.length >= 2){ const m = dev.reduce((x, y) => x + y, 0) / dev.length; if(m >= 1.5) sig.push('fatica percepita sopra l’atteso (in media ' + sgn(Math.round(m * 10) / 10).replace('.', ',') + ')'); }
+  const lowCk = (ad.checks || []).filter(c => c.t >= a && c.t < b && readiness(c) <= 2).length;
+  if(lowCk >= 2) sig.push(lowCk + ' giornate con sonno, gambe o energia bassi');
+  const efW = (hist || []).filter(r => r.ef && r.id >= a && r.id < b).map(r => r.ef), efP = (hist || []).filter(r => r.ef && r.id < a && r.id >= a - 28 * DAYMS).map(r => r.ef);
+  if(efW.length && efP.length >= 2){ const mw = efW.reduce((x, y) => x + y, 0) / efW.length, mp = efP.reduce((x, y) => x + y, 0) / efP.length; if(mw < mp * 0.95) sig.push('watt per battito nei fondi ' + pct(mw, mp) + '% rispetto al mese'); }
+  if(chronic > 0 && load > chronic * 1.5) sig.push('carico salito troppo in fretta');
+  const downs = w.slots.filter(s => s.res && s.res.v === 'down').length; if(downs >= 2) sig.push(downs + ' sedute non riuscite');
+  const deloadNext = sig.length >= 2 && !w.deload && w.wib < 3;
+  // Livelli cambiati
+  const ch = [];
+  for(const k of LAD_KEYS){ const a0 = w.lv0 ? w.lv0[k] : null, a1 = ad.lv[k]; if(a0 != null && a1 != null && a0 !== a1) ch.push(LAD_NAME[k] + ' da ' + lvTitle(k, a0) + ' a ' + lvTitle(k, a1)); }
+  if(ch.length) lines.push('Livelli: ' + ch.join('; ') + '.');
+  else if(!w.deload && done) lines.push('Livelli invariati: nessuna seduta chiusa con margine sufficiente per salire.');
+  if(!sig.length) lines.push(done ? 'Nessun segnale di fatica.' : 'Settimana senza sedute: nessun dato sulla fatica.');
+  else if(sig.length === 1) lines.push('Un segnale da tenere d’occhio: ' + sig[0] + '.');
+  else lines.push('Segnali di fatica: ' + sig.join('; ') + '.' + (deloadNext ? ' Anticipo la settimana di scarico.' : ''));
+  const comp = planned ? done / planned : 0, pr = ad.reviews || [];
+  let suggest = null;
+  if(!w.partial && !w.deload && comp <= 0.5 && pr[0] && pr[0].stats && pr[0].stats.comp <= 0.5 && ad.prof.row > 2) suggest = { row: ad.prof.row - 1, txt: 'Due settimane sotto la metà delle sedute: meglio un piano che riesci a fare tutto. Passo a ' + (ad.prof.row - 1) + ' sedute al vogatore?' };
+  else if(!w.deload && comp === 1 && !sig.length && ad.prof.row < 6 && pr[0] && pr[0].stats && pr[0].stats.comp === 1 && !pr[0].stats.deload && pr[1] && pr[1].stats && pr[1].stats.comp === 1) suggest = { row: ad.prof.row + 1, txt: 'Tre settimane piene senza segnali di fatica: se hai tempo, puoi aggiungere una seduta al vogatore (' + (ad.prof.row + 1) + ' a settimana).' };
+  return { lines, sig, deloadNext, suggest, stats: { planned, done, skip, load, chronic: Math.round(chronic), comp: Math.round(comp * 100) / 100, deload: w.deload, block: w.block, wib: w.wib } };
+}
+// Passa alla settimana corrente se quella salvata è finita. Restituisce il bilancio, o null se non è cambiato niente.
+function rollWeek(ad, hist, now, hasRef){
+  const ws = adWeek0(now);
+  if(!ad.week){ ad.week = makeWeek(ad.prof, 1, 1, ws, ad.rot || 0, { needTest: !hasRef }); ad.week.lv0 = Object.assign({}, ad.lv); return null; }
+  if(ad.week.start >= ws) return null;
+  const old = ad.week, rev = reviewWeek(ad, hist, now);
+  let last = 0; for(const r of hist || []) if(r.id > last) last = r.id; for(const s of ad.strLog || []) if(s.t > last) last = s.t;
+  const idle = last ? (now - last) / DAYMS : (now - (ad.since || now)) / DAYMS;
+  let block = old.block, wib = old.wib + 1, early = false;
+  if(idle > 14){
+    const off = idle > 28 ? 2 : 1;
+    for(const k of LAD_KEYS) ad.lv[k] = Math.max(0, (ad.lv[k] || 0) - off);
+    block++; wib = 1;
+    rev.lines.push('Fermo da ' + Math.round(idle) + ' giorni: riparto ' + (off > 1 ? 'due gradini' : 'un gradino') + ' sotto, dalla prima settimana di un blocco nuovo.');
+  } else if(old.deload){ block++; wib = 1; }
+  else if(old.partial){ wib = 1; }
+  else if(rev.deloadNext){ wib = 4; early = true; }
+  if(wib > 4){ block++; wib = 1; }
+  const used = old.slots.filter(s => s.t === 'forza').length;
+  ad.rot = ((ad.rot || 0) + used) % 3;
+  ad.week = makeWeek(ad.prof, block, wib, ws, ad.rot, { needTest: !hasRef, early });
+  ad.week.lv0 = Object.assign({}, ad.lv);
+  const n = ad.week.slots.length;
+  rev.lines.push('Questa settimana: ' + (ad.week.deload ? 'scarico' + (early ? ' anticipato' : '') + ' con test finale' : 'settimana ' + wib + ' di 4 del blocco ' + block + (wib === 1 && block > 1 ? ', intensità che cambia volto' : '')) + ', ' + n + ' sedute.');
+  ad.weeks = (ad.weeks || []).concat([{ start: old.start, block: old.block, wib: old.wib, deload: old.deload, slots: old.slots.map(s => ({ t: s.t, st: s.st, lv: s.lv, v: s.res ? s.res.v : null })) }]).slice(-52);
+  ad.reviews = [{ t: now, ws: old.start, lines: rev.lines, stats: rev.stats, suggest: rev.suggest }].concat(ad.reviews || []).slice(0, 26);
+  ad.revNew = true;
+  return rev;
+}
+/*ADAPT-END*/
 
 const C = { plan: null, id: null, sid: null, hard: false, advice: '', size: 1, idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, hrk: 1, hrk0: 1, hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, ref: null, p10: null,
   cue: 'pronto', cueSince: 0, lastVoice: 0, over: 0, under: 0, hot: 0, lastHot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0,
@@ -2392,11 +2922,11 @@ function announcePhase(){
   log('Coach: ' + ph.label + (b ? ' (' + b[0] + '-' + b[1] + ' W)' : ''));
 }
 function coachArm(id, size, sid){
-  const ref = curRef(), sess = id === 'piano' ? PLAN8_BY[sid] : null;
-  if(id === 'piano' && !sess){ toast('Seduta del piano non trovata.'); return; }
-  if(id !== 'test' && id !== 'piano' && !ref){ toast('Per questo allenamento mi serve la tua potenza di soglia: fai prima il test di taratura, o inseriscila in Impostazioni.', 7000); return; }
+  const ref = curRef(), sess = id === 'piano' ? PLAN8_BY[sid] : id === 'adapt' ? adArmSession(sid) : null;
+  if((id === 'piano' || id === 'adapt') && !sess){ toast('Seduta del piano non trovata.'); return; }
+  if(id !== 'test' && id !== 'piano' && id !== 'adapt' && !ref){ toast('Per questo allenamento mi serve la tua potenza di soglia: fai prima il test di taratura, o inseriscila in Impostazioni.', 7000); return; }
   try{ C.audio = C.audio || new (window.AudioContext || window.webkitAudioContext)(); if(C.audio.resume) C.audio.resume(); }catch(e){ C.audio = null; }
-  Object.assign(C, { plan: buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0,
+  Object.assign(C, { plan: id === 'adapt' ? sess.phases.map(p => Object.assign({}, p)) : buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, sess, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0,
     lastVoice: 0, over: 0, under: 0, hot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0, testSum: 0, testN: 0, testDone: false, half: false, lastBeep: -1,
     hrTail: [], seg: null, segCur: null, hrr: null });
   C.hrk0 = C.hrk;
@@ -2405,7 +2935,7 @@ function coachArm(id, size, sid){
   const pr = $('cProg'); pr.textContent = '';
   C.plan.forEach(p => { const i = document.createElement('i'); i.className = p.kind; i.style.flex = p.dur + ' 1 0'; pr.append(i); });
   say('Coach pronto. ' + (sess ? sess.title + '. ' + sess.cue : WORKOUTS[id].name + '.') + (S.session ? '' : ' Parto al tuo primo colpo.'));
-  log('Coach attivato: ' + planTitle(id, size, sid) + (ref ? ', soglia ' + ref + ' W' : '') + (C.hrk !== 1 ? ', fattore FC ' + C.hrk : ''));
+  log('Coach attivato: ' + (id === 'adapt' ? 'piano adattivo, ' + sess.title + ', ' + sess.min + ' minuti' : planTitle(id, size, sid)) + (ref ? ', soglia ' + ref + ' W' : '') + (C.hrk !== 1 ? ', fattore FC ' + C.hrk : ''));
   window.scrollTo(0, 0); queueRender();
 }
 function coachOff(){ if(!C.plan) return; C.plan = null; toast('Coach chiuso.' + (S.session ? ' L\'allenamento continua senza guida.' : '')); queueRender(); }
@@ -2421,10 +2951,11 @@ const CUE = {
   regolare: ['Ritmo regolare, continua così', 'ok', ''],
   fcalta: ['Cuore sopra la zona: alleggerisci', 'warn', 'Frequenza sopra la zona. Alleggerisci un po\'.'],
   fcbassa: ['Cuore sotto la zona: spingi un po\' di più', 'warn', 'Frequenza sotto la zona. Spingi un po\' di più.'],
+  tutta: ['Sprint: massima potenza, gambe esplosive', 'ok', ''],
   pausa: ['In pausa', 'ok', ''], fine: ['Programma completato: tocca Termina per salvare', 'ok', '']
 };
 function endPhase(ph){
-  if(ph.kind === 'work' && C.repN > 20 && (C.id === 'soglia' || C.id === 'intervalli' || (C.id === 'piano' && C.hard && ph.dur >= 120)) && C.idx < C.plan.length - 2){
+  if(ph.kind === 'work' && C.repN > 20 && (C.id === 'soglia' || C.id === 'intervalli' || ((C.id === 'piano' || C.id === 'adapt') && C.hard && ph.dur >= 120)) && C.idx < C.plan.length - 2){
     const b = band(ph), avg = C.repSum / C.repN;
     // Con il cardio decide la FC di fine blocco: se non arriva nella zona prevista i prossimi blocchi salgono, se la supera scendono.
     // FC di fine blocco: mediana degli ultimi 20 secondi (almeno 8 letture), non il massimo, così un artefatto non decide.
@@ -2501,6 +3032,7 @@ function coachTick(d){
     const avg = C.testN > 0 ? C.testSum / C.testN : 0;
     key = !d.active ? 'fermo' : C.testN < 90 ? 'regolare' : p < avg * 0.92 ? 'cala' : p > avg * 1.10 ? 'forte' : 'regolare';
   } else if(!d.active){ key = ph.kind === 'work' ? 'fermo' : 'libero'; }
+  else if(ph.free && ph.kind === 'work'){ key = 'tutta'; }
   else if(settled){ key = d.hr > zh + 2 ? 'fcalta' : d.hr < zl - 2 ? 'fcbassa' : 'ok'; }
   else if(b){
     key = p < b[0] ? 'sotto' : p > b[1] ? 'sopra' : 'ok';
@@ -2528,8 +3060,8 @@ function coachTick(d){
 function coachFinish(s){
   if(!C.plan) return null;
   const completed = C.done || C.idx >= C.plan.length - 1, comp = C.workSecs > 30 ? C.inBand / C.workSecs : null;
-  const sess = C.id === 'piano' ? PLAN8_BY[C.sid] : null;
-  const logic = sess ? (sess.type === 'test' ? 'test' : (sess.type === 'fondo' || sess.type === 'tecnica') ? 'fondo' : sess.type === 'medio' ? 'altro' : 'soglia') : C.id;
+  const sess = C.id === 'piano' || C.id === 'adapt' ? C.sess : null;
+  const logic = sess ? (sess.type === 'test' ? 'test' : (sess.type === 'fondo' || sess.type === 'tecnica') ? 'fondo' : sess.type === 'medio' || sess.noRef ? 'altro' : 'soglia') : C.id;
   let note = '', newRef = null;
   if(logic === 'test'){
     if(C.testDone || C.testN >= 540){ const avg = C.testSum / C.testN; newRef = Math.round(avg * 0.90); note = 'Test: ' + Math.round(avg) + ' W medi. Potenza di soglia stimata: ' + newRef + ' W.'; }
@@ -2554,8 +3086,10 @@ function coachFinish(s){
   }
   if(C.segCur){ if(!C.seg || C.segCur[1] - C.segCur[0] > C.seg[1] - C.seg[0]) C.seg = C.segCur.slice(); C.segCur = null; }
   const cyc = sess && sess.cyc > 1 ? sess.cyc : 1;
+  if(C.id === 'adapt' && (sess.atype === 'fondo' || sess.atype === 'lungo') && completed && C.hrSecs >= 300) note += ' Fondo del piano chiuso a ' + sess.min + ' minuti.';
   const res = { id: C.id, size: C.size, sid: sess ? sess.id : null, ptype: sess ? sess.type : null, cycle: sess ? cyc : null, kind: logic, hard: sess ? planIsHard(sess) : !!WORKOUTS[C.id].hard,
-    name: sess ? 'Piano ' + (cyc > 1 ? 'C' + cyc + ' ' : '') + 'S' + sess.w + '.' + sess.n + ', ' + sess.title : WORKOUTS[C.id].name, ref: C.ref, adj: Math.round(C.adj * 100) / 100, comp: comp == null ? null : Math.round(comp * 100), done: completed, note, newRef, hrK,
+    name: C.id === 'adapt' ? sess.title : sess ? 'Piano ' + (cyc > 1 ? 'C' + cyc + ' ' : '') + 'S' + sess.w + '.' + sess.n + ', ' + sess.title : WORKOUTS[C.id].name,
+    atype: C.id === 'adapt' ? sess.atype : null, lv: C.id === 'adapt' ? sess.lv : null, ref: C.ref, adj: Math.round(C.adj * 100) / 100, comp: comp == null ? null : Math.round(comp * 100), done: completed, note, newRef, hrK,
     testAvg: logic === 'test' && C.testN > 0 && (C.testDone || C.testN >= 540) ? Math.round(C.testSum / C.testN) : null,
     seg: C.seg, hrr: C.hrr && C.hrr.hr60 ? { hr0: C.hrr.hr0, hr60: C.hrr.hr60, d: C.hrr.d } : null };
   C.plan = null;
@@ -2580,9 +3114,10 @@ function coachChoice(){
 }
 function renderCoach(d){
   const box = $('coachBox'), card = $('coachCard');
-  box.hidden = !C.plan; card.hidden = !!C.plan;
-  const planHere = cfg.planOn && !!planNext(), planEnd = cfg.planOn && !planNext();
-  $('planBox').hidden = !planHere || S.alt; $('altBox').hidden = planHere && !S.alt; $('btnBackPlan').hidden = !(planHere && S.alt);
+  const live = !!(ad && ad.live);
+  box.hidden = !C.plan; card.hidden = !!C.plan || live; $('strBox').hidden = !live || !!C.plan;
+  const planHere = cfg.planMode === 'p8' && !!planNext(), planEnd = cfg.planMode === 'p8' && !planNext(), adHere = cfg.planMode === 'adapt';
+  $('planBox').hidden = !planHere || S.alt; $('adBox').hidden = !adHere || S.alt; $('altBox').hidden = (planHere || adHere) && !S.alt; $('btnBackPlan').hidden = !((planHere || adHere) && S.alt);
   $('planDoneBox').hidden = !planEnd;
   if(planEnd){ $('pdLab').textContent = 'Piano 8 settimane' + (planSt.cycle > 1 ? ', ciclo ' + planSt.cycle : '') + ' · completato'; $('pdTxt').textContent = testCompareText(); $('btnNewCycle').textContent = 'Inizia il ciclo ' + (planSt.cycle + 1); }
   if(!C.plan){
@@ -2600,10 +3135,11 @@ function renderCoach(d){
   if(ph.kind === 'test' && C.testN > 60){ const avg = C.testSum / C.testN; tb = [Math.round(avg * 0.95), Math.round(avg * 1.05)]; }
   const tgt = b ? (ph.kind === 'work' ? 'Obiettivo ' : 'Facile, ') + b[0] + '–' + b[1] + ' W'
     : ph.kind === 'test' ? 'Massimo ritmo uniforme' + (tb ? ' · media ' + Math.round(C.testSum / C.testN) + ' W' : '')
+    : ph.free && ph.kind === 'work' ? 'A tutta: massima potenza'
     : (ph.kind === 'work' && ph.hrz) ? 'Intensità ' + ZNAME[ph.hrz] : 'A sensazione, facile';
   const zt = (ph.hrz && ph.dur >= 120 && ph.kind !== 'test' && cfg.hrMax > 0 && hrAt(ZF[ph.hrz][0])) ? ' · Z' + ph.hrz + ' ' + hrAt(ZF[ph.hrz][0]) + '–' + hrAt(ZF[ph.hrz][1]) + ' bpm' : '';
   $('cTarget').textContent = tgt + (ph.spm ? ' · ' + ph.spm[0] + '–' + ph.spm[1] + ' colpi/min' : '') + zt;
-  const tip = $('cTip'); tip.hidden = !(C.id === 'piano' && ph.tip); tip.textContent = C.id === 'piano' ? (ph.tip || '') : '';
+  const tip = $('cTip'), ptip = C.id === 'piano' || C.id === 'adapt'; tip.hidden = !(ptip && ph.tip); tip.textContent = ptip ? (ph.tip || '') : '';
   const adv = $('cAdvice'); adv.hidden = !C.advice; adv.textContent = C.advice ? 'Consiglio: ' + C.advice : '';
   // Scala della barra centrata sull'obiettivo, così la fascia resta larga e leggibile.
   const p = C.p10 || 0, g0 = tb ? tb[0] * 0.72 : 0, g1 = tb ? tb[1] * 1.28 : Math.max(250, p * 1.3), gx = (v) => Math.max(0, Math.min(100, (v - g0) / (g1 - g0) * 100));
@@ -2763,6 +3299,362 @@ function planGo(sid){
   if(S.session && C.plan){ toast('C\'è già un allenamento guidato in corso: chiudi il coach prima di cambiare seduta.', 5000); return; }
   S.alt = false;
   coachArm('piano', 0, sid);
+}
+
+/* ---------- piano adattivo: stato e viste ---------- */
+// vg.adapt: profilo, livelli, settimana in corso, bilanci, check-in, peso, registro della forza, seduta di forza in corso.
+let ad = store.get('vg.adapt', null);
+if(ad && (typeof ad !== 'object' || !ad.prof || !ad.week || !ad.lv || !Array.isArray(ad.week.slots))){
+  log('Piano adattivo illeggibile: conservato in vg.adapt.bad, si riparte dalla scelta dell\'obiettivo.');
+  store.set('vg.adapt.bad', ad); ad = null;
+}
+if(ad){ for(const k of ['reviews', 'checks', 'weights', 'strLog', 'weeks']) if(!Array.isArray(ad[k])) ad[k] = []; ad.ex = ad.ex || {}; ad.pick = ad.pick || {}; ad.last = ad.last || {}; }
+if(!cfg.planMode){ cfg.planMode = !cfg.planOn ? 'off' : (planNext() && planCount() > 0) ? 'p8' : 'adapt'; store.set('vg.cfg', cfg); }
+const AD = { sel: null, goal: 'vo2', restEnd: 0, restBeep: false, timer: 0, cancelArmed: 0, resetArmed: 0, week: 0 };
+function adSave(){ if(ad && !store.set('vg.adapt', ad)) toast('Il telefono non ha permesso di salvare il piano adattivo: fai una copia di sicurezza dalle Impostazioni.', 6000); }
+function adRoll(){
+  if(!ad) return;
+  try{ const r = rollWeek(ad, history, Date.now(), !!curRef()); if(r){ AD.sel = null; adSave(); log('Piano adattivo: settimana ' + ad.week.wib + ' del blocco ' + ad.week.block + (ad.week.deload ? ', scarico' : '')); } }
+  catch(e){ log('Piano adattivo: passaggio di settimana non riuscito (' + (e && e.message) + ')'); }
+}
+function adSlot(k){ return ad && ad.week ? ad.week.slots.find(s => s.k === k) || null : null; }
+function adToday0(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function adCheck(){ const t0 = adToday0(); return ad ? (ad.checks || []).find(c => c.t >= t0) || null : null; }
+function adLastStrH(){ const l = ad && ad.strLog[0]; return l ? (Date.now() - l.t) / 36e5 : null; }
+function adCtx(){ return { lastHardH: lastHardHours(), lastStrH: adLastStrH(), check: adCheck(), now: Date.now() }; }
+// Giornata così così o peggio (check-in di oggi 3 su 6 o meno): seduta un gradino più leggera.
+function adLvOff(){ const sc = readiness(adCheck()); return sc != null && sc <= 3 ? -1 : 0; }
+function adMat(slot){
+  const w = ad.week, o = { deload: w.deload, wib: w.wib, lvOff: slot.st ? 0 : adLvOff(), frozen: !!slot.st };
+  return slot.t === 'forza' ? matStr(ad, slot, o) : matRow(ad, slot, o);
+}
+function adSlotName(s){ return s.t === 'forza' ? 'Forza ' + (s.sv || 'A') : ATYPES[s.t].short; }
+// Chiamata dal coach quando parte una seduta del piano: fissa il livello usato.
+function adArmSession(k){
+  const slot = adSlot(k); if(!slot || slot.t === 'forza') return null;
+  const sess = adMat(slot); slot.lv = sess.lv; adSave();
+  return sess;
+}
+// Fine seduta (e di nuovo quando arriva la fatica): esito, livello, riga per il resoconto.
+function adRowDone(c, rec){
+  if(!ad || !c || c.id !== 'adapt') return '';
+  const slot = adSlot(c.sid);
+  if(!slot) return 'La settimana del piano è cambiata durante la seduta: l\'esito resta nello storico, il piano non lo conta.';
+  const k = ATYPES[slot.t].lad, w = ad.week;
+  const v = applyRowResult(ad, slot, { done: !!c.done, comp: c.comp, rpe: rec.rpe, lv: c.lv, recId: rec.id }, rec.id);
+  adSave();
+  if(!c.done) return '';
+  const noRpe = rec.rpe ? '' : ' Segna la fatica qui sotto: conta per il livello.';
+  if(slot.t === 'test') return 'Test del blocco fatto: la soglia riparte da qui e con lei tutti i watt della prossima settimana.';
+  if(!k) return 'Seduta del piano fatta.';
+  if(w.deload) return 'Settimana di scarico: i livelli restano fermi, servono a recuperare.' + noRpe;
+  const now = lvTitle(k, ad.lv[k]), was = lvTitle(k, slot.lv), why = slot.res.rpe && slot.res.rpe >= ATYPES[slot.t].rpe + 2 ? 'fatica alta per questo tipo di seduta' : c.comp != null && c.comp < 75 ? 'in obiettivo per meno di tre quarti del lavoro' : '';
+  if(v === 'up' && slot.applied > 0) return 'Piano: seduta riuscita. ' + (ad.lv[k] === slot.lv ? 'Sei al livello più alto della scala (' + now + '): da qui salgono i watt.' : 'La prossima di questo tipo sale a ' + now + '.') + noRpe;
+  if(v === 'up') return 'Piano: seduta riuscita. Questo tipo di seduta è già salito questa settimana: sale ancora dalla prossima.' + noRpe;
+  if(v === 'down') return 'Piano: troppo dura (' + why + '). La prossima di questo tipo scende a ' + now + '.';
+  return 'Piano: al limite' + (why ? ' (' + why + ')' : '') + '. La prossima di questo tipo resta a ' + was + '.' + noRpe;
+}
+function adNextText(){
+  if(!ad) return 'Piano adattivo da impostare: scegli l\'obiettivo dalla scheda del coach.';
+  adRoll();
+  const p = pickToday(ad, adCtx());
+  if(!p.slot) return p.why;
+  return 'Prossima seduta del piano: ' + adMat(p.slot).title + (ATYPES[p.slot.t].hard ? ', non prima di 36 ore dall\'ultima intensa' : '') + '.';
+}
+// ---------- vista nella scheda del coach ----------
+function profFormHTML(pfx, p){
+  const opt = (v, cur, t) => '<option value="' + v + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + t + '</option>';
+  return '<div class="adgoals" data-pfx="' + pfx + '">' + Object.keys(AGOALS).map(g => '<button type="button" data-goal="' + g + '" class="' + (g === p.goal ? 'on' : '') + '" aria-pressed="' + (g === p.goal) + '"><b>' + escH(AGOALS[g].name) + '</b><small>' + escH(AGOALS[g].txt) + '</small></button>').join('') + '</div>' +
+    '<div class="adform">' +
+    '<div class="row"><label for="' + pfx + 'Row">Sedute al vogatore a settimana</label><select id="' + pfx + 'Row">' + [2, 3, 4, 5, 6].map(n => opt(n, p.row, n)).join('') + '</select></div>' +
+    '<div class="row"><label for="' + pfx + 'Str">Sedute di forza a settimana</label><select id="' + pfx + 'Str">' + [0, 1, 2, 3].map(n => opt(n, p.str, n ? n : 'nessuna')).join('') + '</select></div>' +
+    '<div class="row"><label for="' + pfx + 'Min">Tempo per seduta</label><select id="' + pfx + 'Min">' + [20, 30, 45, 60].map(n => opt(n, p.min, n + ' minuti')).join('') + '</select></div>' +
+    '<div class="row"><label for="' + pfx + 'Long">Una volta a settimana posso stare fino a una volta e mezza</label><input id="' + pfx + 'Long" type="checkbox"' + (p.long ? ' checked' : '') + '></div>' +
+    '<div class="row"><label for="' + pfx + 'Eq">Attrezzatura per la forza</label><select id="' + pfx + 'Eq">' + opt('corpo', p.eq, 'Corpo libero') + opt('manubri', p.eq, 'Manubri') + opt('palestra', p.eq, 'Palestra') + '</select></div>' +
+    '</div>';
+}
+function readProf(pfx, goal){
+  const n = (id, d) => { const v = parseInt($(pfx + id).value, 10); return v > 0 || v === 0 ? v : d; };
+  return { goal, row: clampI(n('Row', 3), 2, 6), str: clampI(n('Str', 1), 0, 3), min: [20, 30, 45, 60].indexOf(n('Min', 30)) >= 0 ? n('Min', 30) : 30, long: !!$(pfx + 'Long').checked, eq: EQ_RANK[$(pfx + 'Eq').value] != null ? $(pfx + 'Eq').value : 'corpo' };
+}
+function renderAdaptCard(){
+  $('adSetupV').hidden = !!ad; $('adPlanV').hidden = !ad;
+  if(!ad){ if(!$('adSetupForm').firstChild) $('adSetupForm').innerHTML = profFormHTML('su', adDefaults(AD.goal)); return; }
+  const w = ad.week, pick = pickToday(ad, adCtx());
+  let sel = AD.sel && adSlot(AD.sel); if(!sel) sel = pick.slot;
+  $('adLab').textContent = 'Piano adattivo · ' + AGOALS[ad.prof.goal].name + ' · ' + (w.partial ? 'settimana di prova, il blocco 1 parte lunedì' : 'blocco ' + w.block + ', settimana ' + w.wib + ' di 4' + (w.deload ? ', scarico' + (w.early ? ' anticipato' : '') : ''));
+  $('adWeek').innerHTML = w.slots.map(s => {
+    const st = !s.st ? '' : s.st === 'skip' ? 'sk' : 'ok', cls = (s.t === 'forza' ? 'str' : s.t === 'test' ? 'test' : ATYPES[s.t].hard ? 'hard' : '') + (sel === s ? ' sel' : '');
+    return '<button type="button" class="' + cls + '" data-st="' + st + '" data-adk="' + s.k + '" aria-label="' + escH(adSlotName(s)) + (st === 'ok' ? ', fatta' : st === 'sk' ? ', saltata' : '') + '"><i></i><span>' + escH(adSlotName(s)) + '</span></button>';
+  }).join('');
+  const rv = ad.revNew && ad.reviews[0], rb = $('adRev'); rb.hidden = !rv;
+  if(rv) rb.innerHTML = '<div class="lab">Bilancio della settimana del ' + dayIt(rv.ws) + '</div><ul>' + rv.lines.map(t => '<li>' + escH(t) + '</li>').join('') + '</ul>' +
+    (rv.suggest ? '<p class="hint">' + escH(rv.suggest.txt) + '</p>' : '') +
+    '<div class="acts">' + (rv.suggest ? '<button class="btn small primary" type="button" data-adact="sugg">Sì, ' + rv.suggest.row + ' sedute</button>' : '') + '<button class="btn small" type="button" data-adact="revok">Ho letto</button></div>';
+  const go = $('btnAdGo'), warn = $('adWarn'), chk = $('adChk');
+  if(!sel){
+    $('adTitle').textContent = 'Settimana completata'; $('adMeta').textContent = w.slots.filter(s => s.st === 'done' || s.st === 'mano').length + ' sedute fatte su ' + w.slots.length;
+    $('adGoal').textContent = ''; $('adProf').innerHTML = ''; $('adWhy').textContent = pick.why; chk.innerHTML = ''; warn.hidden = true; $('adDet').hidden = true; go.hidden = true;
+    $('adActs').innerHTML = '<button class="btn small" type="button" data-adact="see">Vedi il piano</button>';
+    return;
+  }
+  const sess = adMat(sel), A = ATYPES[sel.t], k = A.lad, today = sel === pick.slot && !sel.st;
+  $('adTitle').textContent = (today ? 'Oggi: ' : '') + sess.title;
+  const stTxt = !sel.st ? '' : sel.st === 'skip' ? ' · saltata' : ' · fatta' + (sel.st === 'mano' ? ' (segnata a mano)' : '') + (sel.at ? ' il ' + dayIt(sel.at) : '');
+  $('adMeta').textContent = sess.min + ' minuti · ' + A.name + (k && sess.lv != null ? ' · livello ' + (sess.lv + 1) + ' di ' + (ladMax(k) + 1) : '') + stTxt;
+  $('adGoal').textContent = sess.goal;
+  $('adProf').innerHTML = sel.t === 'forza' ? '<ol class="sxsum">' + sess.ex.map(x => '<li>' + escH(x.name) + ' <small>' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + '</small></li>').join('') + '</ol>' : planProfile(sess);
+  $('adWhy').textContent = adWhy(sel, pick, sess);
+  // check-in di oggi
+  const ck = adCheck() || {};
+  chk.hidden = !!sel.st;
+  chk.innerHTML = sel.st ? '' : '<div class="lab">Come stai oggi?</div>' + [['s', 'Sonno', ['scarso', 'normale', 'buono']], ['g', 'Gambe', ['pesanti', 'normali', 'fresche']], ['e', 'Energia', ['bassa', 'normale', 'alta']]].map(([key, lab, opts]) =>
+    '<div class="q"><span>' + lab + '</span>' + opts.map((t, i) => '<button type="button" data-ck="' + key + '" data-v="' + i + '" class="' + (ck[key] === i ? 'on' : '') + '" aria-pressed="' + (ck[key] === i) + '">' + t + '</button>').join('') + '</div>').join('');
+  // avviso dal check-in o dalle distanze tra sedute
+  let wh = '';
+  if(today && pick.mode === 'rest') wh = '<p>' + escH(pick.why) + '</p><div class="acts"><button class="btn small" type="button" data-adact="easy">Fai 20′ facili con il coach</button></div>';
+  else if(today && pick.mode === 'swap') wh = '<p>' + escH(pick.why) + '</p><div class="acts">' + (pick.alt ? '<button class="btn small" type="button" data-adact="pick" data-k="' + pick.alt.k + '">Oggi ' + escH(adMat(pick.alt).title) + '</button>' : '<button class="btn small" type="button" data-adact="easy">Fondo breve con il coach</button>') + '</div>';
+  else if(today && pick.mode === 'light') wh = '<p>' + escH(pick.why) + '</p>';
+  else if(!today && !sel.st && pick.slot && A.hard && lastHardHours() != null && lastHardHours() < 36) wh = '<p>Hai fatto un lavoro intenso meno di 36 ore fa: se puoi, oggi ' + escH(adMat(pick.slot).title) + ' e questa al prossimo allenamento.</p>';
+  warn.hidden = !wh; warn.innerHTML = wh;
+  $('adDet').hidden = false;
+  $('adSteps').innerHTML = sel.t === 'forza' ? '<ol class="plist">' + sess.ex.map(x => '<li><span class="t">' + x.sets + '×' + x.reps + (x.unit === 's' ? '″' : '') + '</span><span class="zc"></span><span class="x">' + escH(x.name) + '<small>' + escH(x.cue) + '</small></span></li>').join('') + '</ol><p class="hint">' + escH(sess.cue) + '</p>'
+    : planStepsHTML(sess) + '<p class="padvice"><b>Consiglio</b>' + escH(sess.cue) + '</p>';
+  go.hidden = !!sel.st; go.textContent = sel.t === 'forza' ? 'Inizia la seduta di forza' : 'Fai questa seduta con il coach';
+  go.dataset.k = sel.k;
+  $('adActs').innerHTML = (!sel.st ? '<button class="btn small" type="button" data-adact="mano" data-k="' + sel.k + '">Segna come fatta</button><button class="btn small" type="button" data-adact="skip" data-k="' + sel.k + '">Salta</button>'
+    : sel.st !== 'done' ? '<button class="btn small" type="button" data-adact="undo" data-k="' + sel.k + '">Ripristina</button>' : '') +
+    '<button class="btn small" type="button" data-adact="see">Vedi il piano</button>';
+}
+function adWhy(sel, pick, sess){
+  const A = ATYPES[sel.t], k = A.lad, w = ad.week;
+  if(sel.st) return sel.st === 'skip' ? 'Saltata: non si recupera, la settimana va avanti.' : sel.res && sel.res.v ? ({ up: 'Riuscita: il livello è salito.', hold: 'Al limite: il livello è rimasto.', down: 'Troppo dura: il livello è sceso.' })[sel.res.v] : 'Fatta.';
+  if(sel === pick.slot && pick.why && pick.mode !== 'ok') return pick.why;
+  const parts = [];
+  if(sel === pick.slot && pick.why) parts.push(pick.why);
+  if(sel !== pick.slot && pick.slot) parts.push('Il piano oggi proporrebbe ' + adMat(pick.slot).title + ', ma puoi fare questa.');
+  if(sel.t === 'test') parts.push('Chiude il blocco: misura i progressi e ritara i watt di tutte le sedute.');
+  else if(w.deload) parts.push('Settimana di scarico: stesse sedute con un terzo di volume in meno, per assorbire le tre settimane di carico.');
+  else if(sel.t === 'forza') parts.push('Ripetute e carichi vengono dalle tue risposte dell\'ultima volta. Il vogatore allena già tirata e catena posteriore: qui più spinte e gambe.');
+  else if(k){
+    const l = ad.last && ad.last[k];
+    if(l && l.v) parts.push('L\'ultima volta (' + lvTitle(k, l.lv) + (l.rpe ? ', fatica ' + l.rpe : '') + ') ' + (l.v === 'up' ? 'è andata bene: si sale.' : l.v === 'down' ? 'è stata troppo dura: un gradino sotto.' : 'era al limite: stesso livello.'));
+    else parts.push('Prima seduta di questo tipo nel piano: livello di partenza preso dal tuo storico.');
+  }
+  if(sess.capped) parts.push('Sei al massimo per il tempo che hai: da qui salgono i watt.');
+  if(pick.left && pick.todo > pick.left && !sel.st) parts.push('Restano ' + pick.todo + ' sedute e ' + pick.left + (pick.left === 1 ? ' giorno' : ' giorni') + ': quelle che non fai non si recuperano, il bilancio ne tiene conto.');
+  return parts.join(' ');
+}
+// ---------- sezione del piano ----------
+function adGoalBlock(){
+  const g = ad.prof.goal, since = ad.since, out = [], tiles = [];
+  const done = ad.weeks.reduce((a, w) => a + w.slots.filter(s => s.st === 'done' || s.st === 'mano').length, 0) + ad.week.slots.filter(s => s.st === 'done' || s.st === 'mano').length;
+  const planned = ad.weeks.reduce((a, w) => a + w.slots.length, 0) + ad.week.slots.length;
+  tiles.push(['Sedute fatte', done + ' su ' + planned, 'dal ' + dayIt(since)]);
+  const w4 = Date.now() - 28 * DAYMS, mins = Math.round((history.filter(r => r.id >= w4).reduce((a, r) => a + r.dur, 0) + ad.strLog.filter(s => s.t >= w4).reduce((a, s) => a + s.dur, 0)) / 60 / 4);
+  tiles.push(['Minuti a settimana', String(mins), 'media di 4 settimane']);
+  const tests = history.filter(isTestRec).slice().reverse(), tLast = tests[tests.length - 1], tFirst = tests.find(r => r.id >= since - 60 * DAYMS) || tests[0];
+  if(tLast){ const kg = cfg.weight > 0 ? ' · ' + dec1(testWatts(tLast) / cfg.weight) + ' W/kg' : ''; tiles.push(['Test 10 minuti', testWatts(tLast) + ' W', (tFirst && tFirst !== tLast ? sgn(pct(testWatts(tLast), testWatts(tFirst))) + '% dal ' + dayIt(tFirst.id) : dayIt(tLast.id)) + kg]); }
+  const wts = ad.weights.slice().sort((a, b) => a.t - b.t);
+  if(wts.length){ const avg = (a, b) => { const v = wts.filter(x => x.t > a && x.t <= b).map(x => x.kg); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+    const now7 = avg(Date.now() - 7 * DAYMS, Date.now()), first = wts[0].kg; tiles.push(['Peso', (now7 != null ? dec1(now7) : dec1(wts[wts.length - 1].kg)) + ' kg', now7 != null && wts.length > 1 ? (now7 - first >= 0 ? '+' : '') + dec1(now7 - first) + ' kg dal ' + dayIt(wts[0].t) : 'media di 7 giorni']); }
+  out.push('<div class="adtiles">' + tiles.map(t => '<div><span>' + escH(t[0]) + '</span><b>' + escH(t[1]) + '</b><small>' + escH(t[2]) + '</small></div>').join('') + '</div>');
+  // Grafici legati all'obiettivo
+  if(g === 'vo2' || g === 'balanced'){
+    if(tests.length) out.push(chartBlock('Watt medi nel test dei 10 minuti (il riferimento per il VO2max)', tests.map(r => ({ x: r.id, y: testWatts(r) })), (v) => Math.round(v) + ' W', false));
+    const hr = tests.filter(r => r.hrr); if(hr.length >= 2) out.push(chartBlock('Recupero della FC a 1 minuto dal test', hr.map(r => ({ x: r.id, y: r.hrr.d })), (v) => Math.round(v) + ' bpm', false));
+  }
+  if(g === 'endurance' || g === 'fat' || g === 'balanced'){
+    const ep = history.filter(r => r.ef).map(r => ({ x: r.id, y: r.ef })).reverse();
+    if(ep.length) out.push(chartBlock('Watt per battito nei fondi', ep, f2, false));
+  }
+  if(wts.length >= 2 && (g === 'fat' || g === 'muscle' || g === 'balanced')) out.push(chartBlock('Peso', wts.map(x => ({ x: x.t, y: x.kg })), (v) => dec1(v) + ' kg', false));
+  if(g === 'muscle' || ad.prof.str > 0){
+    const rows = Object.keys(ad.ex).filter(k => EXS[k]).map(k => { const e = EXS[k], s = ad.ex[k], f = s.first || {};
+      const now = e.v ? e.v[Math.min(s.v || 0, e.v.length - 1)] + ', ' + s.reps + (e.u === 's' ? '″' : '') : (s.load != null ? fmtKg(s.load) + ' kg × ' : '') + s.reps;
+      const was = e.v ? e.v[Math.min(f.v || 0, e.v.length - 1)] + ', ' + (f.reps || e.r[0]) + (e.u === 's' ? '″' : '') : (f.load != null ? fmtKg(f.load) + ' kg × ' : '') + (f.reps || e.r[0]);
+      return '<tr><td>' + escH(e.n) + '</td><td>' + escH(was) + '</td><td>' + escH(now) + '</td></tr>'; });
+    if(rows.length) out.push('<div class="pg"><div class="pgh"><b>Forza: da dove sei partito, dove sei ora</b><span>' + ad.strLog.length + ' sedute</span></div><div class="tscroll"><table class="tests"><thead><tr><th>Esercizio</th><th>Inizio</th><th>Ora</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div></div>');
+  }
+  return out.join('');
+}
+function renderAdaptSec(){
+  const box = $('adSec');
+  if(!ad){ box.innerHTML = '<p class="hint">Il piano adattivo si imposta dalla scheda del coach, in cima alla pagina' + (cfg.planMode === 'adapt' ? '.' : ', dopo averlo scelto in Impostazioni come piano proposto dal coach.') + '</p>'; return; }
+  const open = new Set(Array.from(box.querySelectorAll('details[open]')).map(e => e.dataset.key));
+  const w = ad.week, pick = pickToday(ad, adCtx());
+  let h = '<p class="hint">Obiettivo: ' + escH(AGOALS[ad.prof.goal].name) + ' · ' + ad.prof.row + ' sedute al vogatore e ' + (ad.prof.str || 'nessuna') + ' di forza a settimana, ' + ad.prof.min + ' minuti · dal ' + dayIt(ad.since) + '.</p>';
+  h += '<h3 class="adh">Questa settimana</h3><p class="hint">' + (w.partial ? 'Settimana di prova: solo le sedute che stanno nei giorni rimasti, il blocco 1 parte lunedì.' : 'Blocco ' + w.block + ', settimana ' + w.wib + ' di 4' + (w.deload ? ': scarico, volume ridotto e test finale.' : ': carico.')) + ' Nessun giorno fisso: fai le sedute nell\'ordine che preferisci, il coach controlla le distanze tra quelle intense.</p>';
+  for(const s of w.slots){
+    const sess = adMat(s), st = !s.st ? '' : s.st === 'skip' ? 'sk' : 'ok', A = ATYPES[s.t];
+    h += '<div class="psess" data-st="' + st + '"><details data-key="' + s.k + '"' + (open.has(s.k) ? ' open' : '') + '><summary><span class="pchk" aria-hidden="true"></span><span class="pst"><b>' + escH(sess.title) + (pick.slot === s ? ' <span class="badge">oggi</span>' : '') + '</b>' +
+      '<small>' + sess.min + '′ · ' + escH(A.name) + (s.st ? ' · ' + (s.st === 'skip' ? 'saltata' : 'fatta' + (s.at ? ' il ' + dayIt(s.at) : '')) : '') + '</small></span>' + (s.t === 'forza' ? '' : '<span class="pmini">' + planProfile(sess) + '</span>') + '</summary><div class="pbody"><p class="hint">' + escH(sess.goal) + '</p>' +
+      (s.t === 'forza' ? '<ol class="sxsum">' + sess.ex.map(x => '<li>' + escH(x.name) + ' <small>' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + '</small></li>').join('') + '</ol>' : planStepsHTML(sess)) +
+      '<p class="padvice"><b>Consiglio</b>' + escH(sess.cue) + '</p><div class="acts">' +
+      (!s.st ? '<button class="btn small primary" type="button" data-adact="go" data-k="' + s.k + '">' + (s.t === 'forza' ? 'Inizia' : 'Fai questa seduta') + '</button><button class="btn small" type="button" data-adact="mano" data-k="' + s.k + '">Segna come fatta</button><button class="btn small" type="button" data-adact="skip" data-k="' + s.k + '">Salta</button>'
+        : s.st !== 'done' ? '<button class="btn small" type="button" data-adact="undo" data-k="' + s.k + '">Ripristina</button>' : '') + '</div></div></details></div>';
+  }
+  h += '<h3 class="adh">Livelli</h3><p class="hint">Ogni tipo di seduta ha la sua scala: sale di un gradino quando chiudi la seduta in obiettivo e con la fatica attesa, al massimo uno a settimana; resta se è al limite, scende se è troppo dura.</p>';
+  const used = new Set(rowMix(ad.prof, w.block).concat(rowMix(ad.prof, w.block + 1)).map(t => ATYPES[t].lad).filter(Boolean));
+  h += '<div class="tscroll"><table class="tests"><thead><tr><th>Seduta</th><th>Livello</th><th>Ora</th><th>Prossimo</th></tr></thead><tbody>' + LAD_KEYS.filter(k => used.has(k)).map(k => {
+    const lv = ad.lv[k] || 0, mx = ladMax(k);
+    return '<tr><td>' + escH(LAD_NAME[k]) + '</td><td>' + (lv + 1) + ' di ' + (mx + 1) + '</td><td>' + escH(lvTitle(k, lv)) + '</td><td>' + (lv < mx ? escH(lvTitle(k, lv + 1)) : 'massimo') + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+  h += '<h3 class="adh">Andamento</h3>' + adGoalBlock();
+  h += '<div class="row"><label for="inAdKg">Peso di oggi (kg)</label><span class="acts"><input id="inAdKg" type="number" inputmode="decimal" min="35" max="250" step="0.1" placeholder="kg"><button class="btn small" type="button" data-adact="kg">Salva</button></span></div>' +
+    '<p class="hint">Pesati la mattina, a digiuno, 2–3 volte a settimana: conta la media di 7 giorni, non il singolo giorno. Aggiorna anche il peso usato per le calorie.</p>';
+  if(ad.reviews.length){
+    h += '<h3 class="adh">Bilanci settimanali</h3><div class="adrevs">' + ad.reviews.slice(0, 8).map(r => '<div><div class="lab">Settimana del ' + dayIt(r.ws) + '</div><ul>' + r.lines.map(t => '<li>' + escH(t) + '</li>').join('') + '</ul></div>').join('') + '</div>';
+  }
+  h += '<details class="pdet" data-key="prof"' + (open.has('prof') ? ' open' : '') + '><summary>Il tuo profilo: obiettivo, sedute, tempo, attrezzatura</summary><div class="tech">' + profFormHTML('pf', ad.prof) + '<div class="acts"><button class="btn small primary" type="button" data-adact="prof">Aggiorna il piano</button></div><p class="hint">Le sedute già fatte restano; le altre di questa settimana si rifanno con il nuovo profilo. I livelli raggiunti restano.</p></div></details>';
+  h += '<details class="pdet"><summary>Come funziona</summary><div class="tech"><ul>' +
+    '<li>Blocchi di 4 settimane: 3 di carico e 1 di scarico, che chiude con il test dei 10 minuti. Il test ritara la soglia, e con lei i watt di tutte le sedute.</li>' +
+    '<li>Ogni tipo di seduta (fondo, soglia, ripetute lunghe, 30/15, sprint, ritmo medio) ha una scala di livelli. Sale se completi la seduta con almeno tre quarti del lavoro in obiettivo e la fatica attesa; resta o scende altrimenti.</li>' +
+    '<li>Il check-in prima della seduta (sonno, gambe, energia) alleggerisce la seduta o la sposta; a 0–1 su 6 propone riposo.</li>' +
+    '<li>Bilancio del lunedì: costanza, carico (fatica × minuti, Foster) rispetto alle 3 settimane prima, fatica percepita rispetto all\'attesa, watt per battito nei fondi, check-in bassi, sedute non riuscite. Due segnali insieme anticipano lo scarico.</li>' +
+    '<li>Ogni blocco l\'intensità cambia volto (ripetute lunghe e brevi si alternano), così lo stimolo non si appiattisce.</li>' +
+    '<li>Forza: doppia progressione. Si aggiungono ripetute fino al massimo dell\'intervallo, poi si sale di carico o di variante. Le tue risposte (Facile, Giusto, Duro) decidono il passo.</li>' +
+    '<li>Fermo più di due settimane: si riparte uno o due gradini sotto, da un blocco nuovo.</li></ul></div></details>';
+  h += '<div class="row"><span class="hint">Ricomincia da capo: livelli ripresi dallo storico, registri di forza e peso conservati.</span><button class="btn small danger" type="button" data-adact="reset" id="btnAdReset">Ricomincia il piano adattivo</button></div>';
+  box.innerHTML = h;
+}
+function renderAdapt(){
+  if(ad) adRoll();
+  if(cfg.planMode === 'adapt') renderAdaptCard();
+  renderAdaptSec();
+  $('dAdapt').hidden = cfg.planMode !== 'adapt' && !ad;
+  $('dPlan').hidden = cfg.planMode !== 'p8';
+  $('rowPlanReset').hidden = cfg.planMode !== 'p8';
+  queueRender();
+}
+function adOpenSec(k){
+  const d = $('dAdapt'); d.hidden = false; d.open = true; renderAdaptSec();
+  let t = null; if(k){ t = $('adSec').querySelector('details[data-key="' + k + '"]'); if(t) t.open = true; }
+  setTimeout(() => (t || d).scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+function adGo(k){
+  const s = adSlot(k); if(!s) return;
+  if(s.t === 'forza'){ strStart(k); return; }
+  if(S.session && C.plan){ toast('C\'è già un allenamento guidato in corso: chiudi il coach prima di cambiare seduta.', 5000); return; }
+  if(ad.live){ toast('C\'è una seduta di forza aperta: salvala o annullala prima.', 5000); return; }
+  S.alt = false; AD.sel = null; coachArm('adapt', 0, k);
+}
+function adAction(a, k, btn){
+  const s = k ? adSlot(k) : null;
+  if(a === 'go'){ adGo(k); return; }
+  if(a === 'pick'){ AD.sel = k; renderAdaptCard(); return; }
+  if(a === 'see'){ adOpenSec(AD.sel || (s && s.k)); return; }
+  if(a === 'easy'){ if(S.session && C.plan){ toast('C\'è già un allenamento guidato in corso.'); return; } coachArm('fondo', 0); return; }
+  if(a === 'mano' && s){ s.st = 'mano'; s.at = Date.now(); AD.sel = null; toast('Seduta segnata come fatta.'); }
+  else if(a === 'skip' && s){ s.st = 'skip'; s.at = Date.now(); AD.sel = null; toast('Seduta saltata: il piano passa alla successiva.'); }
+  else if(a === 'undo' && s && s.st !== 'done'){ s.st = null; s.at = null; }
+  else if(a === 'revok'){ ad.revNew = false; }
+  else if(a === 'sugg'){ const sg = ad.reviews[0] && ad.reviews[0].suggest; if(sg){ ad.prof.row = sg.row; ad.reviews[0].suggest = null; replanWeek(ad, Date.now(), !!curRef()); toast('Piano aggiornato: ' + sg.row + ' sedute al vogatore a settimana.'); } ad.revNew = false; }
+  else if(a === 'kg'){
+    const v = parseFloat(String($('inAdKg').value).replace(',', '.'));
+    if(!(v >= 35 && v <= 250)){ toast('Peso non valido: inserisci un numero tra 35 e 250.'); return; }
+    const t0 = adToday0(); ad.weights = ad.weights.filter(x => x.t < t0); ad.weights.push({ t: Date.now(), kg: Math.round(v * 10) / 10 }); ad.weights = ad.weights.slice(-400);
+    cfg.weight = Math.round(v * 2) / 2; store.set('vg.cfg', cfg); $('inWeight').value = cfg.weight; toast('Peso salvato.');
+  }
+  else if(a === 'prof'){
+    const g = ($('adSec').querySelector('.adgoals button.on') || {}).dataset; const np = readProf('pf', g && g.goal ? g.goal : ad.prof.goal);
+    const changed = JSON.stringify(np) !== JSON.stringify(ad.prof); ad.prof = np;
+    if(changed){ replanWeek(ad, Date.now(), !!curRef()); AD.sel = null; toast('Piano aggiornato sul nuovo profilo.'); } else toast('Nessun cambiamento nel profilo.');
+  }
+  else if(a === 'reset'){
+    if(Date.now() > AD.resetArmed){ AD.resetArmed = Date.now() + 3000; btn.textContent = 'Conferma'; setTimeout(() => { if(btn.isConnected) btn.textContent = 'Ricomincia il piano adattivo'; }, 3000); return; }
+    const keep = { strLog: ad.strLog, weights: ad.weights, ex: ad.ex, pick: ad.pick };
+    ad = Object.assign(newAdapt(ad.prof, history, Date.now(), !!curRef()), keep); AD.sel = null; toast('Piano adattivo ricominciato dalla settimana 1.');
+  }
+  else return;
+  adSave(); renderAdapt();
+}
+// ---------- seduta di forza ----------
+function strStart(k){
+  const slot = adSlot(k); if(!slot || slot.t !== 'forza') return;
+  if(S.session){ toast('C\'è un allenamento al vogatore in corso: terminalo prima della forza.', 5000); return; }
+  try{ C.audio = C.audio || new (window.AudioContext || window.webkitAudioContext)(); if(C.audio.resume) C.audio.resume(); }catch(e){ C.audio = null; }
+  const s = adMat(slot);
+  ad.live = { k, t0: Date.now(), title: s.title, cue: s.cue, rir: s.rir, rpe: null, ex: s.ex.map(x => Object.assign({}, x, { done: 0, fb: null })) };
+  adSave(); log('Forza: ' + s.title + ', ' + s.ex.length + ' esercizi');
+  strTimer(); renderStr(); renderAdapt(); window.scrollTo(0, 0);
+}
+function strTimer(){ if(AD.timer) return; AD.timer = setInterval(strTick, 1000); strTick(); }
+function strTick(){
+  const L = ad && ad.live;
+  if(!L){ clearInterval(AD.timer); AD.timer = 0; return; }
+  $('sClock').textContent = fmtTime(Math.floor((Date.now() - L.t0) / 1000));
+  const left = Math.ceil((AD.restEnd - Date.now()) / 1000), r = $('sRest');
+  if(left > 0){ r.hidden = false; $('sRestTxt').textContent = 'Recupero ' + fmtTime(left); if(left <= 3 && left >= 1) beep(880, 0.12); AD.restBeep = true; }
+  else { if(AD.restBeep){ beep(660, 0.5); AD.restBeep = false; say('Recupero finito.'); } r.hidden = true; }
+}
+function renderStr(){
+  const L = ad && ad.live; if(!L) return;
+  $('sLab').textContent = L.title; $('sCue').textContent = L.cue;
+  $('sList').innerHTML = L.ex.map((x, i) => '<div class="sx" data-i="' + i + '" data-done="' + (x.fb || x.done >= x.sets ? 1 : 0) + '"><div class="sxh"><h3>' + escH(x.name) + '</h3>' + (x.alt ? '<button class="linkbtn" type="button" data-sact="swap">Cambia esercizio</button>' : '') + '</div>' +
+    '<div class="tg">' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + ' <small>' + (x.unit === 's' ? 'secondi per serie' : x.pat === 'lunge' || x.k === 'row_db' || /bulgaro|una gamba/.test(x.name) ? 'ripetute per lato' : 'ripetute') + ', ' + L.rir + ' in riserva</small></div>' +
+    '<p class="hint">' + escH(x.cue) + '</p>' +
+    (x.bw ? '' : '<div class="ld"><span>Carico</span><button class="btn small" type="button" data-sact="ld-" aria-label="Meno ' + x.inc + ' kg">−</button><input type="number" inputmode="decimal" step="0.5" min="0" max="400" data-sact="ld" value="' + (x.load != null ? x.load : '') + '" placeholder="kg" aria-label="Carico in kg"><button class="btn small" type="button" data-sact="ld+" aria-label="Più ' + x.inc + ' kg">+</button>' + (x.load == null ? '<span class="hint">scegli un peso con cui arrivi a ' + x.reps + ' lasciandone ' + L.rir + '</span>' : '') + '</div>') +
+    '<div class="sets">' + Array.from({ length: x.sets }, (_, j) => '<button type="button" data-sact="set" data-j="' + j + '" class="' + (j < x.done ? 'on' : '') + '" aria-pressed="' + (j < x.done) + '" aria-label="Serie ' + (j + 1) + '">' + (j + 1) + '</button>').join('') + '</div>' +
+    '<div class="fb">' + [['facile', 'Facile'], ['giusto', 'Giusto'], ['duro', 'Duro']].map(([v, t]) => '<button type="button" data-sact="fb" data-v="' + v + '" class="' + (x.fb === v ? 'on' : '') + '" aria-pressed="' + (x.fb === v) + '">' + t + '</button>').join('') + '</div></div>').join('');
+  const rp = $('sRpe'); rp.textContent = '';
+  for(let i = 1; i <= 10; i++){ const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i); b.dataset.rpe = String(i); b.className = L.rpe === i ? 'on' : ''; b.setAttribute('aria-pressed', L.rpe === i ? 'true' : 'false'); b.setAttribute('aria-label', 'Fatica ' + i + ' su 10'); rp.append(b); }
+}
+function strAct(ev){
+  const L = ad && ad.live; if(!L) return;
+  const b = ev.target.closest('[data-sact]'); if(!b) return;
+  const card = b.closest('.sx'), i = card ? +card.dataset.i : -1, x = L.ex[i]; if(!x) return;
+  const a = b.dataset.sact;
+  if(a === 'ld' && ev.type !== 'change') return;
+  if(a === 'set'){
+    const j = +b.dataset.j;
+    if(j < x.done) x.done = j; else { x.done = j + 1; const last = i === L.ex.length - 1 && x.done >= x.sets; AD.restEnd = last ? 0 : Date.now() + x.rest * 1000; AD.restBeep = false; }
+  } else if(a === 'fb') x.fb = x.fb === b.dataset.v ? null : b.dataset.v;
+  else if(a === 'ld-' || a === 'ld+') x.load = Math.max(0, Math.round(((x.load || 0) + (a === 'ld+' ? 1 : -1) * (x.inc || 1)) * 10) / 10);
+  else if(a === 'ld'){ const v = parseFloat(String(b.value).replace(',', '.')); x.load = v >= 0 && v <= 400 ? Math.round(v * 10) / 10 : null; }
+  else if(a === 'swap'){
+    const opts = exOptions(x.pat, ad.prof.eq); if(opts.length < 2) return;
+    ad.pick[x.pat] = opts[(opts.indexOf(x.k) + 1) % opts.length];
+    const slot = adSlot(L.k), fresh = slot ? matStr(ad, slot, { deload: ad.week.deload, wib: ad.week.wib, lvOff: adLvOff() }).ex.find(e => e.pat === x.pat) : null;
+    if(fresh) L.ex[i] = Object.assign({}, fresh, { done: 0, fb: null });
+  }
+  adSave(); strTick(); renderStr();
+}
+function strSave(){
+  const L = ad && ad.live; if(!L) return;
+  const any = L.ex.some(x => x.done > 0 || x.fb);
+  if(!any){ toast('Nessuna serie segnata: niente da salvare. Se vuoi chiudere senza salvare, tocca Annulla la seduta.', 6000); return; }
+  const slot = adSlot(L.k), lines = [], exLog = [], goal = ad.prof.goal;
+  for(const x of L.ex){
+    // Risposta senza serie segnate: le serie si danno per fatte. Serie segnate senza risposta: tutte = giusto, non tutte = duro.
+    if(x.fb && !x.done) x.done = x.sets;
+    const fb = x.fb || (x.done >= x.sets ? 'giusto' : x.done > 0 ? 'duro' : null);
+    exLog.push({ k: x.k, name: x.name, sets: x.done, reps: x.reps, load: x.load, fb });
+    if(!fb) continue;
+    const before = exState(ad, x.k, goal); if(!x.bw) before.load = x.load; before.reps = x.reps;
+    const r = strProgress(x.k, before, fb, goal);
+    r.st.first = ad.ex[x.k] && ad.ex[x.k].first ? ad.ex[x.k].first : { load: before.load, reps: before.reps, v: before.v };
+    ad.ex[x.k] = r.st;
+    lines.push(x.name + ': ' + fb + (x.done < x.sets ? ' (' + x.done + ' serie su ' + x.sets + ')' : '') + ', la prossima volta ' + r.msg + '.');
+  }
+  const dur = Math.max(60, Math.round((Date.now() - L.t0) / 1000));
+  ad.strLog.unshift({ t: L.t0, k: L.k, title: L.title, dur, rpe: L.rpe, ex: exLog }); ad.strLog = ad.strLog.slice(0, 300);
+  if(slot){ slot.st = 'done'; slot.at = L.t0; slot.res = { done: true, rpe: L.rpe, v: null }; }
+  ad.live = null; AD.restEnd = 0; AD.sel = null; adSave();
+  log('Forza salvata: ' + L.title + ', ' + fmtTime(dur) + (L.rpe ? ', fatica ' + L.rpe : ''));
+  END.rec = null; END.saved = true;
+  $('eLab').textContent = 'Fine seduta di forza · salvata nel piano';
+  $('eTitle').textContent = L.title + ' · ' + fmtTime(dur);
+  const ul = $('eCom'); ul.textContent = '';
+  const fin = lines.concat([L.rpe ? (L.rpe >= 9 ? 'Fatica ' + L.rpe + ' su 10: al limite. La prossima di forza tra almeno 48 ore.' : 'Fatica ' + L.rpe + ' su 10.') : 'Fatica non segnata: per il bilancio uso 7 su 10.', adNextText()]);
+  fin.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  $('eRpeRow').hidden = true; $('eActs').textContent = ''; $('endCard').hidden = false; window.scrollTo(0, 0);
+  strTick(); renderAdapt();
+}
+function strCancel(){
+  const b = $('btnStrCancel');
+  if(Date.now() > AD.cancelArmed){ AD.cancelArmed = Date.now() + 3000; b.textContent = 'Conferma: annulla senza salvare'; setTimeout(() => { b.textContent = 'Annulla la seduta'; }, 3000); return; }
+  ad.live = null; AD.restEnd = 0; AD.cancelArmed = 0; b.textContent = 'Annulla la seduta'; adSave(); strTick(); renderAdapt(); toast('Seduta di forza annullata.');
 }
 
 /* ---------- video ---------- */
@@ -2990,8 +3882,46 @@ $('planList').addEventListener('click', (ev) => {
   else if(a === 'skip'){ planMark(id, 'saltata'); toast('Seduta saltata.'); }
   else if(a === 'undo') planClear(id);
 });
-$('inPlan').checked = !!cfg.planOn;
-$('inPlan').addEventListener('change', () => { cfg.planOn = $('inPlan').checked; store.set('vg.cfg', cfg); S.alt = false; queueRender(); });
+$('selPlanMode').value = cfg.planMode;
+$('selPlanMode').addEventListener('change', () => { cfg.planMode = $('selPlanMode').value; cfg.planOn = cfg.planMode === 'p8'; store.set('vg.cfg', cfg); S.alt = false; renderPlanAll(); renderAdapt(); });
+$('btnToAdapt').addEventListener('click', () => { cfg.planMode = 'adapt'; cfg.planOn = false; store.set('vg.cfg', cfg); $('selPlanMode').value = 'adapt'; S.alt = false; renderAdapt(); window.scrollTo(0, 0); });
+// Piano adattivo
+function adSetCheck(key, v){
+  if(!ad) return;
+  const t0 = adToday0(); let c = ad.checks.find(x => x.t >= t0);
+  if(!c){ c = { t: Date.now() }; ad.checks.unshift(c); ad.checks = ad.checks.slice(0, 120); }
+  c[key] = v; adSave(); renderAdaptCard();
+}
+$('adBox').addEventListener('click', (ev) => {
+  const gb = ev.target.closest('[data-goal]');
+  if(gb && !ad){ const cur = readProf('su', AD.goal), d = adDefaults(gb.dataset.goal); AD.goal = d.goal; $('adSetupForm').innerHTML = profFormHTML('su', Object.assign(cur, { goal: d.goal, row: d.row, str: d.str })); return; }
+  const wk = ev.target.closest('[data-adk]'); if(wk){ AD.sel = wk.dataset.adk; renderAdaptCard(); return; }
+  const ck = ev.target.closest('[data-ck]'); if(ck){ adSetCheck(ck.dataset.ck, +ck.dataset.v); return; }
+  const b = ev.target.closest('[data-adact]'); if(b) adAction(b.dataset.adact, b.dataset.k, b);
+});
+$('btnAdCreate').addEventListener('click', () => {
+  const p = readProf('su', AD.goal);
+  ad = newAdapt(p, history, Date.now(), !!curRef()); adSave(); AD.sel = null;
+  log('Piano adattivo creato: ' + AGOALS[p.goal].name + ', ' + p.row + ' sedute al vogatore, ' + p.str + ' di forza, ' + p.min + ' minuti, ' + p.eq + '. Livelli: ' + JSON.stringify(ad.lv));
+  toast('Piano creato: ' + ad.week.slots.length + ' sedute questa settimana.', 5000); renderAdapt(); window.scrollTo(0, 0);
+});
+$('btnAdGo').addEventListener('click', () => adGo($('btnAdGo').dataset.k));
+$('btnAdAlt').addEventListener('click', () => { S.alt = true; queueRender(); });
+$('adSec').addEventListener('click', (ev) => {
+  const gb = ev.target.closest('[data-goal]');
+  if(gb){ gb.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === gb); x.setAttribute('aria-pressed', x === gb ? 'true' : 'false'); }); return; }
+  const b = ev.target.closest('[data-adact]'); if(b) adAction(b.dataset.adact, b.dataset.k, b);
+});
+$('sList').addEventListener('click', strAct); $('sList').addEventListener('change', strAct);
+$('sRpe').addEventListener('click', (ev) => { const b = ev.target.closest('[data-rpe]'); if(!b || !ad || !ad.live) return; ad.live.rpe = +b.dataset.rpe; adSave(); renderStr(); });
+$('btnStrSave').addEventListener('click', strSave);
+$('btnStrCancel').addEventListener('click', strCancel);
+$('btnRestSkip').addEventListener('click', () => { AD.restEnd = 0; AD.restBeep = false; strTick(); });
+// Settimana nuova o giorno nuovo mentre l'app resta aperta: il piano si aggiorna.
+AD.day = adToday0();
+function adRefresh(){ if(adToday0() !== AD.day){ AD.day = adToday0(); AD.sel = null; renderAdapt(); } }
+setInterval(adRefresh, 60000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') adRefresh(); });
 let planResetArmed = 0;
 $('btnPlanReset').addEventListener('click', () => {
   const b = $('btnPlanReset');
@@ -3025,7 +3955,8 @@ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () =>
 applyTheme(); renderBk();
 pruneHistory(history);
 renderHistory(); renderProgress();
-renderPlanCard(false); renderPlanList();
+renderPlanCard(false); renderPlanList(); renderAdapt();
+if(ad && ad.live){ strTimer(); renderStr(); }
 $('gVer').textContent = String(APP_VERSION);
 log('Versione app ' + APP_VERSION);
 log('Bluetooth web: ' + (navigator.bluetooth ? (policyOk ? 'disponibile' : 'presente ma bloccato in questa finestra') : 'assente in questo browser'));
