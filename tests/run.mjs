@@ -15,7 +15,7 @@ const exportsList = ['parseRower', 'demoPacket', 'fmtTime', 'median', 'hrFilter'
   'buildTcx', 'recKind', 'testWatts', 'isTestRec', 'sessionComment', 'bestAvg', 'estimateRef', 'estimateHrK', 'recommend', 'planForCycle', 'PLAN8_BASE',
   'planPhases', 'buildPlan', 'planTitle', 'hrAt', 'zoneIdx', 'ytEmbed', 'ytParse', 'ytFind', 'histGroups', 'KEEP_SAMPLES',
   'rowMix', 'makeWeek', 'matRow', 'matStr', 'strDose', 'strProgress', 'rowVerdict', 'applyRowResult', 'seedLevels', 'newAdapt', 'replanWeek', 'pickToday',
-  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec', 'hrMode', 'hrSettle', 'hrNeed', 'blockAdj'];
+  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec', 'hrMode', 'hrSettle', 'hrNeed', 'blockAdj', 'fitHrModel', 'hmW', 'hmRepW', 'hmTrend'];
 const ctx = vm.createContext({ console, URL, location: { origin: 'https://example.github.io', hash: '' } });
 vm.runInContext('var cfg = { hrMax: 182, hrRest: 60, weight: 80 };\n' + block('PARSER') + block('ANALYSIS') + block('COACH') + block('ADAPT') + block('YT') +
   '\nglobalThis.T = {' + exportsList.join(',') + '};', ctx);
@@ -362,6 +362,8 @@ test('fine ripetuta: in zona 4 passo proporzionale, in zona 5 passi piccoli, tet
   assert.equal(T.blockAdj(1, 150, 158, 170, 60, 4, false), 1, 'watt chiesti non tenuti: non si alza');
   assert.equal(T.blockAdj(1, 175, 158, 170, 60, 4, true), 0.96);
   assert.equal(T.blockAdj(0.81, 175, 158, 170, 60, 4, true), 0.8);
+  assert.equal(T.blockAdj(1, 180, 170, 179, 60, 5, true), 0.96, 'zona 5: oltre la massima − 3 si alleggerisce');
+  assert.equal(T.blockAdj(1, 179, 170, 179, 60, 5, true), 1, 'zona 5: alla massima − 3 si resta');
   assert.equal(T.blockAdj(1.04, 165, 158, 170, 60, 4, true), 1.04, 'in zona: invariato');
   assert.equal(T.blockAdj(1, 0, 158, 170, 60, 4, true), 1, 'senza FC: invariato');
 });
@@ -370,6 +372,44 @@ test('sedute del piano: soglia guidata dal cuore, 4 \u00d7 4\u2032 con richiami 
   assert.deepEqual(modes('soglia', 0), ['steer']);
   assert.deepEqual(modes('vo2l', 3), ['cue']);
   assert.deepEqual(modes('vo2s', 2), [null]);
+});
+console.log('Modello cuore-potenza');
+// Sedute sintetiche: FC che insegue a + b·W (+ scarto del giorno) con costante tau, rumore di misura, al secondo.
+function hmSess(id, a, b, tau, day, noise, seed){
+  let x = seed, hr = 70; const rnd = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
+  const prof = [[300, 90], [480, 165], [180, 70], [480, 165], [180, 70], [600, 125], [240, 210], [180, 70]], sm = []; let t = 0;
+  for(const [d, w] of prof) for(let i = 0; i < d; i++, t++){ const W = w * (1 + (rnd() - 0.5) * 0.08); hr += (a + b * W + day - hr) * (1 - Math.exp(-1 / tau)); sm.push([t, Math.round(W), 22, 120, 0, 0, Math.round(hr + (rnd() - 0.5) * 2 * noise * 1.7)]); }
+  return { id, samples: sm };
+}
+test('modello: ritrova pendenza, costante di tempo e scarto da sedute con scarti del giorno diversi', () => {
+  const h = [0, 1, 2, 3, 4].map(i => hmSess(NOW - (i * 3 + 1) * DAY, 55, 0.58, 60, [3, -4, 1, 5, -2][i], 1.5, 11 + i));
+  const m = T.fitHrModel(h, NOW);
+  assert.ok(!m.why, 'modello mancante: ' + m.why);
+  assert.ok(Math.abs(m.b - 0.58) < 0.03, 'b ' + m.b); assert.ok(Math.abs(m.tau - 60) <= 10, 'tau ' + m.tau); assert.ok(Math.abs(m.a - 55.5) < 3, 'a ' + m.a);
+  assert.equal(m.n, 5); assert.ok(m.sd < 2.5, 'sd ' + m.sd);
+});
+test('modello: si forma anche dai campioni sfoltiti come li salva l\u2019app (uno ogni 4 s, da t = 1)', () => {
+  const thin = (r) => { r.samples = r.samples.map(x => [x[0] + 1].concat(x.slice(1))).filter((_, i) => i % 4 === 0); return r; };
+  const m = T.fitHrModel([0, 1, 2].map(i => thin(hmSess(NOW - (i + 1) * DAY, 60, 0.55, 50, [2, -2, 0][i], 1.5, 21 + i))), NOW);
+  assert.ok(!m.why, 'modello mancante: ' + m.why); assert.ok(Math.abs(m.b - 0.55) < 0.04, 'b ' + m.b); assert.equal(m.n, 3);
+});
+test('modello: una sola seduta non basta; cardio che non segue i watt scartato come rumore', () => {
+  assert.equal(T.fitHrModel([hmSess(NOW - DAY, 55, 0.58, 60, 0, 1.5, 3)], NOW).why, 'pochi');
+  const bad = [0, 1, 2].map(i => { const r = hmSess(NOW - (i + 1) * DAY, 55, 0.58, 60, 0, 1.5, 5 + i); r.samples.forEach((x, j) => { x[6] = 120 + ((j * 7919) % 40); }); return r; });
+  assert.equal(T.fitHrModel(bad, NOW).why, 'rumore');
+});
+test('modello: watt di regime e watt costanti per arrivare alla FC giusta a fine ripetuta', () => {
+  const m = { a: 55, b: 0.5, tau: 60 };
+  assert.equal(T.hmW(m, 155, 0), 200); assert.equal(T.hmW(m, 155, 5), 190);
+  assert.ok(Math.abs(T.hmRepW(m, 155, 100, 6000, 0) - 200) < 1e-6, 'ripetuta lunghissima = regime');
+  const w = T.hmRepW(m, 155, 100, 120, 0), e = Math.exp(-2);
+  assert.ok(Math.abs(55 + 0.5 * (w + (100 - w) * e) - 155) < 1e-9, 'a fine ripetuta la FC prevista è 155'); assert.ok(w > 200);
+});
+test('andamento a FC fissa: niente con soli scarti del giorno, +15 W se il cuore scende di 9 battiti in un mese', () => {
+  const mk = (f) => ({ b: 0.6, pts: Array.from({ length: 8 }, (_, i) => ({ id: NOW - (32 - i * 4) * DAY, a: f(i * 4) })) });
+  assert.equal(T.hmTrend(mk((d) => 60 + [4, -3, 5, -4, 2, -5, 3, 0][d / 4])), null);
+  const tr = T.hmTrend(mk((d) => 69 - 0.32 * d + [0.5, -0.5, 0.3, -0.2, 0.4, -0.6, 0.2, 0][d / 4]));
+  assert.ok(tr && tr.d >= 13 && tr.d <= 17, JSON.stringify(tr)); assert.equal(tr.days, 28);
 });
 console.log('\n' + pass + ' superati, ' + fail + ' falliti');
 process.exit(fail ? 1 : 0);

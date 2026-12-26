@@ -772,7 +772,8 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
       <div class="set">
         <div class="row"><label for="inHrMax">Frequenza cardiaca massima (bpm)</label><input id="inHrMax" type="number" inputmode="numeric" min="120" max="230" step="1"></div>
         <div class="row"><label for="inHrRest">Frequenza cardiaca a riposo (bpm)</label><input id="inHrRest" type="number" inputmode="numeric" min="30" max="110" step="1"></div>
-        <p class="hint">Le zone sono calcolate sulla riserva cardiaca (Karvonen). La massima preimpostata è una stima per età (208 − 0,7 × età): sostituiscila con il tuo valore reale se lo conosci. L'obiettivo principale è la zona cardiaca, i watt la seguono. Nel fondo, nel ritmo medio e nei blocchi di soglia da 5 minuti in su, dopo 2 minuti (2½ in soglia) il coach sposta i watt finché la FC resta in zona e lo ricorda per le sedute successive. Nelle ripetute da 3–5 minuti la FC arriva in ritardo: si parte sui watt, nell'ultima parte i richiami seguono la FC e la FC di fine ripetuta alza o abbassa le successive. Nelle ripetute brevi e negli sprint guidano i watt. A fine seduta la FC dei blocchi duri ritara la soglia, così la volta dopo watt e zone partono allineati. Il riscaldamento lo chiude tra 4 e 5 minuti, appena la FC arriva alle porte della zona 2.</p>
+        <p class="hint">Le zone sono calcolate sulla riserva cardiaca (Karvonen). La massima preimpostata è una stima per età (208 − 0,7 × età): sostituiscila con il tuo valore reale se lo conosci. L'obiettivo principale è la zona cardiaca, i watt la seguono. Quando c'è il modello del tuo cuore (riga qui sotto) i watt di ogni zona vengono da lì già dal primo minuto e il coach li corregge sulla FC del giorno; altrimenti: nel fondo, nel ritmo medio e nei blocchi di soglia da 5 minuti in su, dopo 2 minuti (2½ in soglia) il coach sposta i watt finché la FC resta in zona e lo ricorda per le sedute successive. Nelle ripetute da 3–5 minuti la FC arriva in ritardo: si parte sui watt, nell'ultima parte i richiami seguono la FC e la FC di fine ripetuta alza o abbassa le successive. Nelle ripetute brevi e negli sprint guidano i watt. A fine seduta la soglia si riallinea al cuore (col modello verso i watt che ti danno la zona 4, senza modello sulla FC dei blocchi duri), così la volta dopo watt e zone partono allineati. Il riscaldamento lo chiude tra 4 e 5 minuti, appena la FC arriva alle porte della zona 2.</p>
+        <p class="hint" id="hmInfo"></p>
       </div>
       <div class="set">
         <div class="row"><label for="inRef">Potenza di soglia (W)</label><input id="inRef" type="number" inputmode="numeric" min="0" max="600" step="1" placeholder="auto"></div>
@@ -1260,7 +1261,7 @@ function stopSession(){
   const adLine = cres && cres.id === 'adapt' ? adRowDone(cres, rec) : '';
   if(cres && cres.hrK){ cfg.hrK = cres.hrK; store.set('vg.cfg', cfg); }
   if(cres && cres.newRef) applyRef(cres.newRef, cres.kind === 'test' ? 'test' : 'coach');
-  C.refCache = undefined; C.hrkCache = undefined;
+  C.refCache = undefined; C.hrkCache = undefined; C.hmCache = undefined;
   const est = estimateRef(history, Date.now());
   if(est && cfg.ref > 0 && est > cfg.ref && !(cres && cres.newRef && cres.newRef < cres.ref)){ applyRef(est, 'storico'); rec.refUp = est; }
   rec.comment = makeComment(rec, history);
@@ -1329,7 +1330,7 @@ $('eRpe').addEventListener('click', (ev) => {
 });
 $('btnEndClose').addEventListener('click', () => { $('endCard').hidden = true; });
 function setHrMax(v){
-  cfg.hrMax = v; cfg.hrK = 0; C.hrkCache = undefined; store.set('vg.cfg', cfg); $('inHrMax').value = v;
+  cfg.hrMax = v; cfg.hrK = 0; C.hrkCache = undefined; C.hmCache = undefined; store.set('vg.cfg', cfg); $('inHrMax').value = v;
   if(END.rec){ END.rec.comment = (END.rec.comment || []).filter(t => !/^Hai tenuto/.test(t)); renderEnd(); }
   renderPlanAll(); toast('FC massima impostata a ' + v + ' bpm: zone ricalcolate.');
 }
@@ -2037,7 +2038,7 @@ function histBody(rec, li){
   const bDel = document.createElement('button'); bDel.type = 'button'; bDel.className = 'btn small danger'; bDel.textContent = 'Elimina';
   let armed = 0;
   bDel.addEventListener('click', () => {
-    if(Date.now() < armed){ history = history.filter(x => x.id !== rec.id); HV.rec.delete(rec.id); saveHistory(); C.refCache = undefined; C.hrkCache = undefined; renderHistory(); renderProgress(); return; }
+    if(Date.now() < armed){ history = history.filter(x => x.id !== rec.id); HV.rec.delete(rec.id); saveHistory(); C.refCache = undefined; C.hrkCache = undefined; C.hmCache = undefined; renderHistory(); renderProgress(); return; }
     armed = Date.now() + 3000; bDel.textContent = 'Conferma'; setTimeout(() => { bDel.textContent = 'Elimina'; }, 3000);
   });
   acts.append(bDel);
@@ -2424,6 +2425,8 @@ function recommend(hist, ref, refAt, now){
 function hrAt(fr){ if(!(cfg.hrMax > 0)) return null; return Math.round(cfg.hrRest > 0 ? cfg.hrRest + fr * (cfg.hrMax - cfg.hrRest) : (fr + 0.10) * cfg.hrMax); }
 function zoneIdx(hr){ if(!hr || !(cfg.hrMax > 0)) return 0; let z = 0; for(const fr of [0.5, 0.6, 0.7, 0.8, 0.9]) if(hr >= hrAt(fr)) z++; return z; }
 function zoneOf(hr){ if(!hr || !(cfg.hrMax > 0)) return ''; const z = zoneIdx(hr); return z ? 'Z' + z : 'sotto Z1'; }
+// Limite alto della zona per i richiami e le correzioni: in zona 5 non oltre la massima − 3, perché il limite teorico è la massima stessa.
+function zoneHi(z){ const h = hrAt(ZF[z][1]); return z >= 5 && cfg.hrMax > 0 ? Math.min(h, cfg.hrMax - 3) : h; }
 // Quanto comanda il cuore in una fase di lavoro (la FC risponde alla potenza con 1–3 minuti di ritardo):
 // 'steer' = fasi costanti (zona 2–3 da 3 minuti, zona 4 da 5): assestata la FC, sposta i watt e decide i richiami;
 // 'cue' = ripetute in zona 4–5 da 3 minuti in su: nell'ultima parte i richiami seguono la FC, i watt dei blocchi dopo si correggono a fine blocco;
@@ -2446,8 +2449,73 @@ function blockAdj(adj, hrEnd, zl, zh, rest, z, pushed){
     const step = z >= 5 ? (zl - hrEnd > 8 ? 0.04 : 0.02) : Math.max(0.02, Math.min(0.08, hrNeed(hrEnd, zl, zl + 4, rest, 0.08) - 1));
     return Math.min(1.2, Math.max(adj, Math.round((adj + step) * 100) / 100));
   }
-  if(hrEnd > zh + 2) return Math.max(0.8, Math.min(adj, Math.round((adj - 0.04) * 100) / 100));
+  // in zona 5 zh è già la massima − 3 (zoneHi): si alleggerisce appena la supera, senza margine
+  if(hrEnd > (z >= 5 ? zh : zh + 2)) return Math.max(0.8, Math.min(adj, Math.round((adj - 0.04) * 100) / 100));
   return adj;
+}
+// ---------- Modello cuore-potenza personale ----------
+// FC = a + b·Wf + scarto del giorno, con Wf = potenza filtrata con la costante di tempo della FC (tau): la FC insegue la potenza
+// come un sistema del primo ordine (costante tipica 50–70 s). b e tau si stimano dentro le sedute (lo scarto di ogni giorno non pesa),
+// a è la media recente degli scarti di ogni seduta. Esclusa la FC oltre il 92% della riserva, dove smette di salire coi watt.
+const HM_TAUS = [20, 30, 40, 50, 60, 70, 80, 95, 110];
+function hmSums(sm, tau, hrTop, hrLo){
+  // I campioni salvati sono sfoltiti (uno ogni ceil(n/720) secondi): si tiene un punto ogni 2 s o più, un buco oltre 30 s riavvia il filtro.
+  const S = { n: 0, w: 0, h: 0, ww: 0, wh: 0, hh: 0 };
+  let wf = null, from = 180, prev = null, kept = -1e9;
+  for(let i = 0; i < sm.length; i++){
+    const x = sm[i], t = x[0], w = x[1] > 0 ? x[1] : 0;
+    if(wf == null){ wf = w; prev = t; continue; }
+    const dt = t - prev; if(dt <= 0) continue;
+    prev = t;
+    if(dt > 30){ wf = w; from = t + 120; continue; }
+    wf += (w - wf) * (1 - Math.exp(-dt / tau));
+    if(t < from || t - kept < 2 || !(x[6] > 40) || x[6] > hrTop || (hrLo && x[6] < hrLo) || !(w > 0)) continue;
+    // con hrLo (andamento nel tempo) solo i tratti vicini al regime: niente recuperi in discesa o cambi bruschi, dove pesa la forma della risposta
+    if(hrLo && Math.abs(w - wf) > Math.max(10, 0.08 * wf)) continue;
+    kept = t; S.n++; S.w += wf; S.h += x[6]; S.ww += wf * wf; S.wh += wf * x[6]; S.hh += x[6] * x[6];
+  }
+  return S;
+}
+// Restituisce { a, b, tau, n, sd, r2, k, pts: [{ id, a }] } oppure { why: 'pochi' | 'rumore' }.
+function fitHrModel(hist, now){
+  if(!(cfg.hrMax > 0)) return { why: 'pochi' };
+  const hrTop = hrAt(0.92), recs = (hist || []).filter(r => r.samples && r.samples.length >= 300 && now - r.id <= 60 * 864e5 && r.samples.filter(x => x[6] > 40).length >= r.samples.length * 0.5).slice(0, 25);
+  if(recs.length < 2) return { why: 'pochi' };
+  let best = null;
+  for(const tau of HM_TAUS){
+    const per = recs.map(r => hmSums(r.samples, tau, hrTop)).filter(S => S.n >= 60);
+    let N = 0, xx = 0, xy = 0, yy = 0;
+    per.forEach(S => { N += S.n; xx += S.ww - S.w * S.w / S.n; xy += S.wh - S.w * S.h / S.n; yy += S.hh - S.h * S.h / S.n; });
+    if(per.length < 2 || N < 600 || xx <= 0) continue;
+    const b = xy / xx, sse = yy - b * xy;
+    if(!best || sse < best.sse) best = { tau, b, sse, yy, xx, N, per };
+  }
+  if(!best) return { why: 'pochi' };
+  const { tau, b, sse, yy, xx, N } = best, sd = Math.sqrt(Math.max(0, sse) / N), r2 = yy > 0 ? 1 - sse / yy : 0;
+  if(Math.sqrt(xx / N) < 12) return { why: 'pochi' };
+  if(!(b >= 0.15 && b <= 1.5) || r2 < 0.5 || sd > 7) return { why: 'rumore', sd: Math.round(sd * 10) / 10 };
+  // Scarto di ogni seduta: a = media pesata per numero di punti e recenza (mezza vita circa 10 giorni). Per l'andamento nel tempo (pts)
+  // solo i tratti con FC tra il 55% e il 75% della riserva, così il tipo di seduta (fondo o ripetute) non si confonde con la forma.
+  const pts = []; let wa = 0, ws = 0, nUsed = 0;
+  recs.forEach(r => { const S = hmSums(r.samples, tau, hrTop); if(S.n < 60) return; nUsed++; const a = (S.h - b * S.w) / S.n, wt = S.n * Math.exp(-(now - r.id) / (14 * 864e5)); wa += a * wt; ws += wt;
+    const Z = hmSums(r.samples, tau, hrAt(0.75), hrAt(0.55)); if(Z.n >= 40) pts.push({ id: r.id, a: (Z.h - b * Z.w) / Z.n }); });
+  return { a: Math.round(wa / ws * 10) / 10, b: Math.round(b * 1000) / 1000, tau, n: nUsed, sd: Math.round(sd * 10) / 10, r2: Math.round(r2 * 100) / 100, pts };
+}
+// Watt di regime che danno la FC hr (dl = scarto del giorno in bpm).
+function hmW(m, hr, dl){ return (hr - (dl || 0) - m.a) / m.b; }
+// Watt costanti per arrivare alla FC T alla fine di una ripetuta di D secondi, partendo dalla potenza filtrata wf0.
+function hmRepW(m, T, wf0, D, dl){ const e = Math.exp(-D / m.tau); return (hmW(m, T, dl) - wf0 * e) / (1 - e); }
+// Andamento dei watt a FC fissa (centro della zona 2): retta sugli scarti di tutte le sedute. Lo scarto del giorno varia di qualche
+// battito per sonno, caldo e caffè, quindi la variazione si mostra solo con almeno 6 sedute in 3 settimane, se supera 5 W e il doppio del suo errore.
+function hmTrend(m){
+  const P = m.pts.slice().sort((x, y) => x.id - y.id), n = P.length; if(n < 6) return null;
+  const x = P.map(p => (p.id - P[0].id) / 864e5), y = P.map(p => p.a), span = x[n - 1]; if(span < 21) return null;
+  const mx = x.reduce((a, v) => a + v, 0) / n, my = y.reduce((a, v) => a + v, 0) / n;
+  let sxx = 0, sxy = 0; for(let i = 0; i < n; i++){ sxx += (x[i] - mx) ** 2; sxy += (x[i] - mx) * (y[i] - my); }
+  const sl = sxy / sxx; let sse = 0; for(let i = 0; i < n; i++) sse += (y[i] - my - sl * (x[i] - mx)) ** 2;
+  const se = Math.sqrt(sse / (n - 2) / sxx), dA = sl * span, d = Math.round(-dA / m.b);
+  if(Math.abs(d) < 5 || Math.abs(sl) < 2 * se) return null;
+  return { d, days: Math.round(span), w1: Math.round((hrAt(0.65) - (my + sl * (span - mx))) / m.b) };
 }
 /*COACH-END*/
 /*ADAPT-START*/
@@ -2876,24 +2944,63 @@ function rollWeek(ad, hist, now, hasRef){
 
 const C = { plan: null, id: null, sid: null, hard: false, advice: '', size: 1, idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, hrk: 1, hrk0: 1, hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, ref: null, p10: null,
   cue: 'pronto', cueSince: 0, lastVoice: 0, over: 0, under: 0, hot: 0, lastHot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0,
-  testSum: 0, testN: 0, testDone: false, half: false, lastBeep: -1, audio: null, refCache: undefined, hrTail: [], seg: null, segCur: null, hrr: null, speed: location.hash === '#veloce' ? 60 : 1 };
+  testSum: 0, testN: 0, testDone: false, half: false, lastBeep: -1, audio: null, refCache: undefined, hmCache: undefined, hm: null, wf: 0, dl: 0, dlq: 0, hmT: 0, hrTail: [], seg: null, segCur: null, hrr: null, speed: location.hash === '#veloce' ? 60 : 1 };
 function curRef(){
   if(cfg.ref > 0) return cfg.ref;
   if(C.refCache === undefined) C.refCache = estimateRef(history, Date.now());
   return C.refCache;
 }
-// Fattore personale che allinea i watt delle zone 1–3 alla tua FC (per le zone 4–5 lo fa la soglia, ritarata sulla FC dei blocchi duri): imparato nelle sedute, o stimato dallo storico finché non c'è.
+// Fattore personale che allinea i watt delle zone 1–3 alla tua FC (per le zone 4–5 lo fa la soglia, riallineata al cuore a fine seduta): imparato nelle sedute
+// (col modello ricavato dai suoi watt di zona 2), o stimato dallo storico finché non c'è.
 function curHrK(){
   if(cfg.hrK > 0) return cfg.hrK;
   if(C.hrkCache === undefined) C.hrkCache = estimateHrK(history, curRef(), Date.now());
   return C.hrkCache || 1;
 }
+// Modello cuore-potenza dallo storico (null se mancano dati o il cardio non segue i watt; il motivo resta in C.hmWhy).
+function curHm(){
+  if(C.hmCache === undefined){ const m = fitHrModel(history, Date.now()); C.hmWhy = m.why ? m : null; C.hmCache = m.why ? null : m; }
+  return C.hmCache;
+}
+// Testo sul modello cuore-potenza per le impostazioni: watt delle zone, progresso a FC fissa, o perché il modello manca.
+function hmInfoText(){
+  if(!(cfg.hrMax > 0)) return '';
+  const m = curHm(), w = C.hmWhy;
+  if(!m) return w && w.why === 'rumore' ? 'Il cardio non segue bene i watt (scarto medio ' + String(w.sd).replace('.', ',') + ' battiti): i watt restano quelli della soglia, corretti in seduta dalla FC. Se usi l’orologio al polso, al vogatore una fascia toracica è molto più affidabile.'
+    : 'Modello cuore-potenza: servono almeno 2 sedute con cardio negli ultimi 60 giorni, con abbastanza minuti di voga e watt variati (riscaldamento, lavoro, recuperi). Intanto i watt vengono dalla soglia e la FC li corregge in seduta.';
+  const zw = (z) => Math.round(hmW(m, hrAt(ZF[z][0] + 0.02)) / 5) * 5 + '–' + Math.round(hmW(m, hrAt(ZF[z][0] + 0.08)) / 5) * 5;
+  let t = 'Il tuo cuore, da ' + m.n + ' sedute: zona 2 a ' + zw(2) + ' W, zona 3 a ' + zw(3) + ' W, zona 4 a ' + zw(4) + ' W; risposta ai watt in circa ' + m.tau + ' secondi, scarto medio ' + String(m.sd).replace('.', ',') + ' battiti. Il coach parte da questi watt e li corregge sulla FC del giorno.';
+  const tr = hmTrend(m);
+  if(tr) t += ' A ' + hrAt(0.65) + ' battiti oggi spingi circa ' + tr.w1 + ' W, ' + Math.abs(tr.d) + ' W ' + (tr.d > 0 ? 'in più' : 'in meno') + ' di ' + tr.days + ' giorni fa: ' + (tr.d > 0 ? 'il cuore lavora meno a parità di watt.' : 'può essere stanchezza accumulata, caldo o cardio spostato.');
+  return t;
+}
 // Fasi di fondo a ritmo costante (deriva cardiaca e fattore di zona 2).
 function steady(ph){ return !!ph && ph.kind === 'work' && (ph.hrz === 2 || ph.hrz === 3) && ph.dur >= 180; }
 function band(ph){
+  const hb = hmBand(ph); if(hb) return hb;
   if(!ph || !ph.f || !C.ref) return null;
   const m = ph.kind !== 'work' || ph.hrz <= 3 ? C.hrk : C.adj;
   return [Math.round(ph.f[0] * C.ref * m / 5) * 5, Math.round(ph.f[1] * C.ref * m / 5) * 5];
+}
+// Watt dal modello nelle fasi dove comanda il cuore. Fasi costanti: i watt di regime per il 60% centrale della zona, corretti dallo
+// scarto del giorno misurato in seduta. Ripetute lunghe: watt costanti che portano la FC nel terzo basso della zona (zona 4: al centro)
+// alla fine della ripetuta, calcolati all'inizio dallo stato attuale. Sempre entro ±25% dei watt della soglia, se la soglia c'è.
+function hmBand(ph){
+  const m = C.hm, mode = m && cfg.hrMax > 0 ? hrMode(ph) : null; if(!mode) return null;
+  const z = ZF[ph.hrz], dz = z[1] - z[0], ref = C.ref, mid = ref && ph.f ? (ph.f[0] + ph.f[1]) / 2 * ref : null;
+  const cl = (w) => Math.max(30, mid ? Math.max(mid * 0.75, Math.min(mid * 1.25, w)) : w);
+  const out = (c, hw) => [Math.round((c - hw) / 5) * 5, Math.round((c + hw) / 5) * 5];
+  if(mode === 'steer'){
+    // Centro = watt di regime per il centro della zona, larghezza = 60% centrale della zona (almeno ±5 W o ±4%), limite di sicurezza sul centro.
+    // Isteresi: il centro a schermo cambia solo se si sposta di almeno 7 W e non prima di un minuto dall'ultimo cambio.
+    const c = cl(hmW(m, hrAt(z[0] + 0.5 * dz), C.dlq)), hw = Math.max(5, c * 0.04, (hmW(m, hrAt(z[0] + 0.8 * dz)) - hmW(m, hrAt(z[0] + 0.2 * dz))) / 2);
+    if(ph.hmC == null || (Math.abs(c - ph.hmC) >= 7 && C.tIn - (ph.hmAt || 0) >= 60)){ ph.hmC = c; ph.hmAt = C.tIn; }
+    return out(ph.hmC, hw);
+  }
+  // Ripetuta: watt costanti che portano la FC al bordo basso della zona 5 (92% della riserva, fin dove il modello è stimato) o al centro
+  // della zona 4 alla fine della ripetuta, calcolati una volta all'inizio dallo stato attuale.
+  if(ph.hmRep == null) ph.hmRep = cl(hmRepW(m, hrAt(z[0] + (ph.hrz >= 5 ? 0.2 : 0.5) * dz), C.wf, ph.dur, C.dlq));
+  return out(ph.hmRep, Math.max(5, ph.hmRep * 0.05));
 }
 function say(text){
   if(!cfg.voice || C.speed > 1) return;
@@ -2951,7 +3058,7 @@ function coachArm(id, size, sid){
   if((id === 'piano' || id === 'adapt') && !sess){ toast('Seduta del piano non trovata.'); return; }
   if(id !== 'test' && id !== 'piano' && id !== 'adapt' && !ref){ toast('Per questo allenamento mi serve la tua potenza di soglia: fai prima il test di taratura, o inseriscila in Impostazioni.', 7000); return; }
   try{ C.audio = C.audio || new (window.AudioContext || window.webkitAudioContext)(); if(C.audio.resume) C.audio.resume(); }catch(e){ C.audio = null; }
-  Object.assign(C, { plan: id === 'adapt' ? sess.phases.map(p => Object.assign({}, p)) : buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, sess, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0, phHr: 0, z5n: 0, z5low: 0,
+  Object.assign(C, { plan: id === 'adapt' ? sess.phases.map(p => Object.assign({}, p)) : buildPlan(id, size, sid), id, size, sid: sess ? sess.id : null, sess, hard: sess ? planIsHard(sess) : !!WORKOUTS[id].hard, advice: sess ? sess.cue : '', idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, ref, p10: null, cue: 'pronto', cueSince: Date.now(), hrk: curHrK(), hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, hrEnd: 0, hrBlocks: 0, phHr: 0, z5n: 0, z5low: 0, hm: cfg.hrMax > 0 ? curHm() : null, wf: 0, dl: 0, dlq: 0, hmT: 0, dlHold: 0, dlW: [], pauseAt: 0,
     lastVoice: 0, over: 0, under: 0, hot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0, testSum: 0, testN: 0, testDone: false, half: false, lastBeep: -1,
     hrTail: [], seg: null, segCur: null, hrr: null });
   C.hrk0 = C.hrk;
@@ -2984,15 +3091,19 @@ function endPhase(ph){
     const b = band(ph), avg = C.repSum / C.repN, more = C.idx < C.plan.length - 2;
     // FC di fine blocco: mediana degli ultimi 20 secondi (almeno 8 letture), non il massimo, così un artefatto non decide.
     C.hrEnd = tailMedian(20000, 8) || 0;
-    const zl = ph.hrz >= 4 && cfg.hrMax > 0 && C.hrEnd ? hrAt(ZF[ph.hrz][0]) : 0, zh = zl ? hrAt(ZF[ph.hrz][1]) : 0;
+    const zl = ph.hrz >= 4 && cfg.hrMax > 0 && C.hrEnd ? hrAt(ZF[ph.hrz][0]) : 0, zh = zl ? zoneHi(ph.hrz) : 0;
     if(hrMode(ph) === 'steer'){
       // Blocco costante di soglia: la FC ha già spostato i watt durante il blocco, che conta per la taratura se è stato guidato almeno un minuto.
       if(C.phHr >= 60) C.hrBlocks++;
+    } else if(C.hm && hrMode(ph)){
+      // Ripetuta mirata dal modello: lo scarto del giorno, aggiornato di continuo, corregge già le successive.
+      if(zl && ph.hrz >= 5 && b && avg >= b[0] * 0.97){ C.z5n++; if(C.hrEnd < zl - 2) C.z5low++; }
+      if(zl) log('Coach: FC fine ripetuta ' + Math.round(C.hrEnd) + ' (zona ' + zl + '–' + zh + '), scarto del giorno ' + Math.round(C.dl) + ' bpm');
     } else {
       if(zl) C.hrBlocks++;
       if(zl && ph.hrz >= 5 && b && avg >= b[0] * 0.97){ C.z5n++; if(C.hrEnd < zl - 2) C.z5low++; }
       // Con il cardio decide la FC di fine blocco: se non arriva nella zona prevista i prossimi blocchi salgono, se la supera scendono.
-      const na = more && zl ? blockAdj(C.adj, C.hrEnd, zl, zh, cfg.hrRest, ph.hrz, !!(b && avg >= b[0] * 0.97 && C.hot === 0)) : C.adj;
+      const na = more && zl ? blockAdj(C.adj, C.hrEnd, zl, zh, cfg.hrRest, ph.hrz, !!(b && avg >= b[0] * 0.97 && C.hot === 0 && ph.dur >= 180)) : C.adj;
       if(na > C.adj){ C.adj = na; say('A fine blocco il cuore era a ' + Math.round(C.hrEnd) + ', sotto la zona ' + ph.hrz + '. Alzo i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' < ' + zl + ', fattore ' + C.adj.toFixed(2)); }
       else if(na < C.adj){ C.adj = na; say('A fine blocco il cuore era sopra la zona ' + ph.hrz + '. Alleggerisco i prossimi.'); log('Coach: FC fine blocco ' + Math.round(C.hrEnd) + ' > ' + zh + ', fattore ' + C.adj.toFixed(2)); }
       else if(more && b && avg < b[0] * 0.97 && !(zl && C.hrEnd < zl - 2) && C.adj > 0.84){ C.adj = Math.round((C.adj - 0.04) * 100) / 100; say('Blocco sotto obiettivo. Alleggerisco i prossimi.'); log('Coach: media ' + Math.round(avg) + ' W sotto obiettivo, riduco del 4%'); }
@@ -3007,7 +3118,7 @@ function endPhase(ph){
   if(C.segCur){ if(!C.seg || C.segCur[1] - C.segCur[0] > C.seg[1] - C.seg[0]) C.seg = C.segCur.slice(); C.segCur = null; }
   C.repSum = 0; C.repN = 0; C.half = false; C.lastBeep = -1; C.over = 0; C.under = 0; C.zSum = 0; C.zN = 0; C.hrEnd = 0; C.hrTail = []; C.phHr = 0;
 }
-function tailMedian(ms, minN){ const t = Date.now() - ms, v = C.hrTail.filter(x => x[0] >= t).map(x => x[1]); return v.length >= minN ? median(v) : null; }
+function tailMedian(ms, minN){ const t = Date.now() - ms / C.speed, v = C.hrTail.filter(x => x[0] >= t).map(x => x[1]); return v.length >= minN ? median(v) : null; }
 function coachTick(d){
   if(!C.plan) return;
   if(C.hrr && !C.hrr.hr60 && Date.now() - C.hrr.t0 >= 60000 / C.speed && d.hr){
@@ -3016,27 +3127,41 @@ function coachTick(d){
   }
   if(C.done) return;
   const s = S.session;
-  if(!s || s.state !== 'running'){ C.lastMs = 0; C.cue = s ? 'pausa' : 'pronto'; return; }
+  if(!s || s.state !== 'running'){ C.lastMs = 0; C.cue = s ? 'pausa' : 'pronto'; if(s && !C.pauseAt) C.pauseAt = Date.now(); return; }
   const now = Date.now(); let dt = C.lastMs ? (now - C.lastMs) / 1000 : 0; C.lastMs = now;
   const real = Math.min(dt, 5); dt *= C.speed;
   if(!C.started){ C.started = true; announcePhase(); }
   const pNow = d.stale ? null : (d.active ? (d.power || 0) : 0);
   if(pNow != null){ const a = 1 - Math.exp(-Math.max(dt, 0.2) / 6); C.p10 = C.p10 == null ? pNow : C.p10 + a * (pNow - C.p10); }
   let ph = C.plan[C.idx]; const b = band(ph), p = C.p10 || 0;
-  if(d.hr){ C.hrTail.push([now, d.hr]); while(C.hrTail.length && C.hrTail[0][0] < now - 30000) C.hrTail.shift(); }
+  if(d.hr){ C.hrTail.push([now, d.hr]); while(C.hrTail.length && C.hrTail[0][0] < now - 30000 / C.speed) C.hrTail.shift(); }
+  // Modello cuore-potenza: potenza filtrata come la segue il cuore e scarto del giorno (FC misurata meno prevista), dopo 2½ minuti di voga,
+  // mediato su circa un minuto, solo sotto il 92% della riserva. Lo scarto usato per i watt cambia a passi di 2 battiti, così i watt non ballano.
+  // Dopo una pausa la potenza filtrata scende come la FC, e lo scarto si ferma per una costante di tempo; con dati scaduti (Bluetooth) tutto fermo.
+  if(C.pauseAt){ if(C.hm){ C.wf *= Math.exp(-(now - C.pauseAt) / 1000 * C.speed / C.hm.tau); C.dlHold = C.hm.tau; } C.pauseAt = 0; }
+  if(C.hm && !d.stale){
+    C.wf += ((d.active ? pNow || 0 : 0) - C.wf) * (1 - Math.exp(-dt / C.hm.tau));
+    if(d.active) C.hmT += dt;
+    if(C.dlHold > 0) C.dlHold -= dt;
+    else if(d.hr && d.active && C.hmT >= 150 && d.hr <= hrAt(0.92)){
+      C.dl = Math.max(-25, Math.min(25, C.dl + (d.hr - C.hm.a - C.hm.b * C.wf - C.dl) * (1 - Math.exp(-dt / 60))));
+      if(Math.abs(C.dl - C.dlq) >= 2) C.dlq = Math.round(C.dl);
+      if(ph.kind === 'work' && hrMode(ph) && C.tIn >= hrSettle(ph)) C.dlW.push(C.dl);
+    }
+  }
   // Tratto a sforzo costante per la deriva cardiaca: la fase di fondo, tolti i primi 2 minuti.
   if(steady(ph) && ph.hrz === 2 && d.active && C.tIn >= 120){ if(!C.segCur) C.segCur = [s.moving, s.moving]; else C.segCur[1] = s.moving; }
   // Comanda il cuore (vedi hrMode): nelle fasi costanti di zona 2–4, assestata la FC (2 minuti, 2½ in soglia), l'obiettivo di potenza
   // si sposta verso i watt che tengono davvero la FC in zona, nei due sensi; nelle ripetute lunghe di zona 4–5 i richiami dell'ultima parte seguono la FC.
-  const mode = cfg.hrMax > 0 && hrAt(0.5) ? hrMode(ph) : null, hz = mode ? ph.hrz : 0, zl = hz ? hrAt(ZF[hz][0]) : 0, zh = hz ? hrAt(ZF[hz][1]) : 0;
+  const mode = cfg.hrMax > 0 && hrAt(0.5) ? hrMode(ph) : null, hz = mode ? ph.hrz : 0, zl = hz ? hrAt(ZF[hz][0]) : 0, zh = hz ? zoneHi(hz) : 0;
   const settled = !!(hz && d.hr && d.active && C.tIn >= hrSettle(ph)), inZone = settled && d.hr >= zl && d.hr <= zh;
   C.hrOn = settled;
   // In obiettivo: FC in zona, oppure FC ancora sotto ma watt chiesti tenuti (la colpa è dei watt, non tua); prima che la FC si assesti, i watt.
   if(ph.kind === 'work' && b){ C.workSecs += dt; if(inZone || (settled && d.hr < zl && p >= b[0] * 0.97) || (!settled && p >= b[0] * 0.97 && p <= b[1] * 1.03)) C.inBand += dt; C.repSum += p * dt; C.repN += dt; }
   if(ph.kind === 'test' && pNow != null){ C.testSum += pNow * dt; C.testN += dt; }
-  if(settled && b && mode === 'steer'){
+  if(settled && b && mode === 'steer'){ if(hz >= 4) C.phHr += dt; else C.hrSecs += dt; }
+  if(settled && b && mode === 'steer' && !C.hm){
     const hiZ = hz >= 4;
-    if(hiZ) C.phHr += dt; else C.hrSecs += dt;
     if(d.hr > zh){ C.over += dt; C.under = 0; C.zSum = 0; C.zN = 0; }
     else if(d.hr < zl){ C.under += dt; C.over = 0; C.zSum = 0; C.zN = 0; }
     else { C.over = Math.max(0, C.over - dt); C.under = Math.max(0, C.under - dt); C.zSum += p * dt; C.zN += dt; }
@@ -3078,6 +3203,9 @@ function coachTick(d){
     const zl = hrAt(ZF[ph.hrz][0]), zh = hrAt(ZF[ph.hrz][1]);
     key = d.hr > zh + 3 ? 'fcalta' : d.hr < zl - 3 ? 'fcbassa' : 'ok';
   }
+  // Prima che la FC si assesti: niente «rallenta» se il cuore è sotto zona e i watt non superano del 10% la fascia (col modello: se la FC prevista resta in zona).
+  if(key === 'sopra' && mode && !settled && d.hr && d.hr < zl && p <= b[1] * 1.10 && (!C.hm || C.hm.a + C.hm.b * p + C.dl <= zh)) key = 'ok';
+  if(C.hot > 0 && d.active && ph.kind === 'work' && !ph.free) key = 'fcalta';
   if((key === 'ok' || key === 'libero') && d.active && ph.kind === 'work' && ph.spm && d.spm){ if(d.spm > ph.spm[1] + 1) key = 'spmalta'; else if(d.spm < ph.spm[0] - 1) key = 'spmbassa'; }
   if(key !== C.cue){ C.cue = key; C.cueSince = now; }
   const left = ph.dur - C.tIn;
@@ -3098,13 +3226,20 @@ function coachFinish(s){
   const sess = C.id === 'piano' || C.id === 'adapt' ? C.sess : null;
   const logic = sess ? (sess.type === 'test' ? 'test' : (sess.type === 'fondo' || sess.type === 'tecnica') ? 'fondo' : sess.type === 'medio' || sess.noRef ? 'altro' : 'soglia') : C.id;
   let note = '', newRef = null;
+  // Scarto del giorno del modello: mediana nelle fasi guidate dal cuore (non il valore finale, che risente di recuperi e defaticamento).
+  const dlMed = C.hm && C.dlW.length >= 30 ? Math.round(median(C.dlW) * 10) / 10 : null;
   if(logic === 'test'){
     if(C.testDone || C.testN >= 540){ const avg = C.testSum / C.testN; newRef = Math.round(avg * 0.90); note = 'Test: ' + Math.round(avg) + ' W medi. Potenza di soglia stimata: ' + newRef + ' W.'; }
     else note = 'Test interrotto prima dei 10 minuti: soglia non aggiornata.';
   } else if(!C.ref){ note = completed ? 'Seduta completata.' : 'Seduta interrotta.';
   } else if(logic === 'soglia' || logic === 'intervalli'){
-    // La FC dei blocchi duri ritara la soglia per tre quarti della correzione di oggi, anche se la seduta è stata interrotta dopo almeno 2 blocchi.
-    if(C.hrBlocks >= 2 && Math.abs(C.adj - 1) >= 0.02){ newRef = Math.round(C.ref * (1 + 0.75 * (C.adj - 1))); note = 'Soglia tarata sulla tua FC: ' + (newRef > C.ref ? 'alzo' : 'abbasso') + ' a ' + newRef + ' W, così la prossima volta watt e zona cardiaca partono già allineati.'; }
+    // Col modello la soglia si allinea ai watt che oggi danno la zona 4 (diviso 0,93, centro della fascia di soglia), per tre quarti e al massimo
+    // del 10%; senza modello la FC dei blocchi duri ritara la soglia per tre quarti della correzione di oggi, anche a seduta interrotta dopo 2 blocchi.
+    if(C.hm){
+      const tgt = dlMed != null ? hmW(C.hm, hrAt(0.85), dlMed) / 0.93 : null, nr = tgt ? Math.round(C.ref + 0.75 * (Math.max(C.ref * 0.9, Math.min(C.ref * 1.1, tgt)) - C.ref)) : C.ref;
+      if(Math.abs(nr - C.ref) >= C.ref * 0.02){ newRef = nr; note = 'Soglia allineata al tuo cuore: ' + (nr > C.ref ? 'alzo' : 'abbasso') + ' a ' + nr + ' W, verso i watt che oggi ti danno la zona 4.'; }
+      else note = (completed ? 'Lavoro completato.' : 'Allenamento interrotto.') + ' Soglia confermata a ' + C.ref + ' W.';
+    } else if(C.hrBlocks >= 2 && Math.abs(C.adj - 1) >= 0.02){ newRef = Math.round(C.ref * (1 + 0.75 * (C.adj - 1))); note = 'Soglia tarata sulla tua FC: ' + (newRef > C.ref ? 'alzo' : 'abbasso') + ' a ' + newRef + ' W, così la prossima volta watt e zona cardiaca partono già allineati.'; }
     else if(completed && comp != null && comp >= 0.8 && C.adj >= 1){ newRef = Math.round(C.ref * 1.02); note = 'Lavoro completato in obiettivo: alzo la soglia del 2%, a ' + newRef + ' W.'; }
     else if(C.adj <= 0.93 || (completed && comp != null && comp < 0.5)){ newRef = Math.round(C.ref * 0.98); note = 'Obiettivi troppo alti oggi: abbasso la soglia del 2%, a ' + newRef + ' W.'; }
     else note = completed ? 'Lavoro completato. Soglia confermata a ' + C.ref + ' W.' : 'Allenamento interrotto: soglia invariata.';
@@ -3113,11 +3248,16 @@ function coachFinish(s){
     if(C.hrk <= C.hrk0 * 0.9) note += ' Il cuore oggi saliva presto: può essere stanchezza, caldo o poco recupero.';
   } else note = completed ? (sess ? 'Seduta completata.' : 'Scala completata.') : (sess ? 'Seduta interrotta.' : 'Scala interrotta.');
   if(comp != null && logic !== 'test') note += ' In obiettivo per il ' + Math.round(comp * 100) + '% del lavoro.';
+  // Scarto del giorno: a parità di watt, quanto il cuore batteva sopra o sotto il tuo solito. Segnale di stanchezza, caldo, sonno, caffè.
+  if(dlMed != null && C.dlW.length >= 60 && Math.abs(dlMed) >= 5) note += ' Oggi il cuore batteva ' + Math.abs(Math.round(dlMed)) + ' volte al minuto ' + (dlMed > 0 ? 'più' : 'meno') + ' del solito a parità di watt' + (dlMed > 0 ? ': può essere stanchezza, caldo, poco sonno o caffè.' : ': buon segno, se non dipende dal cardio.');
   // Zona 5 mai raggiunta pur tenendo i watt, già alzati: più probabile una FC massima impostata troppo alta che watt troppo bassi.
-  if(C.z5n >= 3 && C.z5low === C.z5n && C.adj >= 1.1) note += ' Il cuore non è mai arrivato in zona 5 nemmeno con watt più alti: se la FC massima in Impostazioni è la stima per età, inserisci quella reale.';
+  if(C.z5n >= 3 && C.z5low === C.z5n && (C.adj >= 1.1 || C.hm)) note += ' Il cuore non è mai arrivato in zona 5 pur tenendo i watt chiesti: se la FC massima in Impostazioni è la stima per età, inserisci quella reale.';
   // Dopo almeno 5 minuti guidati dal cuore il fattore FC si aggiorna per le prossime sedute, per tre quarti, per non inseguire del tutto una giornata storta.
   let hrK = null;
-  if(C.ref && C.hrSecs >= 300){
+  if(C.ref && C.hm && dlMed != null && C.hrSecs >= 300){
+    // Col modello il fattore di zona 2 (usato per riscaldamento, recuperi e senza modello) si ricava dai watt del modello al centro della zona 2.
+    hrK = Math.round(Math.max(0.6, Math.min(1.6, hmW(C.hm, hrAt(0.65), dlMed) / (0.66 * C.ref))) * 100) / 100;
+  } else if(C.ref && C.hrSecs >= 300){
     hrK = Math.round(Math.max(0.6, Math.min(1.6, C.hrk0 + 0.75 * (C.hrk - C.hrk0))) * 100) / 100;
     const lo = Math.round(ZPOW[2][0] * C.ref * hrK / 5) * 5, hi = Math.round(ZPOW[2][1] * C.ref * hrK / 5) * 5;
     note += ' Zona 2 tarata sul tuo cuore: ' + lo + '–' + hi + ' W.';
@@ -3127,7 +3267,7 @@ function coachFinish(s){
   if(C.id === 'adapt' && (sess.atype === 'fondo' || sess.atype === 'lungo') && completed && C.hrSecs >= 300) note += ' Fondo del piano chiuso a ' + sess.min + ' minuti.';
   const res = { id: C.id, size: C.size, sid: sess ? sess.id : null, ptype: sess ? sess.type : null, cycle: sess ? cyc : null, kind: logic, hard: sess ? planIsHard(sess) : !!WORKOUTS[C.id].hard,
     name: C.id === 'adapt' ? sess.title : sess ? 'Piano ' + (cyc > 1 ? 'C' + cyc + ' ' : '') + 'S' + sess.w + '.' + sess.n + ', ' + sess.title : WORKOUTS[C.id].name,
-    atype: C.id === 'adapt' ? sess.atype : null, lv: C.id === 'adapt' ? sess.lv : null, ref: C.ref, adj: Math.round(C.adj * 100) / 100, comp: comp == null ? null : Math.round(comp * 100), done: completed, note, newRef, hrK,
+    atype: C.id === 'adapt' ? sess.atype : null, lv: C.id === 'adapt' ? sess.lv : null, ref: C.ref, dl: dlMed, adj: Math.round(C.adj * 100) / 100, comp: comp == null ? null : Math.round(comp * 100), done: completed, note, newRef, hrK,
     testAvg: logic === 'test' && C.testN > 0 && (C.testDone || C.testN >= 540) ? Math.round(C.testSum / C.testN) : null,
     seg: C.seg, hrr: C.hrr && C.hrr.hr60 ? { hr0: C.hrr.hr0, hr60: C.hrr.hr60, d: C.hrr.d } : null };
   C.plan = null;
@@ -3136,7 +3276,7 @@ function coachFinish(s){
 // Il fattore FC è relativo alla soglia: quando la soglia cambia lo riscalo, così i watt di zona 2 già imparati restano gli stessi.
 function rescaleHrK(oldRef, newRef){
   if(cfg.hrK > 0 && oldRef > 0 && newRef > 0) cfg.hrK = Math.round(Math.max(0.6, Math.min(1.6, cfg.hrK * oldRef / newRef)) * 100) / 100;
-  C.hrkCache = undefined;
+  C.hrkCache = undefined; C.hmCache = undefined;
 }
 function applyRef(newRef, why){
   if(!(newRef > 0)) return;
@@ -3162,7 +3302,8 @@ function renderCoach(d){
     const ch = coachChoice(), ref = curRef();
     $('cRecTitle').textContent = (ch.auto ? 'Oggi ti propongo: ' : 'Hai scelto: ') + planTitle(ch.id, ch.size);
     $('cRecWhy').textContent = ch.why;
-    $('cRecRef').textContent = ref ? 'Potenza di soglia ' + (cfg.ref > 0 ? '' : 'stimata dallo storico ') + ref + ' W' + (cfg.hrMax > 0 && hrAt(0.7) ? ' · zona 2 ' + hrAt(0.6) + '–' + hrAt(0.7) + ' bpm' + (curHrK() !== 1 ? ' = ' + Math.round(ZPOW[2][0] * ref * curHrK() / 5) * 5 + '–' + Math.round(ZPOW[2][1] * ref * curHrK() / 5) * 5 + ' W' : '') : '') : 'Potenza di soglia non ancora nota';
+    $('hmInfo').textContent = hmInfoText();
+    $('cRecRef').textContent = ref ? 'Potenza di soglia ' + (cfg.ref > 0 ? '' : 'stimata dallo storico ') + ref + ' W' + (cfg.hrMax > 0 && hrAt(0.7) ? ' · zona 2 ' + hrAt(0.6) + '–' + hrAt(0.7) + ' bpm' + (curHm() ? ' = ' + Math.round(hmW(curHm(), hrAt(0.62)) / 5) * 5 + '–' + Math.round(hmW(curHm(), hrAt(0.68)) / 5) * 5 + ' W dal tuo cuore' : curHrK() !== 1 ? ' = ' + Math.round(ZPOW[2][0] * ref * curHrK() / 5) * 5 + '–' + Math.round(ZPOW[2][1] * ref * curHrK() / 5) * 5 + ' W' : '') : '') : 'Potenza di soglia non ancora nota';
     return;
   }
   const ph = C.plan[C.idx], b = band(ph), next = C.plan[C.idx + 1], left = Math.max(0, ph.dur - C.tIn);
@@ -3899,7 +4040,7 @@ function bindNum(id, key, min, max){
     else { const v = parseFloat(raw); if(!(v >= min && v <= max)){ el.value = cfg[key] > 0 ? cfg[key] : ''; toast('Valore non valido: inserisci un numero tra ' + min + ' e ' + max + ', o lascia vuoto.'); return; } cfg[key] = Math.round(v); }
     if(key === 'ref'){ cfg.refAt = cfg.ref > 0 ? Date.now() : 0; C.refCache = undefined; rescaleHrK(before, curRef()); logRef(cfg.ref, 'a mano'); }
     // zone cardiache diverse: il fattore imparato sulle vecchie non vale più, si ristima dallo storico
-    if(key === 'hrMax' || key === 'hrRest'){ cfg.hrK = 0; C.hrkCache = undefined; }
+    if(key === 'hrMax' || key === 'hrRest'){ cfg.hrK = 0; C.hrkCache = undefined; C.hmCache = undefined; }
     store.set('vg.cfg', cfg); queueRender();
   });
 }
