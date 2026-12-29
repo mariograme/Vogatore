@@ -15,9 +15,9 @@ const exportsList = ['parseRower', 'demoPacket', 'fmtTime', 'median', 'hrFilter'
   'buildTcx', 'recKind', 'testWatts', 'isTestRec', 'sessionComment', 'bestAvg', 'estimateRef', 'estimateHrK', 'recommend', 'planForCycle', 'PLAN8_BASE',
   'planPhases', 'buildPlan', 'planTitle', 'hrAt', 'zoneIdx', 'ytEmbed', 'ytParse', 'ytFind', 'histGroups', 'KEEP_SAMPLES',
   'rowMix', 'makeWeek', 'matRow', 'matStr', 'strDose', 'strProgress', 'rowVerdict', 'applyRowResult', 'seedLevels', 'newAdapt', 'replanWeek', 'pickToday',
-  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec', 'hrMode', 'hrSettle', 'hrNeed', 'blockAdj', 'fitHrModel', 'hmW', 'hmRepW', 'hmTrend'];
+  'reviewWeek', 'rollWeek', 'adDefaults', 'adWeek0', 'lvTitle', 'weekLoad', 'stepsSec', 'hrMode', 'hrSettle', 'hrNeed', 'blockAdj', 'fitHrModel', 'hmW', 'hmRepW', 'hmTrend', 'GK', 'EXS'];
 const ctx = vm.createContext({ console, URL, location: { origin: 'https://example.github.io', hash: '' } });
-vm.runInContext('var cfg = { hrMax: 182, hrRest: 60, weight: 80 };\n' + block('PARSER') + block('ANALYSIS') + block('COACH') + block('ADAPT') + block('YT') +
+vm.runInContext('var cfg = { hrMax: 182, hrRest: 60, weight: 80 };\n' + block('PARSER') + block('ANALYSIS') + block('COACH') + block('ADAPT') + block('GUIDE') + block('YT') +
   '\nglobalThis.T = {' + exportsList.join(',') + '};', ctx);
 const T = ctx.T;
 
@@ -410,6 +410,56 @@ test('andamento a FC fissa: niente con soli scarti del giorno, +15 W se il cuore
   assert.equal(T.hmTrend(mk((d) => 60 + [4, -3, 5, -4, 2, -5, 3, 0][d / 4])), null);
   const tr = T.hmTrend(mk((d) => 69 - 0.32 * d + [0.5, -0.5, 0.3, -0.2, 0.4, -0.6, 0.2, 0][d / 4]));
   assert.ok(tr && tr.d >= 13 && tr.d <= 17, JSON.stringify(tr)); assert.equal(tr.days, 28);
+});
+
+console.log('Guida visiva');
+const guides = []; for(const k of Object.keys(T.EXS)) if(T.EXS[k].eq === 'corpo') T.EXS[k].v.forEach((n, v) => guides.push({ n, k, v, g: T.GK.guideOf(k, v) }));
+const hyp = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), cycle = (g) => g.seq.reduce((a, s) => a + s[1], 0);
+test('ogni variante a corpo libero ha figura, tre passi, muscoli e almeno un confronto; gli altri esercizi no', () => {
+  assert.equal(guides.length, 25);
+  for(const x of guides){
+    assert.ok(x.g, x.n + ': manca la guida'); assert.equal(T.GK.GUIDE[x.k].length, T.EXS[x.k].v.length, x.k);
+    assert.equal(x.g.steps.length, 3, x.n); assert.ok(x.g.marks ? x.g.marks.length === 3 : x.g.tags.length === 3, x.n);
+    assert.ok(x.g.mus.every(m => T.GK.GMUS[m]), x.n); assert.ok(x.g.err.some(e => e.ok) && x.g.err.some(e => !e.ok), x.n);
+    assert.ok(x.g.poses[x.g.key] && x.g.seq.every(s => x.g.poses[s[0]] && s[1] > 0 && s[2]), x.n);
+  }
+  assert.equal(T.GK.guideOf('goblet', 0), null); assert.equal(T.GK.guideOf('squat_cl', 9), null);
+});
+test('figure: arti di lunghezza costante, niente sotto il pavimento, piedi appoggiati fermi, ciclo che si chiude', () => {
+  for(const { n, g } of guides){
+    const tot = cycle(g); let prev = null, cnt = 0;
+    for(let i = 0; i <= 120; i++){
+      const f = T.GK.gFrame(g, tot * i / 120), parts = T.GK.gParts(g, f.pose, { marks: true });
+      assert.ok(!parts.some(p => /NaN|undefined/.test(String(p[1]))), n + ': tracciato non valido');
+      if(cnt) assert.equal(parts.length, cnt, n + ': numero di parti variabile'); cnt = parts.length;
+      if(f.pose.flat) continue;
+      const J = T.GK.gSolve(f.pose);
+      for(const s of ['N', 'F']){
+        assert.ok(Math.abs(hyp(J.hip, J['kn' + s]) - 24) < 0.05, n + ': coscia');
+        assert.ok(Math.abs(hyp(J['kn' + s], J['an' + s]) - 24) < 1, n + ': gamba ' + hyp(J['kn' + s], J['an' + s]).toFixed(2) + ' al fotogramma ' + i);
+        assert.ok(Math.abs(hyp(J['el' + s], J['ha' + s]) - 15) < 0.05, n + ': avambraccio');
+        for(const q of ['kn', 'an', 'to', 'he', 'el', 'ha']) assert.ok(J[q + s][1] > 0.4, n + ': ' + q + s + ' sotto il pavimento (' + J[q + s][1].toFixed(1) + ')');
+        // Mano appoggiata: la mano disegnata sta dove deve, il braccio non è più corto della distanza.
+        if(Array.isArray(f.pose['h' + s])) assert.ok(hyp(J['ha' + s], f.pose['h' + s]) < 1, n + ': mano staccata di ' + hyp(J['ha' + s], f.pose['h' + s]).toFixed(1));
+        // Punta a terra in due fotogrammi di fila: non scivola.
+        if(prev && J['to' + s][1] <= 1.01 && prev['to' + s][1] <= 1.01) assert.ok(hyp(J['to' + s], prev['to' + s]) < 0.05 || i === 120, n + ': il piede scivola');
+      }
+      prev = J;
+    }
+    const a = T.GK.gFrame(g, 0).pose, b = T.GK.gFrame(g, tot - 1e-6).pose;
+    if(!a.flat){ const A = T.GK.gSolve(a), B = T.GK.gSolve(b), c = (b.cam || 0) - (a.cam || 0); for(const q of ['hip', 'sh', 'knN', 'toF']) assert.ok(hyp([A[q][0] + c, A[q][1]], B[q]) < 0.1, n + ': salto a fine ciclo in ' + q); }
+  }
+});
+test('figure: i tempi della variante sono quelli scritti nel nome', () => {
+  const dur = (g, re) => { let m = 0; for(let t = 0; t < cycle(g); t += 0.05){ const f = T.GK.gFrame(g, t); if(re.test(f.label)) m = Math.max(m, f.dur); } return m; };
+  for(const x of guides){
+    if(/discesa in 3″/.test(x.n)) assert.ok(Math.abs(dur(x.g, /in 3″/) - 3) < 0.3, x.n);
+    if(/2″/.test(x.n)) assert.ok(Math.abs(dur(x.g, /ermo 2″/) - 2) < 0.3, x.n);
+  }
+});
+test('forza: indicazione propria per le varianti che cambiano movimento', () => {
+  const ad = mkAd(prof({ goal: 'muscle', eq: 'corpo' })); ad.ex = { ponte: { v: 3, reps: 10 } };
+  assert.match(T.matStr(ad, { k: 'f', t: 'forza', sv: 'A' }, { wib: 1 }).ex.find(x => x.k === 'ponte').cue, /bacino va indietro/);
 });
 console.log('\n' + pass + ' superati, ' + fail + ' falliti');
 process.exit(fail ? 1 : 0);

@@ -405,6 +405,64 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
 .sx .ld input{width:84px}
 .sx .ld .hint{flex-basis:100%}
 
+/* Guida visiva: manichino, miniature e scheda dell'esercizio. Il contorno chiaro (alone) separa gli arti che si sovrappongono. */
+.gfig{display:block;width:100%;height:auto}
+.gfig .gfl{fill:none;stroke:var(--line-2);stroke-width:1}
+.gfig .gpr{fill:var(--surface-2);stroke:var(--line-2);stroke-width:.7}
+.gfig .gb1,.gfig .gb2{stroke:var(--surface);stroke-width:1.5;paint-order:stroke;stroke-linejoin:round}
+.gfig .gb1{fill:#476067;fill:color-mix(in srgb,var(--ink) 74%,var(--surface))}
+.gfig .gb2{fill:#a3b3b5;fill:color-mix(in srgb,var(--ink) 36%,var(--surface))}
+.gfig .ggh{fill:#dfe5e6;fill:color-mix(in srgb,var(--ink) 13%,var(--surface))}
+.gfig .gsh{fill:var(--ink);opacity:.14}
+.gfig .gmu{fill:var(--wood)}
+.gfig .gln{fill:none;stroke:var(--water);stroke-width:1.3;stroke-dasharray:3.2 2.4;stroke-linecap:round}
+.gfig .grg{fill:none;stroke:var(--bad);stroke-width:1.8}
+.gfig .gmk circle{fill:var(--water)}
+.gfig .gmk text{fill:var(--surface);font-family:var(--num);font-weight:700;font-size:6.8px;text-anchor:middle}
+.sxg{display:flex;gap:10px;align-items:flex-start}
+.sxg>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px}
+.gth{flex:none;width:136px;padding:0;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.gth span{display:block;width:100%;padding:3px 0 4px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--water);text-align:center}
+.plist.str li{grid-template-columns:3.3rem minmax(0,1fr) 104px;align-items:center}
+.plist.str .gth{width:104px}
+.gln-b{border:0;background:none;padding:4px 0;text-align:left;color:var(--water);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+dialog:not([open]){display:none}
+.gdlg{position:fixed;inset:auto 0 0;z-index:50;margin:0 auto;width:100%;max-width:560px;padding:0;border:0;border-radius:18px 18px 0 0;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);overflow:hidden}
+.gdlg::backdrop{background:rgba(6,20,25,.6)}
+@media (min-width:600px){.gdlg{inset:0;margin:auto;height:fit-content;border-radius:18px}}
+.gin{display:flex;flex-direction:column;max-height:88vh;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 20px)}
+.ghd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.ghd h2{margin:0;font-family:var(--num);font-size:24px;font-weight:600;line-height:1.1;text-wrap:balance}
+.ghd .btn{flex:none}
+.gbody{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.gbody>*{flex:none}
+.gstage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gview{position:absolute;left:12px;top:10px;font-size:13px;font-weight:600;color:var(--muted)}
+.gphase{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:6px 8px 8px 14px;font-family:var(--num);font-size:23px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.gphase .btn{font-family:var(--txt)}
+.gpbar{height:4px;background:var(--surface-2)}
+.gpbar i{display:block;height:100%;background:var(--water);transform-origin:left;transform:scaleX(0)}
+.gsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.gsteps li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.35}
+.gsteps i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--water);color:var(--surface);font:700 16px/24px var(--num);text-align:center}
+.gnote{margin:0;padding:8px 12px;border-radius:10px;background:var(--wood-soft);font-size:15px}
+.gmusl{display:flex;align-items:center;gap:8px}
+.gmusl i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--wood)}
+.gerrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gerrs figure{margin:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.gerrs figure.no{border-color:var(--bad)}
+.gerrs figure.ok{border-color:var(--ok)}
+.gerrs figcaption{padding:4px 10px 9px;font-size:14px;line-height:1.3}
+.gerrs figcaption b{display:block}
+.gerrs .ok b{color:var(--ok)}
+.gerrs .no b{color:var(--bad)}
+.gvars{display:flex;flex-direction:column;gap:6px}
+.gvars button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);text-align:left;font-size:15px}
+.gvars button b{font-family:var(--num);font-size:18px;color:var(--muted)}
+.gvars button span{flex:1 1 0;min-width:0}
+.gvars button small{color:var(--wood);font-weight:600;font-size:13px}
+.gvars button.on{border-color:var(--water);background:var(--water-soft)}
+
 @media (prefers-reduced-motion:reduce){.dot,.gauge .mark,summary::after{animation:none!important;transition:none!important}}
 
 /* Modalità video: il video resta in alto, i dati si compattano sotto (o a fianco, col telefono in orizzontale). */
@@ -819,6 +877,21 @@ table.tests td{padding:5px 6px 5px 0;border-bottom:1px solid var(--line)}
   </details>
 </div>
 
+<dialog class="gdlg" id="gDlg" aria-labelledby="gTitle"><div class="gin">
+  <div class="ghd"><div><div class="lab">Come si fa</div><h2 id="gTitle"></h2></div><button class="btn small" id="btnGClose" type="button">Chiudi</button></div>
+  <div class="gbody" id="gBody">
+    <div class="gstage"><div id="gFig"></div><span class="gview" id="gView" hidden></span><div class="gphase"><span id="gPh" aria-hidden="true"></span><button class="btn small" id="btnGPlay" type="button">Ferma</button></div><div class="gpbar" aria-hidden="true"><i id="gPb"></i></div></div>
+    <ol class="gsteps" id="gSteps"></ol>
+    <p class="gnote" id="gNote" hidden></p>
+    <p class="hint gmusl"><i aria-hidden="true"></i><span id="gMus"></span></p>
+    <h3 class="adh">Giusto e sbagliato</h3>
+    <div class="gerrs" id="gErr"></div>
+    <h3 class="adh">Varianti, dalla più facile</h3>
+    <div class="gvars" id="gVars"></div>
+    <a class="linkbtn" id="gYt" target="_blank" rel="noopener noreferrer">Cerca un video su YouTube (si apre fuori dall'app)</a>
+  </div>
+</div></dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div class="bar"><div class="in">
@@ -1080,7 +1153,7 @@ const store = {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const hex = (dv) => { let s = ''; for(let i = 0; i < dv.byteLength; i++) s += dv.getUint8(i).toString(16).padStart(2, '0') + ' '; return s.trim(); };
 
-const APP_VERSION = 18;
+const APP_VERSION = 19;
 // UUID sempre per esteso: alcuni browser (Bluefy) non accettano gli alias numerici a 16 bit.
 const u16 = (n) => '0000' + n.toString(16).padStart(4, '0') + '-0000-1000-8000-00805f9b34fb';
 const FTMS = u16(0x1826), ROWER = u16(0x2ad1), HRS = u16(0x180d), HRM = u16(0x2a37);
@@ -2683,13 +2756,13 @@ function matRow(ad, slot, o){
 }
 function finishRow(s){ s.phases = planPhases(s); s.sec = s.phases.reduce((a, p) => a + p.dur, 0); s.min = Math.round(s.sec / 60); return s; }
 // ---------- forza ----------
-// pat = schema di movimento, eq = attrezzatura minima, r = ripetute [min, max], inc = kg in più quando si sale, v = varianti a corpo libero dalla più facile, u = 's' se in secondi.
+// pat = schema di movimento, eq = attrezzatura minima, r = ripetute [min, max], inc = kg in più quando si sale, v = varianti a corpo libero dalla più facile, u = 's' se in secondi, cv = indicazioni di una singola variante al posto di c.
 const EXS = {
   squat_cl: { n: 'Squat', pat: 'squat', eq: 'corpo', r: [10, 20], v: ['Squat a corpo libero', 'Squat con pausa di 2″ in basso', 'Squat bulgaro, piede dietro su una sedia', 'Squat bulgaro con discesa in 3″'], c: 'Peso sui talloni, ginocchia nella direzione delle punte, schiena neutra. Il bulgaro si conta per gamba.' },
-  ponte: { n: 'Ponte glutei', pat: 'hinge', eq: 'corpo', r: [10, 20], v: ['Ponte glutei', 'Ponte glutei su una gamba', 'Hip thrust su una gamba, spalle sul divano', 'Stacco rumeno su una gamba'], c: 'Spingi con i talloni e stringi i glutei in alto per un secondo, senza inarcare la schiena.' },
+  ponte: { n: 'Ponte glutei', pat: 'hinge', eq: 'corpo', r: [10, 20], v: ['Ponte glutei', 'Ponte glutei su una gamba', 'Hip thrust su una gamba, spalle sul divano', 'Stacco rumeno su una gamba'], c: 'Spingi con i talloni e stringi i glutei in alto per un secondo, senza inarcare la schiena.', cv: { 3: 'Ginocchio d’appoggio appena flesso, schiena dritta: il bacino va indietro mentre la gamba libera sale. Ripetute per gamba.' } },
   pushup: { n: 'Piegamenti', pat: 'pushH', eq: 'corpo', r: [6, 15], v: ['Piegamenti con le mani su un tavolo', 'Piegamenti', 'Piegamenti con i piedi rialzati', 'Piegamenti con i piedi rialzati e discesa in 3″'], c: 'Corpo in linea dalla testa ai talloni, gomiti a 45° dal busto, petto fino a un pugno da terra.' },
   pike: { n: 'Pike push-up', pat: 'pushV', eq: 'corpo', r: [6, 12], v: ['Pike push-up', 'Pike push-up con i piedi rialzati', 'Pike push-up con i piedi rialzati e discesa in 3″'], c: 'Bacino alto, la testa scende davanti alle mani: lavorano le spalle.' },
-  ytw: { n: 'Y-T-W a terra', pat: 'pull', eq: 'corpo', r: [8, 15], v: ['Superman', 'Y-T-W a terra', 'Y-T-W a terra con 2″ di pausa in alto'], c: 'A pancia in giù, solleva le braccia stringendo le scapole: rinforza la parte alta della schiena, che bilancia la vogata.' },
+  ytw: { n: 'Y-T-W a terra', pat: 'pull', eq: 'corpo', r: [8, 15], v: ['Superman', 'Y-T-W a terra', 'Y-T-W a terra con 2″ di pausa in alto'], c: 'A pancia in giù, solleva le braccia stringendo le scapole: rinforza la parte alta della schiena, che bilancia la vogata.', cv: { 0: 'A pancia in giù, solleva insieme braccia, petto e gambe di pochi centimetri, con lo sguardo a terra.' } },
   affondi: { n: 'Affondi indietro', pat: 'lunge', eq: 'corpo', r: [8, 15], v: ['Affondi indietro', 'Affondi indietro con discesa in 3″', 'Affondi camminati', 'Affondi saltati alternati'], c: 'Passo lungo, il ginocchio dietro sfiora terra, busto dritto. Ripetute per gamba.' },
   plank: { n: 'Plank', pat: 'core', eq: 'corpo', r: [30, 60], u: 's', v: ['Plank sugli avambracci', 'Plank con un braccio teso, alternato', 'Plank con braccio e gamba opposti sollevati'], c: 'Glutei e addome contratti, bacino in linea con le spalle.' },
   goblet: { n: 'Goblet squat', pat: 'squat', eq: 'manubri', r: [8, 12], inc: 2, c: 'Manubrio al petto, scendi tra le ginocchia tenendo il busto alto.' },
@@ -2736,7 +2809,7 @@ function matStr(ad, slot, o){
     used.add(k);
     const e = EXS[k], r = exRange(k, prof.goal), st = exState(ad, k, prof.goal), top = e.v && st.v >= e.v.length - 1;
     const reps = clampI(st.reps, r[0], top ? r[1] + (e.u === 's' ? 30 : 5) : r[1]);
-    ex.push({ k, pat, name: e.v ? e.v[Math.min(st.v, e.v.length - 1)] : e.n, cue: e.c, sets: d.sets, reps, range: r, unit: e.u || '', load: e.v ? null : st.load, inc: e.inc || 0, bw: !!e.v, rest: prof.goal === 'muscle' && pat !== 'core' && pat.indexOf('arms') < 0 ? 120 : 75, alt: exOptions(pat, prof.eq).length > 1 });
+    ex.push({ k, pat, name: e.v ? e.v[Math.min(st.v, e.v.length - 1)] : e.n, cue: e.cv && e.cv[st.v] || e.c, sets: d.sets, reps, range: r, unit: e.u || '', load: e.v ? null : st.load, inc: e.inc || 0, bw: !!e.v, rest: prof.goal === 'muscle' && pat !== 'core' && pat.indexOf('arms') < 0 ? 120 : 75, alt: exOptions(pat, prof.eq).length > 1 });
   }
   const sec = 300 + ex.reduce((a, x) => a + x.sets * ((x.unit === 's' ? x.reps : x.reps * 3.5) + x.rest), 0);
   return { id: slot.k, atype: 'forza', type: 'forza', sv, title: 'Forza ' + sv + ', ' + EQ_NAME[prof.eq], rir: d.rir, ex, min: Math.round(sec / 60), sec,
@@ -2941,6 +3014,258 @@ function rollWeek(ad, hist, now, hasRef){
   return rev;
 }
 /*ADAPT-END*/
+/*GUIDE-START*/
+// ---------- Guida visiva degli esercizi a corpo libero ----------
+// Un manichino disegnato in SVG, senza immagini né rete. Ogni posa dà bacino, busto, piedi e mani; ginocchia e gomiti si ricavano dalla lunghezza dei
+// segmenti (corpo alto circa 100 unità), così gli arti non si allungano mai e i piedi appoggiati restano fermi durante il movimento.
+// Coordinate: x a destra, y in alto, pavimento a y = 0, persona rivolta a destra. Angoli del busto e della testa dalla verticale, positivi in avanti.
+const GK = (() => {
+const GB = { shank: 24, thigh: 24, torso: 29, uarm: 16, farm: 15, neck: 10.5 };
+const gR = (d) => d * Math.PI / 180, gMix = (a, b, u) => a + (b - a) * u;
+// Articolazione tra a e b con segmenti l1 e l2; sg = da che parte piega (+1 ginocchio, −1 gomito). Se b è troppo lontano l'arto resta teso.
+function gJoint(a, b, l1, l2, sg){
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6, u = dx / d, v = dy / d;
+  const m = Math.max(Math.abs(l1 - l2) + 0.01, Math.min(d, l1 + l2 - 0.01)), p = (l1 * l1 - l2 * l2 + m * m) / (2 * m), h = Math.sqrt(Math.max(0, l1 * l1 - p * p));
+  return { j: [a[0] + u * p - sg * v * h, a[1] + v * p + sg * u * h], e: [a[0] + u * m, a[1] + v * m] };
+}
+// Punti del piede rispetto alla caviglia, ruotati di p gradi: 0 = pianta a terra, −90 = punta in giù.
+function gFoot(p, x, y){ const c = Math.cos(gR(p)), s = Math.sin(gR(p)); return [x * c - y * s, x * s + y * c]; }
+const gPolar = (o, l) => [o[0] + Math.sin(gR(l[0])) * l[1], o[1] - Math.cos(gR(l[0])) * l[1]];
+function gRoot(p){
+  const u = [Math.sin(gR(p.t)), Math.cos(gR(p.t))], sh = p.s || [p.h[0] + u[0] * GB.torso, p.h[1] + u[1] * GB.torso];
+  return { u, sh, hip: p.s ? [sh[0] - u[0] * GB.torso, sh[1] - u[1] * GB.torso] : p.h };
+}
+// Piede: { t: punta a terra } oppure { l: [angolo dalla verticale, lunghezza] } per la gamba libera; p = inclinazione. Mano: [x, y] oppure { l: [...] } dalla spalla.
+function gSolve(p){
+  const r = gRoot(p), J = { hip: r.hip, sh: r.sh, u: r.u, c: p.c || 0, hdA: p.hd == null ? p.t : p.hd };
+  J.head = [r.sh[0] + Math.sin(gR(J.hdA)) * GB.neck, r.sh[1] + Math.cos(gR(J.hdA)) * GB.neck];
+  for(const s of ['N', 'F']){
+    const f = p['f' + s], h = p['h' + s];
+    let an; if(f.t){ const v = gFoot(f.p, 10, -3); an = [f.t[0] - v[0], f.t[1] - v[1]]; } else an = gPolar(r.hip, f.l);
+    const k = gJoint(r.hip, an, GB.thigh, GB.shank, 1), v = gFoot(f.p, 10, -3), w = gFoot(f.p, -3.2, -2.4);
+    J['kn' + s] = k.j; J['an' + s] = an; J['to' + s] = [an[0] + v[0], an[1] + v[1]]; J['he' + s] = [an[0] + w[0], an[1] + w[1]];
+    const e = gJoint(r.sh, Array.isArray(h) ? h : gPolar(r.sh, h.l), GB.uarm * (p.ua || 1), GB.farm, -1);
+    J['el' + s] = e.j; J['ha' + s] = e.e;
+  }
+  return J;
+}
+// Pose rigide: corpo in linea dalla caviglia alla spalla (piegamenti, plank) e V rovesciata (pike), ricavate dalla punta dei piedi e dalla spalla.
+function gLine(toe, p, sy, extra){
+  const v = gFoot(p, 10, -3), a = [toe[0] - v[0], toe[1] - v[1]], L = GB.thigh + GB.shank - 0.1 + GB.torso, dy = sy - a[1], dx = Math.sqrt(L * L - dy * dy), q = (L - GB.torso) / L;
+  const f = { t: toe, p }; return Object.assign({ h: [a[0] + dx * q, a[1] + dy * q], t: Math.atan2(dx, dy) * 180 / Math.PI, fN: f, fF: f }, extra);
+}
+function gPike(toe, p, sh, extra){
+  const v = gFoot(p, 10, -3), a = [toe[0] - v[0], toe[1] - v[1]], h = gJoint(a, sh, GB.thigh + GB.shank - 0.1, GB.torso, 1).j, f = { t: toe, p };
+  return Object.assign({ h, t: Math.atan2(sh[0] - h[0], sh[1] - h[1]) * 180 / Math.PI, fN: f, fF: f }, extra);
+}
+function gLerp(a, b, u){
+  if(typeof a === 'number') return gMix(a, b, u);
+  if(Array.isArray(a)) return a.map((v, i) => gLerp(v, b[i], u));
+  const o = {}; for(const k of Object.keys(a)) o[k] = b[k] == null ? a[k] : gLerp(a[k], b[k], u); return o;
+}
+// Posa tra due fotogrammi; tutte le voci facoltative hanno un valore, così l'interpolazione non salta.
+function gNorm(p){ if(p.flat) return p; const q = Object.assign({ c: 0, ua: 1, cam: 0 }, p); if(q.hd == null) q.hd = q.t; return q; }
+function gTween(a, b, u, o){
+  a = gNorm(a); b = gNorm(b);
+  // Mano o piede scritti in due modi diversi nei due fotogrammi: si passa tutto a coordinate a terra.
+  if(!a.flat){ const fix = (p, q) => { const J = gSolve(p), n = Object.assign({}, p); for(const s of ['N', 'F']){
+    if(!!p['f' + s].t !== !!q['f' + s].t && p['f' + s].l) n['f' + s] = { t: J['to' + s], p: p['f' + s].p };
+    if(Array.isArray(p['h' + s]) !== Array.isArray(q['h' + s]) && p['h' + s].l) n['h' + s] = J['ha' + s]; } return n; };
+    const a2 = fix(a, b), b2 = fix(b, a); a = a2; b = b2; }
+  const p = gLerp(a, b, u), s = Math.sin(Math.PI * u);
+  if(o && o.lF && p.fF.t) p.fF = { t: [p.fF.t[0], p.fF.t[1] + o.lF * s], p: p.fF.p };
+  if(o && o.lN && p.fN.t) p.fN = { t: [p.fN.t[0], p.fN.t[1] + o.lN * s], p: p.fN.p };
+  return p;
+}
+const GE = { io: (u) => u * u * (3 - 2 * u), out: (u) => 1 - (1 - u) * (1 - u), in: (u) => u * u, lin: (u) => u };
+// Fotogramma al secondo t: posa, etichetta della fase, secondi trascorsi e durata (le voci di fila con la stessa etichetta contano come una fase sola).
+function gFrame(g, t){
+  const q = g.seq, tot = q.reduce((a, s) => a + s[1], 0); let x = ((t % tot) + tot) % tot, from = 0, i = 0;
+  while(i < q.length - 1 && x >= q[i][1]){ x -= q[i][1]; from = q[i][0]; i++; }
+  const s = q[i], o = s[3] || {}, u = Math.min(1, x / s[1]); let run = x, dur = s[1];
+  for(let j = i - 1; j >= 0 && q[j][2] === s[2]; j--){ run += q[j][1]; dur += q[j][1]; }
+  for(let j = i + 1; j < q.length && q[j][2] === s[2]; j++) dur += q[j][1];
+  return { pose: gTween(g.poses[from], g.poses[s[0]], GE[o.e || 'io'](u), o), label: s[2], run, dur };
+}
+// ---------- disegno ----------
+const gN = (v) => Math.round(v * 100) / 100;
+function gCap(a, r1, b, r2){
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  if(d <= Math.abs(r1 - r2) + 0.01){ const c = r1 > r2 ? a : b; return gDot(c, Math.max(r1, r2)); }
+  const th = Math.atan2(dy, dx), be = Math.acos((r1 - r2) / d), P = (c, r, an) => gN(c[0] + r * Math.cos(an)) + ' ' + gN(c[1] + r * Math.sin(an));
+  return 'M' + P(a, r1, th + be) + 'A' + gN(r1) + ' ' + gN(r1) + ' 0 ' + (be < Math.PI / 2 ? 1 : 0) + ' 1 ' + P(a, r1, th - be) + 'L' + P(b, r2, th - be) + 'A' + gN(r2) + ' ' + gN(r2) + ' 0 ' + (be < Math.PI / 2 ? 0 : 1) + ' 1 ' + P(b, r2, th + be) + 'Z';
+}
+function gDot(c, r){ return 'M' + gN(c[0] - r) + ' ' + gN(c[1]) + 'a' + gN(r) + ' ' + gN(r) + ' 0 1 1 ' + gN(2 * r) + ' 0a' + gN(r) + ' ' + gN(r) + ' 0 1 1 ' + gN(-2 * r) + ' 0Z'; }
+function gOval(c, rx, ry, deg){ const s = Math.sin(gR(deg)), k = Math.cos(gR(deg)), a = [c[0] - rx * k, c[1] - rx * s], b = [c[0] + rx * k, c[1] + rx * s], f = gN(rx) + ' ' + gN(ry) + ' ' + gN(deg) + ' 1 1 ';
+  return 'M' + gN(a[0]) + ' ' + gN(a[1]) + 'A' + f + gN(b[0]) + ' ' + gN(b[1]) + 'A' + f + gN(a[0]) + ' ' + gN(a[1]) + 'Z'; }
+const gRect = (x, y, w, h) => 'M' + gN(x) + ' ' + gN(-y - h) + 'h' + gN(w) + 'v' + gN(h) + 'h' + gN(-w) + 'Z';
+const GPROP = {
+  sedia: (x, y) => gRect(x - 22, y - 3, 22, 3) + gRect(x - 3, 0, 2, y - 3) + gRect(x - 22, 0, 2, y - 3) + gRect(x - 22, y, 2, 24) + gRect(x - 22, y + 21, 3, 4),
+  tavolo: (x, y) => gRect(x, y - 3, 60, 3) + gRect(x + 5, 0, 3, y - 3),
+  divano: (x, y) => gRect(x - 46, 4, 46, y - 4) + gRect(x - 60, 4, 15, y + 18) + gRect(x - 5, 0, 2.5, 4),
+  rialzo: (x, y) => gRect(x - 20, y - 3, 24, 3) + gRect(x - 18, 0, 2.4, y - 3) + gRect(x - 0.4, 0, 2.4, y - 3)
+};
+const GMUS = { quad: 'quadricipiti', ham: 'femorali', glu: 'glutei', calf: 'polpacci', abs: 'addome', low: 'lombari', upb: 'dorso alto e scapole', pec: 'petto', delt: 'spalle', tri: 'tricipiti' };
+// Elenco di parti [classe, tracciato] in ordine fisso: per animare basta cambiare i tracciati.
+function gParts(g, pose, o){
+  o = o || {}; const p = gNorm(pose), out = [], cam = p.cam || 0, add = (c, d) => out.push([c, d]);
+  const mus = o.plain ? [] : g.mus || [];
+  if(p.flat){ gFlat(p, add, mus, o); return out; }
+  const J = gSolve(p), M = (q) => [q[0] - cam, -q[1]], at = (a, b, u, off) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return M([a[0] + dx * u - dy / d * off, a[1] + dy * u + dx / d * off]); };
+  const x0 = g.vb[0], w = g.vb[1];
+  add('gfl', 'M' + x0 + ' 0H' + (x0 + w));
+  if(g.cam) { let d = ''; const st = 17, k0 = Math.floor((x0 + cam) / st) - 1; for(let k = 0; k < Math.ceil(w / st) + 3; k++){ const x = (k0 + k) * st - cam; d += 'M' + gN(x) + ' 0l-4 4'; } add('gfl', d); }
+  (g.props || []).forEach(q => add('gpr', GPROP[q[0]](q[1], q[2])));
+  const leg = (s) => gCap(M(J.hip), 5.3, M(J['kn' + s]), 3.7) + gCap(M(J['kn' + s]), 3.7, M(J['an' + s]), 2.3) + gCap(M(J['he' + s]), 1.7, M(J['to' + s]), 1.1) + gCap(M(J['an' + s]), 2.2, M([(J['he' + s][0] + J['to' + s][0]) / 2, (J['he' + s][1] + J['to' + s][1]) / 2]), 1.7);
+  const arm = (s) => gCap(M(J.sh), 3.7, M(J['el' + s]), 2.6) + gCap(M(J['el' + s]), 2.6, M(J['ha' + s]), 1.8) + gDot(M(J['ha' + s]), 2.3);
+  const f = [J.u[1], -J.u[0]], m = J.c, tp = (u, off) => { const b = 4 * u * (1 - u) * -m; return M([gMix(J.hip[0], J.sh[0], u) + f[0] * (b + off), gMix(J.hip[1], J.sh[1], u) + f[1] * (b + off)]); };
+  const hf = [Math.cos(gR(J.hdA)), -Math.sin(gR(J.hdA))], hq = (a, b) => M([J.head[0] + Math.sin(gR(J.hdA)) * a + hf[0] * b, J.head[1] + Math.cos(gR(J.hdA)) * a + hf[1] * b]);
+  const torso = gCap(tp(0, 0), 5.6, tp(0.38, 0), 5) + gCap(tp(0.38, 0), 5, tp(0.74, 0.3), 6.2) + gCap(tp(0.74, 0.3), 6.2, tp(1, 0), 4.3) + gCap(tp(1, 0), 3, hq(-2, -0.6), 2.4) + gOval(M(J.head), 5, 6.2, J.hdA) + gCap(hq(-0.6, 4), 1.4, hq(-1, 5.6), 0.8);
+  add('gb2', arm('F')); add('gb2', leg('F'));
+  add('gb1', torso);
+  const mt = (a, b, off, r1, r2) => gCap(tp(a, off), r1, tp(b, off), r2);
+  let mb = ''; if(mus.includes('abs')) mb += mt(0.14, 0.52, 2.5, 1.8, 1.9); if(mus.includes('low')) mb += mt(0.1, 0.6, -2.7, 1.6, 1.8); if(mus.includes('upb')) mb += mt(0.62, 0.94, -2.9, 2.4, 1.6); if(mus.includes('pec')) mb += mt(0.68, 0.88, 2.9, 2.6, 2.2);
+  add('gmu', mb); add('gb1', leg('N'));
+  let ml = '';
+  if(mus.includes('quad')) ml += gCap(at(J.hip, J.knN, 0.2, 1.9), 2.5, at(J.hip, J.knN, 0.84, 1.1), 1.8);
+  if(mus.includes('ham')) ml += gCap(at(J.hip, J.knN, 0.3, -1.9), 2.1, at(J.hip, J.knN, 0.84, -1.2), 1.5);
+  if(mus.includes('glu')) ml += gDot(M([J.hip[0] - f[0] * 1.9 - J.u[0] * 0.8, J.hip[1] - f[1] * 1.9 - J.u[1] * 0.8]), 3.2);
+  if(mus.includes('calf')) ml += gCap(at(J.knN, J.anN, 0.18, -0.9), 1.9, at(J.knN, J.anN, 0.55, -0.6), 1.3);
+  add('gmu', ml); add('gb1', arm('N'));
+  let ma = ''; if(mus.includes('delt')) ma += gDot(M(J.sh), 2.7); if(mus.includes('tri')) ma += gCap(at(J.sh, J.elN, 0.35, -0.9), 1.7, at(J.sh, J.elN, 0.85, -0.6), 1.4);
+  add('gmu', ma);
+  if(o.line !== false && (g.line || o.lineOn)){ const q = o.lineOn || g.line; add('gln', q.map((k, i) => { const c = M(J[k]); return (i ? 'L' : 'M') + gN(c[0]) + ' ' + gN(c[1]); }).join('')); }
+  if(o.ring) add('grg', gDot(M(J[o.ring]), 9));
+  if(o.marks) (g.marks || []).forEach((k, i) => { const c = M(J[k[0]]); out.push(['gmk', [gN(c[0] + k[1]), gN(c[1] - k[2])], i + 1]); });
+  return out;
+}
+// Vista piatta: dall'alto per chi è a pancia in giù, di fronte per chi è in piedi. z = quanto le braccia sono sollevate da terra (si legge dall'ombra).
+function gFlat(p, add, mus, o){
+  const M = (q) => [q[0], -q[1]], z = p.z || 0, c1 = p.legFront ? 'gb1' : 'gb2';
+  const arm = (s, dx, dy, r) => { const T = (q) => { const c = M(q); return [c[0] + dx, c[1] + dy]; }; return gCap(T(p['sh' + s]), 3.9 * r, T(p['el' + s]), 2.8 * r) + gCap(T(p['el' + s]), 2.8 * r, T(p['ha' + s]), 2 * r) + gDot(T(p['ha' + s]), 2.6 * r); };
+  if(p.floor) add('gfl', 'M-90 0H90');
+  add('gsh', z || p.shadow ? arm('L', 1 + 2.4 * z, 1.4 + 3.4 * z, 1) + arm('R', 1 + 2.4 * z, 1.4 + 3.4 * z, 1) : '');
+  add(c1, ['L', 'R'].map(s => gCap(M(p['hi' + s]), 5.4, M(p['kn' + s]), 3.9) + gCap(M(p['kn' + s]), 3.9, M(p['an' + s]), 2.5) + (p['to' + s] ? gCap(M(p['an' + s]), 2.5, M(p['to' + s]), 2.6) : '')).join(''));
+  const a = M(p.shL), b = M(p.shR), c = M(p.hiR), d = M(p.hiL), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], q = (v) => gN(v[0]) + ' ' + gN(v[1]);
+  add('gb1', gCap(a, 4.4, d, 4.6) + gCap(b, 4.4, c, 4.6) + 'M' + q(a) + 'L' + q(b) + 'L' + q(c) + 'L' + q(d) + 'Z' + gCap(a, 4.4, b, 4.4) + gCap(d, 5, c, 5) + gCap(mid, 3.4, M(p.head), 3));
+  add('gmu', mus.includes('upb') ? 'M' + q([mid[0], mid[1] - 3]) + 'L' + q([b[0] - 1, b[1] + 0.5]) + 'L' + q([mid[0], mid[1] + 19]) + 'L' + q([a[0] + 1, a[1] + 0.5]) + 'Z' : '');
+  add('gb1', gOval(M(p.head), 5.2, 6.4, 0)); add('gb1', arm('L', 0, 0, 1 + 0.06 * z)); add('gb1', arm('R', 0, 0, 1 + 0.06 * z));
+  add('gmu', mus.includes('delt') ? gDot(a, 2.9) + gDot(b, 2.9) : '');
+  if(o.ring) (o.ring === 'kn' || o.ring === 'el' || o.ring === 'sh' ? ['L', 'R'] : ['']).forEach(s => add('grg', gDot(M(p[o.ring + s]), 7.5)));
+}
+const gMirror = (o) => { const r = Object.assign({}, o); for(const k of ['sh', 'el', 'ha', 'hi', 'kn', 'an', 'to']) if(o[k]){ r[k + 'R'] = o[k]; r[k + 'L'] = [-o[k][0], o[k][1]]; delete r[k]; } r.flat = 1; return r; };
+// ---------- movimenti ----------
+// vb = [x iniziale, larghezza]; poses = fotogrammi; seq = [fotogramma, secondi, etichetta, { e: andatura, lF/lN: arco del piede }] a partire dal fotogramma 0;
+// key = fotogramma da mostrare fermo; marks = punti numerati [articolazione, dx, dy] accanto ai tre passi; err = confronti giusto e sbagliato.
+const gBoth = (f) => ({ fN: f, fF: f }), gHands = (h) => ({ hN: h, hF: h });
+const G0 = { h: [0, 51.4], t: 2, ...gBoth({ t: [10, 1], p: 0 }), fF: { t: [12.5, 1], p: 0 }, ...gHands([3.5, 50]) };
+const SQ = { h: [-13, 26.5], t: 38, hd: 22, fN: G0.fN, fF: G0.fF, ...gHands([35, 55]) };
+const LU = { h: [-18, 28.6], t: 6, fN: { t: [10, 1], p: 0 }, fF: { t: [-41, 1], p: -62 }, hN: [-13, 35], hF: [-13, 35] };
+const BU = { h: [4, 49.4], t: 8, fN: { t: [22, 1], p: 0 }, fF: { t: [-46, 28.4], p: -160 }, hN: [7.5, 55], hF: [7.5, 55] };
+const BD = { h: [-5, 26], t: 18, hd: 12, fN: BU.fN, fF: BU.fF, hN: [1, 32], hF: [1, 32] };
+const PT = [-75.4, 1];
+const PU = gLine(PT, -76, 32.6, { hd: 84, ...gHands([0, 2]) }), PD = gLine(PT, -84, 13.2, { hd: 92, ua: 0.74, ...gHands([0, 2]) });
+const EU = gLine([-74, 23], -84, 32.6, { hd: 98, ...gHands([0, 2]) }), ED = gLine([-73.6, 23], -96, 13.4, { hd: 106, ua: 0.74, ...gHands([0, 2]) });
+const TU = gLine([-54, 1], -52, 64.6, { hd: 56, ...gHands([20.5, 45]) }), TD = gLine([-54, 1], -62, 51.5, { hd: 66, ua: 0.8, ...gHands([20.5, 45]) });
+const KU = gPike([-53, 1], -52, [-16, 28], { hd: 150, ...gHands([0, 2]) }), KD = gPike([-53, 1], -58, [-3, 17], { hd: 124, ua: 0.8, ...gHands([0, 2]) });
+const KEU = gPike([-50, 23], -58, [-8.5, 31.2], { hd: 172, ...gHands([0, 2]) }), KED = gPike([-50, 23], -62, [-1, 17], { hd: 128, ua: 0.8, ...gHands([0, 2]) });
+const BRF = { t: [36, 1], p: 0 }, BRH = { ...gHands([1.4, 2.2]) };
+const BR0 = { s: [-29, 6.6], t: -90, hd: -90, fN: BRF, fF: BRF, ...BRH }, BR1 = { s: [-29, 6.6], t: -112.6, hd: -92, fN: BRF, fF: BRF, ...BRH };
+const HT0 = { s: [-25.7, 33.2], t: -45, hd: -32, fN: { t: [31, 1], p: 0 }, fF: { l: [118, 47.7], p: 104 }, ...gHands([-6, 21]) }, HT1 = { s: [-32, 30.2], t: -91, hd: -70, fN: { t: [31, 1], p: 0 }, fF: { l: [92, 47.7], p: 84 }, ...gHands([-7, 36.5]) };
+const RD0 = { h: [0, 51.2], t: 2, fN: { t: [10, 1], p: 0 }, fF: { l: [-4, 44], p: -14 }, ...gHands({ l: [3, 30.4] }) }, RD1 = { h: [-7, 48.6], t: 82, hd: 88, fN: { t: [10, 1], p: 0 }, fF: { l: [-97, 47.9], p: -86 }, ...gHands({ l: [4, 30.4] }) };
+const SU0 = { h: [0, 6.4], t: 90, hd: 90, ...gBoth({ l: [-91, 47.9], p: -150 }), ...gHands({ l: [85, 30.95] }) }, SU1 = { h: [0, 6.4], t: 77, hd: 84, c: -1.6, ...gBoth({ l: [-103, 47.9], p: -160 }), ...gHands({ l: [104, 30.95] }) };
+const PL = gLine(PT, -80, 18.6, { hd: 92, ...gHands([14.4, 2.4]) }), PLb = Object.assign({}, PL, { c: 0.7 });
+const PLN = Object.assign({}, PL, { hN: { l: [91, 30.9] } }), PLF = Object.assign({}, PL, { hF: { l: [91, 30.9] } });
+const PXN = Object.assign({}, PL, { hN: { l: [91, 30.9] }, fF: { t: [-77, 15], p: -92 } }), PXF = Object.assign({}, PL, { hF: { l: [91, 30.9] }, fN: { t: [-77, 15], p: -92 } });
+const TOP = { head: [0, 53], sh: [9.5, 41], hi: [5.2, 12], kn: [6, -12], an: [6.5, -34], shadow: 1 };
+const YW = (el, ha, z) => gMirror(Object.assign({}, TOP, { el, ha, z }));
+const YY = [[20.5, 52.5], [30.5, 64]], TT = [[25.4, 41], [40.5, 41.4]], WW = [[22, 30.5], [32, 41.5]];
+const FSQ = { head: [0, 60], sh: [9.5, 48.5], hi: [6, 27], an: [10, 5], to: [12.6, 2.6], el: [13, 41], ha: [2.4, 45], legFront: 1, floor: 1 };
+const JL = (n, f) => ({ h: [0, 28.6], t: 6, fN: { t: n ? [28, 1] : [-23, 1], p: n ? 0 : -62 }, fF: { t: n ? [-23, 1] : [28, 1], p: n ? -62 : 0 }, hN: n ? [-12, 40] : [24, 48], hF: n ? [24, 48] : [-12, 40] });
+const JA = { h: [0, 63], t: 4, fN: { t: [9, 12], p: -40 }, fF: { t: [7, 12], p: -40 }, hN: [6, 62], hF: [6, 62] };
+const WL = (x, n) => ({ h: [x, 28.6], t: 6, cam: x, fN: n ? { t: [x + 28, 1], p: 0 } : { t: [x - 23, 1], p: -62 }, fF: n ? { t: [x - 23, 1], p: -62 } : { t: [x + 28, 1], p: 0 }, ...gHands([x + 5, 35]) });
+const WS = (x) => ({ h: [x, 51.4], t: 2, cam: x, ...gBoth({ t: [x + 10, 1], p: 0 }), ...gHands([x + 3, 56]) });
+const GMOT = {
+  squat: { vb: [-84, 168], poses: [G0, SQ], key: 1, mus: ['quad', 'glu'], seq: [[1, 1.8, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1.1, 'Sali'], [0, 0.6, 'In piedi']], marks: [['heN', 3, -8], ['hip', -15, 4], ['head', -14, 5]],
+    steps: ['Piedi larghi quanto le spalle, punte appena in fuori, talloni sempre a terra.', 'Porta indietro il bacino, come per sederti, finché le cosce sono parallele a terra.', 'Petto alto e schiena dritta; le braccia avanti tengono l’equilibrio.'],
+    err: [{ ok: 1, pose: SQ, cap: 'Talloni a terra, schiena dritta' }, { pose: { h: [-5, 27], t: 56, hd: 74, c: 5, fN: { t: [10, 1], p: -28 }, fF: { t: [12.5, 1], p: -28 }, ...gHands([32, 34]) }, ring: 'heN', cap: 'Talloni che si alzano, schiena curva' },
+      { ok: 1, vb: [-63, 126], pose: gMirror(Object.assign({}, FSQ, { kn: [17, 25] })), cap: 'Di fronte: ginocchia verso le punte' }, { vb: [-63, 126], pose: gMirror(Object.assign({}, FSQ, { kn: [4.4, 23] })), ring: 'kn', cap: 'Ginocchia che cedono in dentro' }] },
+  bulgaro: { vb: [-88, 168], poses: [BU, BD], key: 1, props: [['sedia', -36, 26]], mus: ['quad', 'glu'], seq: [[1, 1.8, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1.1, 'Sali'], [0, 0.5, 'In alto']], marks: [['anF', 2, 15], ['knN', 15, 4], ['toN', 12, 4]],
+    steps: ['Collo del piede dietro sulla sedia, che deve stare ferma (meglio contro il muro).', 'Scendi in verticale finché la coscia davanti è parallela a terra.', 'Spingi sul tallone davanti. Finisci le ripetute, poi cambia gamba.'],
+    err: [{ ok: 1, pose: BD, cap: 'Piede davanti lontano, tallone a terra' }, { pose: { h: [-14, 27], t: 32, hd: 40, fN: { t: [2, 1], p: -26 }, fF: BU.fF, hN: [-6, 33], hF: [-6, 33] }, ring: 'heN', cap: 'Troppo vicino: tallone su, ginocchio oltre la punta' }] },
+  ponte: { vb: [-66, 126], poses: [BR0, BR1], key: 1, mus: ['glu', 'ham'], line: ['sh', 'hip', 'knN'], seq: [[1, 1.2, 'Sali'], [1, 1, 'Stringi i glutei 1″'], [0, 1.6, 'Scendi'], [0, 0.4, 'Sfiora terra']], marks: [['heN', 0, -8], ['hip', 0, 15], ['sh', 5, 14]],
+    steps: ['Talloni vicini ai glutei, larghi quanto il bacino: spingi da lì.', 'Sali finché spalle, bacino e ginocchia sono in linea e stringi i glutei per 1″.', 'Spalle e testa restano a terra, addome contratto: la schiena non si inarca.'],
+    err: [{ ok: 1, pose: BR1, cap: 'Linea dritta spalle, bacino, ginocchia' }, { pose: { s: [-29, 6.6], t: -121, hd: -92, c: -5.5, fN: BRF, fF: BRF, ...BRH }, ring: 'hip', cap: 'Pancia in fuori: lavora la schiena, non i glutei' }] },
+  ponte1: { vb: [-66, 126], poses: [Object.assign({}, BR0, { fF: { l: [132, 47.7], p: 122 } }), Object.assign({}, BR1, { fF: { l: [113, 47.7], p: 104 } })], key: 1, mus: ['glu', 'ham'], line: ['sh', 'hip', 'knN'], seq: [[1, 1.2, 'Sali'], [1, 1, 'Stringi i glutei 1″'], [0, 1.6, 'Scendi'], [0, 0.4, 'Sfiora terra']], marks: [['heN', 0, -8], ['hip', -4, 15], ['anF', -11, 9]],
+    steps: ['Un solo piede a terra, vicino al gluteo: spingi col tallone.', 'Sali finché spalle, bacino e ginocchio sono in linea; il bacino resta pari, non cade dal lato libero.', 'La gamba libera è tesa, con le cosce affiancate. Finisci le ripetute, poi cambia.'],
+    err: [{ ok: 1, pose: Object.assign({}, BR1, { fF: { l: [113, 47.7], p: 104 } }), cap: 'Bacino su, in linea' }, { pose: { s: [-29, 6.6], t: -101, hd: -91, fN: BRF, fF: { l: [140, 47.7], p: 128 }, ...BRH }, ring: 'hip', cap: 'Bacino basso: la gamba si alza, il gluteo no' }] },
+  thrust: { vb: [-88, 144], poses: [HT0, HT1], key: 1, props: [['divano', -25, 23.6]], mus: ['glu', 'ham'], line: ['sh', 'hip', 'knN'], seq: [[1, 1.2, 'Sali'], [1, 1, 'Stringi i glutei 1″'], [0, 1.6, 'Scendi'], [0, 0.3, 'In basso']], marks: [['sh', -3, 14], ['hip', 2, 15], ['heN', 0, -8]],
+    steps: ['Bordo del divano sotto le scapole; il divano non deve scivolare.', 'Sali finché busto e coscia sono paralleli a terra, mento verso il petto.', 'Spingi col tallone: in alto la tibia è verticale. Finisci le ripetute, poi cambia gamba.'],
+    err: [{ ok: 1, pose: HT1, cap: 'Busto e coscia in linea, mento basso' }, { pose: Object.assign({}, HT1, { t: -97, hd: -112, c: -6 }), ring: 'hip', cap: 'Schiena inarcata, testa all’indietro' }] },
+  rdl1: { vb: [-86, 168], poses: [RD0, RD1], key: 1, mus: ['ham', 'glu', 'low'], line: ['anF', 'hip', 'sh'], seq: [[1, 2, 'Bacino indietro'], [1, 0.3, 'Bacino indietro'], [0, 1.3, 'Torna su'], [0, 0.6, 'In piedi']], marks: [['knN', -13, 0], ['anF', 4, 13], ['sh', 0, 14]],
+    steps: ['Ginocchio d’appoggio appena flesso: resta fermo, si muove solo l’anca.', 'Mentre il busto scende, la gamba libera sale in linea con la schiena.', 'Schiena dritta: fermati quando senti tirare dietro la coscia. Se perdi l’equilibrio, sfiora il muro con una mano.'],
+    err: [{ ok: 1, pose: RD1, cap: 'Schiena e gamba in linea' }, { line: false, pose: { h: [-3, 49.6], t: 78, hd: 112, c: 7, fN: RD0.fN, fF: { l: [-52, 46], p: -50 }, ...gHands({ l: [2, 30.4] }) }, ring: 'sh', cap: 'Schiena curva, gamba che non sale' }] },
+  push_t: { vb: [-83, 138], poses: [TU, TD], key: 1, props: [['tavolo', 15, 43]], mus: ['pec', 'tri', 'delt'], line: ['anN', 'hip', 'sh'], seq: [[1, 1.6, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1, 'Spingi'], [0, 0.5, 'Braccia tese']], marks: [['haN', 13, 8], ['hip', -9, 11], ['elN', 5, -12]],
+    steps: ['Mani sul bordo, poco più larghe delle spalle; tavolo stabile, meglio contro il muro.', 'Corpo in linea dai talloni alla testa, glutei e addome contratti.', 'Porta il petto al bordo con i gomiti a 45° dal busto, poi spingi.'],
+    err: [{ ok: 1, pose: TD, cap: 'Corpo in linea' }, { line: false, pose: Object.assign({}, TD, { h: [TD.h[0] + 2, TD.h[1] - 8.5], t: TD.t - 15, c: -3 }), ring: 'hip', cap: 'Bacino che cade' }] },
+  push: { vb: [-90, 122], poses: [PU, PD], key: 1, mus: ['pec', 'tri', 'delt'], line: ['anN', 'hip', 'sh'], seq: [[1, 1.6, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1, 'Spingi'], [0, 0.5, 'Braccia tese']], marks: [['haN', 0, -8.5], ['hip', 0, 14], ['head', 4, 13]],
+    steps: ['Mani sotto le spalle, poco più larghe; scendi fino a un pugno da terra.', 'Glutei e addome contratti: corpo in linea dai talloni alla testa.', 'Sguardo a terra, collo lungo: arriva prima il petto, non il mento.'] },
+  push_r: { vb: [-100, 134], poses: [EU, ED], key: 1, props: [['rialzo', -71, 22]], mus: ['pec', 'tri', 'delt'], line: ['anN', 'hip', 'sh'], seq: [[1, 1.6, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1, 'Spingi'], [0, 0.5, 'Braccia tese']], marks: [['toN', -10, 12], ['hip', 0, 14], ['haN', 0, -8.5]],
+    steps: ['Punte dei piedi su una sedia o un gradino stabile, 30–45 cm.', 'Bacino in linea con spalle e talloni: coi piedi alti cade più facilmente.', 'Mani sotto le spalle; scendi fino a un pugno da terra, gomiti a 45°.'] },
+  pike: { vb: [-84, 128], poses: [KU, KD], key: 1, mus: ['delt', 'tri'], seq: [[1, 1.7, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1.1, 'Spingi'], [0, 0.5, 'Braccia tese']], marks: [['hip', 0, 13], ['head', 14, 2], ['knN', -13, 2]],
+    steps: ['Bacino alto, corpo a V rovesciata: resta alto per tutta la ripetuta.', 'La testa scende davanti alle mani, quasi a toccare terra: mani e testa formano un triangolo.', 'Gambe tese, o ginocchia appena piegate se tirano dietro le cosce.'],
+    err: [{ ok: 1, pose: KD, cap: 'Bacino alto, lavorano le spalle' }, { pose: gLine([-68, 1], -78, 15, { hd: 90, ua: 0.74, ...gHands([0, 2]) }), ring: 'hip', cap: 'Bacino basso: diventa un piegamento' }] },
+  pike_r: { vb: [-88, 132], poses: [KEU, KED], key: 1, props: [['rialzo', -47, 22]], mus: ['delt', 'tri'], seq: [[1, 1.7, 'Scendi'], [1, 0.2, 'Scendi'], [0, 1.1, 'Spingi'], [0, 0.5, 'Braccia tese']], marks: [['hip', 0, 13], ['head', 14, 2], ['toN', -14, 9]],
+    steps: ['Avvicina le mani al rialzo finché il busto è quasi verticale.', 'La testa scende davanti alle mani, quasi a toccare terra, poi spingi via il pavimento.', 'Punte dei piedi su una sedia o un gradino stabile, che non scivoli.'],
+    err: [{ ok: 1, pose: KED, cap: 'Busto quasi verticale' }, { pose: gLine([-66, 23], -90, 15, { hd: 100, ua: 0.74, ...gHands([0, 2]) }), ring: 'hip', cap: 'Mani lontane: diventa un piegamento' }] },
+  superman: { vb: [-64, 138], poses: [SU0, SU1], key: 1, mus: ['low', 'glu', 'upb'], seq: [[1, 1.2, 'Solleva'], [1, 1, 'Fermo 1″'], [0, 1.4, 'Scendi'], [0, 0.5, 'A terra']], marks: [['head', 2, 13], ['haN', -2, 11], ['hip', 0, 14]],
+    steps: ['Sguardo a terra, collo lungo: la testa segue la schiena.', 'Solleva insieme braccia, petto e gambe: bastano 10–15 cm.', 'Stringi i glutei e resta fermo 1″ in alto, senza slanci.'],
+    err: [{ ok: 1, pose: SU1, cap: 'Collo in linea, pochi centimetri' }, { pose: Object.assign({}, SU1, { t: 66, hd: 22, c: -5 }), ring: 'head', cap: 'Testa all’indietro, schiena a molla' }] },
+  ytw: { vb: [-60, 120], y0: 2, poses: [YW(YY[0], YY[1], 0), YW(YY[0], YY[1], 1), YW(TT[0], TT[1], 0), YW(TT[0], TT[1], 1), YW(WW[0], WW[1], 0), YW(WW[0], WW[1], 1)], key: 3, view: 'Vista dall’alto', mus: ['upb', 'delt'],
+    seq: [[1, 0.9, 'Y: solleva'], [1, 0.7, 'Y: stringi le scapole'], [0, 0.8, 'Y: scendi'], [2, 0.8, 'Passa alla T'], [3, 0.9, 'T: solleva'], [3, 0.7, 'T: stringi le scapole'], [2, 0.8, 'T: scendi'], [4, 0.8, 'Passa alla W'], [5, 0.9, 'W: solleva'], [5, 0.7, 'W: stringi le scapole'], [4, 0.8, 'W: scendi'], [0, 1, 'Torna alla Y']],
+    tags: ['Y', 'T', 'W'], steps: ['Braccia oltre la testa, aperte a 45°, pollici verso il soffitto.', 'Braccia in fuori, all’altezza delle spalle, pollici verso il soffitto.', 'Gomiti piegati e tirati verso i fianchi. Y, T e W di fila contano una ripetuta.'],
+    err: [{ ok: 1, y0: 2, pose: YW(TT[0], TT[1], 1), cap: 'Spalle basse, lontane dalle orecchie' }, { y0: 2, pose: Object.assign(YW([25, 49], [40, 47], 1), { shL: [-9.5, 47.5], shR: [9.5, 47.5] }), ring: 'sh', cap: 'Spalle strette alle orecchie' }] },
+  affondo: { vb: [-98, 168], poses: [G0, LU], key: 1, mus: ['quad', 'glu'], seq: [[1, 1.8, 'Passo indietro e scendi', { lF: 5 }], [1, 0.2, 'Passo indietro e scendi'], [0, 1.2, 'Spingi e torna su', { lF: 5 }], [0, 0.5, 'In piedi']], marks: [['heN', 3, -8], ['knF', -10, 11], ['sh', -14, 0]],
+    steps: ['Il piede davanti non si muove: spingi sul suo tallone per tornare su.', 'Passo lungo indietro; il ginocchio dietro scende fino a sfiorare terra.', 'Busto dritto. Finisci le ripetute con una gamba, poi cambia.'],
+    err: [{ ok: 1, pose: LU, cap: 'Passo lungo, tibia davanti verticale' }, { pose: { h: [-6, 30], t: 24, hd: 34, fN: { t: [10, 1], p: -24 }, fF: { t: [-16, 1], p: -70 }, hN: [0, 36], hF: [0, 36] }, ring: 'heN', cap: 'Passo corto: tallone su, ginocchio oltre la punta' }] },
+  cammina: { vb: [-80, 168], cam: 1, poses: [WS(0), WL(33, 1), WS(51), WL(84, 0), WS(102)], key: 1, mus: ['quad', 'glu'], seq: [[1, 1.7, 'Passo avanti e scendi', { lN: 5 }], [1, 0.2, 'Passo avanti e scendi'], [2, 1.1, 'Spingi e risali', { lF: 5 }], [2, 0.2, 'Spingi e risali'], [3, 1.7, 'Passo avanti con l’altra', { lF: 5 }], [3, 0.2, 'Passo avanti con l’altra'], [4, 1.1, 'Spingi e risali', { lN: 5 }], [4, 0.2, 'Spingi e risali']], marks: [['heN', 3, -8], ['hip', -16, 2], ['sh', -14, 6]],
+    steps: ['Passo lungo in avanti; appoggia tutto il piede e spingi sul tallone per risalire.', 'Scendi in verticale finché il ginocchio dietro sfiora terra.', 'Busto dritto. Con poco spazio, fai qualche passo, girati e riparti.'],
+    err: [{ ok: 1, pose: WL(0, 1), cap: 'Busto dritto, si scende in verticale' }, { pose: { h: [2, 32], t: 42, hd: 56, c: 2, fN: { t: [28, 1], p: -14 }, fF: { t: [-23, 1], p: -62 }, ...gHands([22, 28]) }, ring: 'sh', cap: 'Busto che cade in avanti' }] },
+  salta: { vb: [-92, 186], poses: [JL(1), JA, JL(0)], key: 0, mus: ['quad', 'glu', 'calf'], seq: [[1, 0.42, 'Salta e cambia gamba', { e: 'out' }], [2, 0.36, 'Salta e cambia gamba', { e: 'in' }], [2, 0.7, 'Atterra morbido'], [1, 0.42, 'Salta e cambia gamba', { e: 'out' }], [0, 0.36, 'Salta e cambia gamba', { e: 'in' }], [0, 0.7, 'Atterra morbido']], marks: [['toN', -2, -7.5], ['hip', -16, 3], ['head', 14, 3]],
+    steps: ['Atterra morbido: prima l’avampiede, poi il tallone, con il ginocchio che cede.', 'Scendi in affondo, poi salta e scambia le gambe in aria.', 'Busto dritto. Se le ginocchia danno fastidio, torna agli affondi camminati.'],
+    err: [{ ok: 1, pose: JL(1), cap: 'Ginocchia che ammortizzano' }, { pose: { h: [0, 45.5], t: 8, fN: { t: [23, 1], p: 0 }, fF: { t: [-12, 1], p: -40 }, hN: [-10, 52], hF: [18, 56] }, ring: 'knN', cap: 'Atterraggio a gambe rigide' }] },
+  plank: { vb: [-92, 128], poses: [PL, PLb], key: 0, mus: ['abs', 'glu', 'delt'], line: ['anN', 'hip', 'sh'], seq: [[1, 2, 'Tieni e respira'], [0, 2, 'Tieni e respira']], marks: [['elN', -9, 3], ['hip', 0, 14], ['head', 4, 13]],
+    steps: ['Gomiti sotto le spalle, avambracci paralleli.', 'Glutei e addome contratti: linea dritta dalle caviglie alle spalle.', 'Sguardo a terra tra le mani; respira, non trattenere il fiato.'] },
+  plank1: { vb: [-90, 136], poses: [PL, PLN, PLF], key: 1, mus: ['abs', 'glu', 'delt'], line: ['anN', 'hip', 'sh'], seq: [[1, 1, 'Allunga un braccio'], [1, 2.5, 'Tieni'], [0, 0.9, 'Riappoggia'], [2, 1, 'Allunga l’altro'], [2, 2.5, 'Tieni'], [0, 0.9, 'Riappoggia']], marks: [['toN', -7, 6], ['hip', 0, 14], ['haN', -2, 11]],
+    steps: ['Piedi larghi quanto le spalle: aiutano a non ruotare.', 'Il bacino resta fermo e parallelo a terra mentre il braccio si stacca.', 'Braccio teso in avanti per 2–3″, poi cambia, fino alla fine del tempo.'] },
+  plank2: { vb: [-92, 138], poses: [PL, PXN, PXF], key: 1, mus: ['abs', 'glu', 'delt', 'low'], line: ['sh', 'hip'], seq: [[1, 1.1, 'Braccio e gamba opposta'], [1, 2.5, 'Tieni'], [0, 1, 'Riappoggia'], [2, 1.1, 'Cambia lato'], [2, 2.5, 'Tieni'], [0, 1, 'Riappoggia']], marks: [['haN', -2, 11], ['anF', 2, 13], ['hip', 2, 14]],
+    steps: ['Un braccio teso in avanti, pollice in su.', 'La gamba del lato opposto si stacca di un palmo, tesa.', 'Bacino fermo: se ruota o cade, torna alla variante prima.'] }
+};
+// Confronti condivisi da piegamenti e plank.
+const gSag = (P, dy, dt) => Object.assign({}, P, { h: [P.h[0], P.h[1] - dy], t: P.t - dt, c: -2.5 });
+const GELB = [{ ok: 1, y0: 2, vb: [-60, 120], pose: gMirror(Object.assign({}, TOP, { el: [20, 31], ha: [17.5, 38] })), cap: 'Dall’alto: gomiti a 45°' }, { y0: 2, vb: [-60, 120], pose: gMirror(Object.assign({}, TOP, { el: [25, 42], ha: [24, 49] })), ring: 'el', cap: 'Gomiti a 90°: spalle sotto stress' }];
+GMOT.push.err = [{ ok: 1, pose: PD, cap: 'Corpo in linea' }, { line: false, pose: gSag(PU, 9, 17), ring: 'hip', cap: 'Bacino che cade' }].concat(GELB);
+GMOT.push_r.err = [{ ok: 1, pose: ED, cap: 'Corpo in linea' }, { line: false, pose: gSag(EU, 9, 17), ring: 'hip', cap: 'Bacino che cade' }].concat(GELB);
+GMOT.plank.err = GMOT.plank1.err = [{ ok: 1, pose: PL, cap: 'Corpo in linea' }, { line: false, pose: gSag(PL, 7, 13.5), ring: 'hip', cap: 'Bacino che cade: carica la schiena' }, { line: false, pose: gPike([-68, 1], -70, [0, 18.6], { hd: 104, ...gHands([14.4, 2.4]) }), ring: 'hip', cap: 'Bacino alto: l’addome riposa' }, { line: false, pose: Object.assign({}, PL, { hd: 38 }), ring: 'head', cap: 'Sguardo avanti: collo piegato' }];
+GMOT.plank2.err = [{ ok: 1, pose: PXN, cap: 'Schiena piatta, gamba bassa' }, { line: false, pose: Object.assign({}, PXN, { h: [PL.h[0], PL.h[1] - 7], t: PL.t - 13.5, c: -3, fF: { l: [-112, 47.7], p: -100 } }), ring: 'hip', cap: 'Gamba troppo alta: la schiena si inarca' }];
+// Una voce per variante, nello stesso ordine di EXS[...].v: movimento e, dove serve, tempi diversi e nota.
+const gSlow = (m) => ({ seq: GMOT[m].seq.map((s, i) => i === 0 ? [s[0], 3, 'Scendi in 3″', Object.assign({}, s[3], { e: 'lin' })] : i === 1 ? [s[0], 0.2, 'Scendi in 3″'] : s), note: 'In questa variante la discesa dura 3″: conta con la figura, che va a tempo reale.' });
+const GUIDE = {
+  squat_cl: [['squat'], ['squat', { seq: [[1, 1.8, 'Scendi'], [1, 2, 'Fermo 2″'], [0, 1.1, 'Sali'], [0, 0.6, 'In piedi']], note: 'In questa variante resti fermo 2″ in basso, senza rilassarti e senza rimbalzare.' }], ['bulgaro'], ['bulgaro', gSlow('bulgaro')]],
+  ponte: [['ponte'], ['ponte1'], ['thrust'], ['rdl1']],
+  pushup: [['push_t'], ['push'], ['push_r'], ['push_r', gSlow('push_r')]],
+  pike: [['pike'], ['pike_r'], ['pike_r', gSlow('pike_r')]],
+  ytw: [['superman'], ['ytw'], ['ytw', { seq: GMOT.ytw.seq.map(s => /stringi/.test(s[2]) ? [s[0], 2, s[2].replace('stringi le scapole', 'fermo 2″')] : s), note: 'In questa variante resti fermo 2″ in alto in ogni lettera.' }]],
+  affondi: [['affondo'], ['affondo', { seq: [[1, 3, 'Scendi in 3″', { lF: 5, e: 'lin' }], [1, 0.2, 'Scendi in 3″'], [0, 1.2, 'Spingi e torna su', { lF: 5 }], [0, 0.5, 'In piedi']], note: gSlow('squat').note }], ['cammina'], ['salta']],
+  plank: [['plank'], ['plank1'], ['plank2']]
+};
+// Guida della variante v dell'esercizio k, o null se l'esercizio non ne ha una.
+function guideOf(k, v){ const l = GUIDE[k], e = l && l[v]; return e ? Object.assign({}, GMOT[e[0]], e[1]) : null; }
+// Riquadro 3:2; y0 = quota del bordo in basso (di norma poco sotto il pavimento).
+function guideView(g, vb, y0){ vb = vb || g.vb; const b = y0 != null ? y0 : g.y0 != null ? g.y0 : -12, h = vb[1] / 1.5; return vb[0] + ' ' + gN(-b - h) + ' ' + vb[1] + ' ' + gN(h); }
+return { guideOf, gParts, gFrame, guideView, gSolve, gNorm, gDot, GMOT, GUIDE, GMUS, GB };
+})();
+/*GUIDE-END*/
 
 const C = { plan: null, id: null, sid: null, hard: false, advice: '', size: 1, idx: 0, tIn: 0, lastMs: 0, started: false, done: false, adj: 1, hrk: 1, hrk0: 1, hrkAt: 0, hrSecs: 0, zSum: 0, zN: 0, ref: null, p10: null,
   cue: 'pronto', cueSince: 0, lastVoice: 0, over: 0, under: 0, hot: 0, lastHot: 0, inBand: 0, workSecs: 0, repSum: 0, repN: 0,
@@ -3586,7 +3911,7 @@ function renderAdaptCard(){
   const stTxt = !sel.st ? '' : sel.st === 'skip' ? ' · saltata' : ' · fatta' + (sel.st === 'mano' ? ' (segnata a mano)' : '') + (sel.at ? ' il ' + dayIt(sel.at) : '');
   $('adMeta').textContent = sess.min + ' minuti · ' + A.name + (k && sess.lv != null ? ' · livello ' + (sess.lv + 1) + ' di ' + (ladMax(k) + 1) : '') + stTxt;
   $('adGoal').textContent = sess.goal;
-  $('adProf').innerHTML = sel.t === 'forza' ? '<ol class="sxsum">' + sess.ex.map(x => '<li>' + escH(x.name) + ' <small>' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + '</small></li>').join('') + '</ol>' : planProfile(sess);
+  $('adProf').innerHTML = sel.t === 'forza' ? sxSum(sess.ex) : planProfile(sess);
   $('adWhy').textContent = adWhy(sel, pick, sess);
   // check-in di oggi
   const ck = adCheck() || {};
@@ -3601,7 +3926,7 @@ function renderAdaptCard(){
   else if(!today && !sel.st && pick.slot && A.hard && lastHardHours() != null && lastHardHours() < 36) wh = '<p>Hai fatto un lavoro intenso meno di 36 ore fa: se puoi, oggi ' + escH(adMat(pick.slot).title) + ' e questa al prossimo allenamento.</p>';
   warn.hidden = !wh; warn.innerHTML = wh;
   $('adDet').hidden = false;
-  $('adSteps').innerHTML = sel.t === 'forza' ? '<ol class="plist">' + sess.ex.map(x => '<li><span class="t">' + x.sets + '×' + x.reps + (x.unit === 's' ? '″' : '') + '</span><span class="zc"></span><span class="x">' + escH(x.name) + '<small>' + escH(x.cue) + '</small></span></li>').join('') + '</ol><p class="hint">' + escH(sess.cue) + '</p>'
+  $('adSteps').innerHTML = sel.t === 'forza' ? '<ol class="plist str">' + sess.ex.map(x => '<li><span class="t">' + x.sets + '×' + x.reps + (x.unit === 's' ? '″' : '') + '</span><span class="x">' + escH(x.name) + '<small>' + escH(x.cue) + '</small></span>' + figBtn(x, false) + '</li>').join('') + '</ol><p class="hint">' + escH(sess.cue) + '</p>'
     : planStepsHTML(sess) + '<p class="padvice"><b>Consiglio</b>' + escH(sess.cue) + '</p>';
   go.hidden = !!sel.st; go.textContent = sel.t === 'forza' ? 'Inizia la seduta di forza' : 'Fai questa seduta con il coach';
   go.dataset.k = sel.k;
@@ -3672,7 +3997,7 @@ function renderAdaptSec(){
     const sess = adMat(s), st = !s.st ? '' : s.st === 'skip' ? 'sk' : 'ok', A = ATYPES[s.t];
     h += '<div class="psess" data-st="' + st + '"><details data-key="' + s.k + '"' + (open.has(s.k) ? ' open' : '') + '><summary><span class="pchk" aria-hidden="true"></span><span class="pst"><b>' + escH(sess.title) + (pick.slot === s ? ' <span class="badge">oggi</span>' : '') + '</b>' +
       '<small>' + sess.min + '′ · ' + escH(A.name) + (s.st ? ' · ' + (s.st === 'skip' ? 'saltata' : 'fatta' + (s.at ? ' il ' + dayIt(s.at) : '')) : '') + '</small></span>' + (s.t === 'forza' ? '' : '<span class="pmini">' + planProfile(sess) + '</span>') + '</summary><div class="pbody"><p class="hint">' + escH(sess.goal) + '</p>' +
-      (s.t === 'forza' ? '<ol class="sxsum">' + sess.ex.map(x => '<li>' + escH(x.name) + ' <small>' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + '</small></li>').join('') + '</ol>' : planStepsHTML(sess)) +
+      (s.t === 'forza' ? sxSum(sess.ex) : planStepsHTML(sess)) +
       '<p class="padvice"><b>Consiglio</b>' + escH(sess.cue) + '</p><div class="acts">' +
       (!s.st ? '<button class="btn small primary" type="button" data-adact="go" data-k="' + s.k + '">' + (s.t === 'forza' ? 'Inizia' : 'Fai questa seduta') + '</button><button class="btn small" type="button" data-adact="mano" data-k="' + s.k + '">Segna come fatta</button><button class="btn small" type="button" data-adact="skip" data-k="' + s.k + '">Salta</button>'
         : s.st !== 'done' ? '<button class="btn small" type="button" data-adact="undo" data-k="' + s.k + '">Ripristina</button>' : '') + '</div></div></details></div>';
@@ -3696,7 +4021,7 @@ function renderAdaptSec(){
     '<li>Il check-in prima della seduta (sonno, gambe, energia) alleggerisce la seduta o la sposta; a 0–1 su 6 propone riposo.</li>' +
     '<li>Bilancio del lunedì: costanza, carico (fatica × minuti, Foster) rispetto alle 3 settimane prima, fatica percepita rispetto all\'attesa, watt per battito nei fondi, check-in bassi, sedute non riuscite. Due segnali insieme anticipano lo scarico.</li>' +
     '<li>Ogni blocco l\'intensità cambia volto (ripetute lunghe e brevi si alternano), così lo stimolo non si appiattisce.</li>' +
-    '<li>Forza: doppia progressione. Si aggiungono ripetute fino al massimo dell\'intervallo, poi si sale di carico o di variante. Le tue risposte (Facile, Giusto, Duro) decidono il passo.</li>' +
+    '<li>Forza: doppia progressione. Si aggiungono ripetute fino al massimo dell\'intervallo, poi si sale di carico o di variante. Le tue risposte (Facile, Giusto, Duro) decidono il passo. Per gli esercizi a corpo libero, tocca il nome o la figura: vedi il movimento a tempo reale, i punti da curare e gli errori tipici.</li>' +
     '<li>Fermo più di due settimane: si riparte uno o due gradini sotto, da un blocco nuovo.</li></ul></div></details>';
   h += '<div class="row"><span class="hint">Ricomincia da capo: livelli ripresi dallo storico, registri di forza e peso conservati.</span><button class="btn small danger" type="button" data-adact="reset" id="btnAdReset">Ricomincia il piano adattivo</button></div>';
   box.innerHTML = h;
@@ -3752,6 +4077,78 @@ function adAction(a, k, btn){
   else return;
   adSave(); renderAdapt();
 }
+// ---------- guida visiva degli esercizi ----------
+// FIG.t0 è l'orologio comune delle miniature: rifare la lista a ogni serie segnata non fa ripartire il movimento da capo.
+const FIG = { t0: performance.now(), raf: 0, last: 0 };
+const GV = { k: null, v: 0, mine: 0, play: true, at: 0, tick: 0, g: null };
+const lessMotion = () => { try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+// Variante mostrata, ricavata dal nome: vale anche per una seduta aperta prima di questa versione.
+function guideIdx(x){ const e = EXS[x.k], v = e && e.v ? e.v.indexOf(x.name) : -1; return v >= 0 && GK.guideOf(x.k, v) ? v : -1; }
+function figSVG(g, pose, o){
+  o = o || {}; const gg = o.vb ? Object.assign({}, g, { vb: o.vb }) : g, body = (l) => l.filter(p => p[0] === 'gb1' || p[0] === 'gb2').map(p => p[1]).join('');
+  const parts = GK.gParts(gg, pose, o);
+  return '<svg class="gfig' + (o.live ? ' live' : '') + '" viewBox="' + GK.guideView(g, o.vb, o.y0) + '" aria-hidden="true" focusable="false">' + (o.ghost ? '<path class="ggh" d="' + body(GK.gParts(gg, o.ghost, { plain: true })) + '"/>' : '') +
+    parts.map(p => p[0] === 'gmk' ? '<g class="gmk" transform="translate(' + p[1].join(' ') + ')"><circle r="4.6"/><text y="2.2">' + p[2] + '</text></g>' : '<path class="' + p[0] + '" d="' + p[1] + '"/>').join('') + '</svg>';
+}
+// Miniatura: si muove solo quella dell'esercizio in corso; le altre mostrano la posizione chiave, con la partenza in trasparenza.
+function figBtn(x, live){
+  const v = guideIdx(x); if(v < 0) return '';
+  const g = GK.guideOf(x.k, v), mv = live && !lessMotion();
+  return '<button class="gth" type="button" data-gk="' + x.k + '" data-gv="' + v + '" aria-label="Come si fa: ' + escH(x.name) + '">' +
+    (mv ? figSVG(g, GK.gFrame(g, (performance.now() - FIG.t0) / 1000).pose, { live: true }) : figSVG(g, g.poses[g.key], { ghost: g.poses[g.key === 0 || g.poses[0].flat ? g.key : 0] })) + '<span>Come si fa</span></button>';
+}
+function sxSum(ex){
+  return '<ol class="sxsum">' + ex.map(x => { const v = guideIdx(x); return '<li>' + (v < 0 ? escH(x.name) : '<button class="gln-b" type="button" data-gk="' + x.k + '" data-gv="' + v + '" aria-label="Come si fa: ' + escH(x.name) + '">' + escH(x.name) + '</button>') +
+    ' <small>' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + '</small></li>'; }).join('') + '</ol>';
+}
+function figDraw(svg, g, t, o){
+  const f = GK.gFrame(g, t), parts = GK.gParts(g, f.pose, o), el = svg.children;
+  for(let i = 0; i < parts.length && i < el.length; i++){ if(parts[i][0] === 'gmk') el[i].setAttribute('transform', 'translate(' + parts[i][1].join(' ') + ')'); else el[i].setAttribute('d', parts[i][1]); }
+  return f;
+}
+// Un solo ciclo a circa 30 fotogrammi al secondo; si ferma quando non c'è niente da muovere e non disegna ciò che è fuori schermo.
+function figStart(){ if(!FIG.raf) FIG.raf = requestAnimationFrame(figLoop); }
+function figLoop(now){
+  FIG.raf = 0;
+  const open = $('gDlg').hasAttribute('open'), th = open ? null : $('sList').querySelector('.gth svg.live');
+  if(open ? !GV.play : !(th && ad && ad.live)) return;
+  if(now - FIG.last >= 30){
+    FIG.last = now;
+    if(open){ GV.at += Math.min(0.1, (now - GV.tick) / 1000); GV.tick = now; guideFrame(); }
+    else { const r = th.getBoundingClientRect(), b = th.parentNode; if(r.width && r.bottom > 0 && r.top < innerHeight) figDraw(th, GK.guideOf(b.dataset.gk, +b.dataset.gv), (now - FIG.t0) / 1000, {}); }
+  }
+  FIG.raf = requestAnimationFrame(figLoop);
+}
+function guideFrame(){
+  const f = figDraw($('gFig').firstElementChild, GV.g, GV.at, { marks: true }), n = Math.round(f.dur);
+  // Conto dei secondi solo dove il tempo è parte dell'esercizio (pause, discese lente, tenute).
+  const txt = f.label + (/[2-9]″|^Tieni$/.test(f.label) && n > 1 ? ' · ' + Math.min(n, Math.floor(f.run) + 1) : '');
+  if($('gPh').textContent !== txt) $('gPh').textContent = txt;
+  $('gPb').style.transform = 'scaleX(' + Math.min(1, f.run / f.dur).toFixed(3) + ')';
+}
+function guidePlay(){ GV.play = !GV.play; $('btnGPlay').textContent = GV.play ? 'Ferma' : 'Muovi'; GV.tick = performance.now(); if(GV.play) figStart(); }
+// mine = variante a cui sei arrivato nel piano; null quando si sfogliano le altre varianti dalla scheda.
+function guideOpen(k, v, mine){
+  const g = GK.guideOf(k, v), e = EXS[k], d = $('gDlg'); if(!g) return;
+  if(mine != null) GV.mine = mine;
+  Object.assign(GV, { k, v, g, at: 0, tick: performance.now(), play: !lessMotion() });
+  $('gTitle').textContent = e.v[v];
+  // Con le animazioni ridotte si parte fermi sulla posizione chiave: il movimento parte solo se lo chiedi.
+  if(!GV.play){ let t = 0; for(const s of g.seq){ t += s[1]; if(s[0] === g.key) break; } GV.at = t - 0.01; }
+  $('gFig').innerHTML = figSVG(g, GK.gFrame(g, GV.at).pose, { marks: true });
+  $('gView').hidden = !g.view; $('gView').textContent = g.view || '';
+  $('btnGPlay').textContent = GV.play ? 'Ferma' : 'Muovi';
+  const tags = g.tags || g.steps.map((_, i) => i + 1);
+  $('gSteps').innerHTML = g.steps.map((t, i) => '<li><i>' + tags[i] + '</i><span>' + escH(t) + '</span></li>').join('');
+  $('gNote').hidden = !g.note; $('gNote').textContent = g.note || '';
+  $('gMus').textContent = 'Lavorano: ' + g.mus.map(m => GK.GMUS[m]).join(', ') + '.';
+  $('gErr').innerHTML = g.err.map(r => '<figure class="' + (r.ok ? 'ok' : 'no') + '">' + figSVG(g, r.pose, { plain: true, ring: r.ring, line: r.line, vb: r.vb, y0: r.y0 }) + '<figcaption><b>' + (r.ok ? '✓ Sì' : '✕ No') + '</b> ' + escH(r.cap) + '</figcaption></figure>').join('');
+  $('gVars').innerHTML = e.v.map((n, i) => '<button type="button" data-gk="' + k + '" data-gv="' + i + '" class="' + (i === v ? 'on' : '') + '" aria-pressed="' + (i === v) + '"><b>' + (i + 1) + '</b><span>' + escH(n) + '</span>' + (i === GV.mine ? '<small>la tua</small>' : '') + '</button>').join('');
+  $('gYt').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(e.v[v] + ' esercizio esecuzione corretta');
+  if(!d.hasAttribute('open')){ if(d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+  $('gBody').scrollTop = 0; guideFrame(); figStart();
+}
+function guideClose(){ const d = $('gDlg'); if(d.close) d.close(); else d.removeAttribute('open'); }
 // ---------- seduta di forza ----------
 function strStart(k){
   const slot = adSlot(k); if(!slot || slot.t !== 'forza') return;
@@ -3774,14 +4171,16 @@ function strTick(){
 function renderStr(){
   const L = ad && ad.live; if(!L) return;
   $('sLab').textContent = L.title; $('sCue').textContent = L.cue;
+  const cur = L.ex.findIndex(x => !x.fb && x.done < x.sets);
   $('sList').innerHTML = L.ex.map((x, i) => '<div class="sx" data-i="' + i + '" data-done="' + (x.fb || x.done >= x.sets ? 1 : 0) + '"><div class="sxh"><h3>' + escH(x.name) + '</h3>' + (x.alt ? '<button class="linkbtn" type="button" data-sact="swap">Cambia esercizio</button>' : '') + '</div>' +
-    '<div class="tg">' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + ' <small>' + (x.unit === 's' ? 'secondi per serie' : x.pat === 'lunge' || x.k === 'row_db' || /bulgaro|una gamba/.test(x.name) ? 'ripetute per lato' : 'ripetute') + ', ' + L.rir + ' in riserva</small></div>' +
-    '<p class="hint">' + escH(x.cue) + '</p>' +
+    '<div class="sxg"><div><div class="tg">' + x.sets + ' × ' + x.reps + (x.unit === 's' ? '″' : '') + (x.load != null ? ' · ' + fmtKg(x.load) + ' kg' : '') + ' <small>' + (x.unit === 's' ? 'secondi per serie' : x.pat === 'lunge' || x.k === 'row_db' || /bulgaro|una gamba/.test(x.name) ? 'ripetute per lato' : 'ripetute') + ', ' + L.rir + ' in riserva</small></div>' +
+    '<p class="hint">' + escH(x.cue) + '</p></div>' + figBtn(x, i === cur) + '</div>' +
     (x.bw ? '' : '<div class="ld"><span>Carico</span><button class="btn small" type="button" data-sact="ld-" aria-label="Meno ' + x.inc + ' kg">−</button><input type="number" inputmode="decimal" step="0.5" min="0" max="400" data-sact="ld" value="' + (x.load != null ? x.load : '') + '" placeholder="kg" aria-label="Carico in kg"><button class="btn small" type="button" data-sact="ld+" aria-label="Più ' + x.inc + ' kg">+</button>' + (x.load == null ? '<span class="hint">scegli un peso con cui arrivi a ' + x.reps + ' lasciandone ' + L.rir + '</span>' : '') + '</div>') +
     '<div class="sets">' + Array.from({ length: x.sets }, (_, j) => '<button type="button" data-sact="set" data-j="' + j + '" class="' + (j < x.done ? 'on' : '') + '" aria-pressed="' + (j < x.done) + '" aria-label="Serie ' + (j + 1) + '">' + (j + 1) + '</button>').join('') + '</div>' +
     '<div class="fb">' + [['facile', 'Facile'], ['giusto', 'Giusto'], ['duro', 'Duro']].map(([v, t]) => '<button type="button" data-sact="fb" data-v="' + v + '" class="' + (x.fb === v ? 'on' : '') + '" aria-pressed="' + (x.fb === v) + '">' + t + '</button>').join('') + '</div></div>').join('');
   const rp = $('sRpe'); rp.textContent = '';
   for(let i = 1; i <= 10; i++){ const b = document.createElement('button'); b.type = 'button'; b.textContent = String(i); b.dataset.rpe = String(i); b.className = L.rpe === i ? 'on' : ''; b.setAttribute('aria-pressed', L.rpe === i ? 'true' : 'false'); b.setAttribute('aria-label', 'Fatica ' + i + ' su 10'); rp.append(b); }
+  figStart();
 }
 function strAct(ev){
   const L = ad && ad.live; if(!L) return;
@@ -4095,6 +4494,9 @@ $('adSec').addEventListener('click', (ev) => {
   if(gb){ gb.parentNode.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === gb); x.setAttribute('aria-pressed', x === gb ? 'true' : 'false'); }); return; }
   const b = ev.target.closest('[data-adact]'); if(b) adAction(b.dataset.adact, b.dataset.k, b);
 });
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button[data-gk]'); if(b) guideOpen(b.dataset.gk, +b.dataset.gv, b.closest('#gDlg') ? null : +b.dataset.gv); });
+$('btnGClose').addEventListener('click', guideClose); $('btnGPlay').addEventListener('click', guidePlay); $('gFig').addEventListener('click', guidePlay);
+$('gDlg').addEventListener('click', (ev) => { if(ev.target === $('gDlg')) guideClose(); });
 $('sList').addEventListener('click', strAct); $('sList').addEventListener('change', strAct);
 $('sRpe').addEventListener('click', (ev) => { const b = ev.target.closest('[data-rpe]'); if(!b || !ad || !ad.live) return; ad.live.rpe = +b.dataset.rpe; adSave(); renderStr(); });
 $('btnStrSave').addEventListener('click', strSave);
